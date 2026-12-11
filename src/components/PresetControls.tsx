@@ -106,11 +106,11 @@ export function PresetControls({
   return (
     <div className="mt-4">
       <div className="flex items-center justify-between gap-2">
-        <span className="block text-xs font-medium text-slate-700 dark:text-purple-100/90">
+        <span className="block text-xs font-medium text-slate-700 dark:text-indigo-100/90">
           {t.settings.presetsLabel}
         </span>
         {activeUserPreset && isModified && (
-          <span className="text-[10px] font-medium text-purple-600 dark:text-pink-300">
+          <span className="text-[10px] font-medium text-indigo-600 dark:text-sky-300">
             · {t.settings.presetModified}
           </span>
         )}
@@ -124,11 +124,11 @@ export function PresetControls({
             aria-haspopup="listbox"
             aria-expanded={isDropdownOpen}
             onClick={() => setIsDropdownOpen((prev) => !prev)}
-            className="flex min-h-[38px] w-full cursor-pointer items-center justify-between gap-2 rounded-xl border border-purple-200/90 bg-white px-3 py-1.5 text-start text-xs font-semibold text-slate-900 transition-colors hover:border-purple-400 focus:border-purple-500 focus:outline-none focus:ring-1 focus:ring-purple-500 disabled:cursor-not-allowed disabled:opacity-50 dark:border-purple-300/25 dark:bg-[#191032] dark:text-slate-100 dark:hover:border-purple-300/55"
+            className="flex min-h-[38px] w-full cursor-pointer items-center justify-between gap-2 rounded-xl border border-indigo-200/90 bg-white px-3 py-1.5 text-start text-xs font-semibold text-slate-900 transition-colors hover:border-sky-400 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500 disabled:cursor-not-allowed disabled:opacity-50 dark:border-indigo-300/25 dark:bg-[#0b132e] dark:text-slate-100 dark:hover:border-sky-300/55"
           >
             <span className="truncate">{currentTriggerLabel}</span>
             <ChevronDown
-              className={`h-4 w-4 shrink-0 text-purple-600 transition-transform duration-150 dark:text-purple-300 ${
+              className={`h-4 w-4 shrink-0 text-indigo-600 transition-transform duration-150 dark:text-sky-300 ${
                 isDropdownOpen ? 'rotate-180' : ''
               }`}
               aria-hidden="true"
@@ -139,7 +139,7 @@ export function PresetControls({
             <div
               role="listbox"
               aria-label={t.settings.presetsLabel}
-              className="anchikm-surface-solid absolute start-0 z-50 mt-1.5 max-h-72 w-full min-w-[240px] overflow-y-auto rounded-2xl border border-purple-300/85 p-1.5 backdrop-blur-md dark:border-purple-300/30"
+              className="anchikm-surface-solid absolute start-0 z-50 mt-1.5 max-h-72 w-full min-w-[240px] overflow-y-auto rounded-2xl border border-indigo-300/80 p-1.5 backdrop-blur-md dark:border-indigo-300/30"
             >
               {/* Permanent Built-in Presets */}
               <div className="space-y-0.5">
@@ -153,8 +153,8 @@ export function PresetControls({
                   }}
                   className={`flex w-full cursor-pointer items-center justify-between gap-2 rounded-xl px-2.5 py-2 text-start transition-colors ${
                     !activeUserPreset && sizingMode === 'original'
-                      ? 'bg-purple-500/15 text-purple-800 dark:bg-purple-500/25 dark:text-purple-100'
-                      : 'text-slate-700 hover:bg-purple-50 dark:text-slate-200 dark:hover:bg-purple-500/15'
+                      ? 'bg-gradient-to-r from-violet-500/14 via-indigo-500/12 to-sky-500/16 text-indigo-900 dark:from-violet-500/24 dark:to-sky-500/24 dark:text-sky-100'
+                      : 'text-slate-700 hover:bg-indigo-50/75 dark:text-slate-200 dark:hover:bg-indigo-500/15'
                   }`}
                 >
                   <div className="min-w-0">
@@ -163,7 +163,7 @@ export function PresetControls({
                   </div>
                   {!activeUserPreset && sizingMode === 'original' && (
                     <Check
-                      className="h-3.5 w-3.5 shrink-0 text-purple-600 dark:text-pink-300"
+                      className="h-3.5 w-3.5 shrink-0 text-indigo-600 dark:text-sky-300"
                       aria-hidden="true"
                     />
                   )}
@@ -179,8 +179,8 @@ export function PresetControls({
                   }}
                   className={`flex w-full cursor-pointer items-center justify-between gap-2 rounded-xl px-2.5 py-2 text-start transition-colors ${
                     !activeUserPreset && sizingMode === 'custom'
-                      ? 'bg-purple-500/15 text-purple-800 dark:bg-purple-500/25 dark:text-purple-100'
-                      : 'text-slate-700 hover:bg-purple-50 dark:text-slate-200 dark:hover:bg-purple-500/15'
+                      ? 'bg-gradient-to-r from-violet-500/14 via-indigo-500/12 to-sky-500/16 text-indigo-900 dark:from-violet-500/24 dark:to-sky-500/24 dark:text-sky-100'
+                      : 'text-slate-700 hover:bg-indigo-50/75 dark:text-slate-200 dark:hover:bg-indigo-500/15'
                   }`}
                 >
                   <div className="min-w-0">
@@ -189,7 +189,7 @@ export function PresetControls({
                   </div>
                   {!activeUserPreset && sizingMode === 'custom' && (
                     <Check
-                      className="h-3.5 w-3.5 shrink-0 text-purple-600 dark:text-pink-300"
+                      className="h-3.5 w-3.5 shrink-0 text-indigo-600 dark:text-sky-300"
                       aria-hidden="true"
                     />
                   )}
@@ -197,13 +197,13 @@ export function PresetControls({
               </div>
 
               {/* My Presets group */}
-              <div className="my-1.5 border-t border-purple-200/70 pt-1.5 dark:border-purple-500/20">
-                <div className="px-2.5 pb-1 text-[10px] font-semibold tracking-wider text-purple-700/80 uppercase dark:text-purple-300/75">
+              <div className="my-1.5 border-t border-indigo-200/75 pt-1.5 dark:border-indigo-400/20">
+                <div className="px-2.5 pb-1 text-[10px] font-semibold tracking-wider text-indigo-700/80 uppercase dark:text-sky-300/80">
                   {t.settings.myPresetsGroup}
                 </div>
 
                 {userPresets.length === 0 ? (
-                  <p className="px-2.5 py-1.5 text-[11px] text-slate-500 dark:text-purple-200/55">
+                  <p className="px-2.5 py-1.5 text-[11px] text-slate-500 dark:text-indigo-100/60">
                     {t.settings.noSavedPresets}
                   </p>
                 ) : (
@@ -223,8 +223,8 @@ export function PresetControls({
                           key={preset.id}
                           className={`group flex items-center justify-between gap-1.5 rounded-xl px-2 py-1.5 transition-colors ${
                             isActive
-                              ? 'bg-purple-500/15 text-purple-900 dark:bg-purple-500/25 dark:text-purple-100'
-                              : 'text-slate-700 hover:bg-purple-50 dark:text-slate-200 dark:hover:bg-purple-500/15'
+                              ? 'bg-gradient-to-r from-violet-500/14 via-indigo-500/12 to-sky-500/16 text-indigo-900 dark:from-violet-500/24 dark:to-sky-500/24 dark:text-sky-100'
+                              : 'text-slate-700 hover:bg-indigo-50/75 dark:text-slate-200 dark:hover:bg-indigo-500/15'
                           }`}
                         >
                           {isRenaming ? (
@@ -239,7 +239,7 @@ export function PresetControls({
                                   if (e.key === 'Enter') handleCommitRename(preset.id);
                                   if (e.key === 'Escape') setRenamingId(null);
                                 }}
-                                className="min-w-0 flex-1 rounded-lg border border-purple-400 bg-white px-2 py-1 text-xs text-slate-900 focus:outline-none dark:border-purple-300/45 dark:bg-[#191032] dark:text-slate-100"
+                                className="min-w-0 flex-1 rounded-lg border border-indigo-400 bg-white px-2 py-1 text-xs text-slate-900 focus:outline-none dark:border-indigo-300/45 dark:bg-[#0b132e] dark:text-slate-100"
                               />
                               <button
                                 type="button"
@@ -252,7 +252,7 @@ export function PresetControls({
                               <button
                                 type="button"
                                 onClick={() => setRenamingId(null)}
-                                className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 dark:hover:bg-purple-500/20"
+                                className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 dark:hover:bg-indigo-500/20"
                                 aria-label={t.controls.cancel}
                               >
                                 <X className="h-3.5 w-3.5" aria-hidden="true" />
@@ -288,7 +288,7 @@ export function PresetControls({
                                   title={formatTranslation(t.settings.renamePresetAria, {
                                     name: preset.name,
                                   })}
-                                  className="cursor-pointer rounded-lg p-1 text-slate-400 transition-colors hover:bg-purple-100 hover:text-purple-700 dark:text-purple-200/60 dark:hover:bg-purple-500/25 dark:hover:text-purple-100"
+                                  className="cursor-pointer rounded-lg p-1 text-slate-400 transition-colors hover:bg-indigo-100 hover:text-indigo-700 dark:text-indigo-200/60 dark:hover:bg-indigo-500/25 dark:hover:text-sky-100"
                                 >
                                   <Pencil className="h-3 w-3" aria-hidden="true" />
                                 </button>
@@ -304,7 +304,7 @@ export function PresetControls({
                                   title={formatTranslation(t.settings.deletePresetAria, {
                                     name: preset.name,
                                   })}
-                                  className="cursor-pointer rounded-lg p-1 text-slate-400 transition-colors hover:bg-rose-50 hover:text-rose-600 dark:text-purple-200/60 dark:hover:bg-rose-500/20 dark:hover:text-rose-300"
+                                  className="cursor-pointer rounded-lg p-1 text-slate-400 transition-colors hover:bg-rose-50 hover:text-rose-600 dark:text-indigo-200/60 dark:hover:bg-rose-500/20 dark:hover:text-rose-300"
                                 >
                                   <Trash2 className="h-3 w-3" aria-hidden="true" />
                                 </button>
@@ -327,25 +327,25 @@ export function PresetControls({
           disabled={disabled}
           onClick={() => setIsSaveOpen((prev) => !prev)}
           title={t.settings.savePresetTitle}
-          className="inline-flex min-h-[38px] shrink-0 cursor-pointer items-center gap-1.5 rounded-xl border border-purple-300/80 bg-white px-3 py-1.5 text-xs font-medium text-purple-800 transition-colors hover:border-purple-400 hover:bg-purple-50/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-500 disabled:cursor-not-allowed disabled:opacity-50 whitespace-nowrap dark:border-purple-400/35 dark:bg-purple-500/12 dark:text-purple-100 dark:hover:bg-purple-500/20"
+          className="inline-flex min-h-[38px] shrink-0 cursor-pointer items-center gap-1.5 rounded-xl border border-indigo-300/75 bg-white px-3 py-1.5 text-xs font-medium text-indigo-900 transition-colors hover:border-sky-400 hover:bg-indigo-50/65 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 disabled:cursor-not-allowed disabled:opacity-50 whitespace-nowrap dark:border-indigo-400/35 dark:bg-indigo-500/12 dark:text-sky-100 dark:hover:bg-indigo-500/20"
         >
-          <Bookmark className="h-3.5 w-3.5 text-purple-600 dark:text-pink-300" aria-hidden="true" />
+          <Bookmark className="h-3.5 w-3.5 text-indigo-600 dark:text-sky-300" aria-hidden="true" />
           <span>{t.settings.savePreset}</span>
         </button>
       </div>
 
       {/* Compact inline Save/Update Preset bar */}
       {isSaveOpen && (
-        <div className="mt-2 rounded-xl border border-purple-300/80 bg-purple-50/75 p-2.5 dark:border-purple-300/25 dark:bg-[#221542]/90">
+        <div className="mt-2 rounded-xl border border-indigo-300/75 bg-indigo-50/65 p-2.5 dark:border-indigo-300/25 dark:bg-[#10193c]/90">
           {activeUserPreset && (
-            <div className="mb-2 flex items-center justify-between gap-2 border-b border-purple-200/70 pb-2 dark:border-purple-500/20">
+            <div className="mb-2 flex items-center justify-between gap-2 border-b border-indigo-200/75 pb-2 dark:border-indigo-400/20">
               <button
                 type="button"
                 onClick={() => {
                   onUpdateActivePreset();
                   setIsSaveOpen(false);
                 }}
-                className="inline-flex min-h-[32px] w-full cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-purple-300 bg-white px-2.5 py-1 text-xs font-semibold text-purple-800 transition-colors hover:bg-purple-50 dark:border-purple-400/35 dark:bg-purple-500/15 dark:text-purple-100 dark:hover:bg-purple-500/25"
+                className="inline-flex min-h-[32px] w-full cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-indigo-300 bg-white px-2.5 py-1 text-xs font-semibold text-indigo-900 transition-colors hover:bg-indigo-50 dark:border-indigo-400/35 dark:bg-indigo-500/15 dark:text-sky-100 dark:hover:bg-indigo-500/25"
               >
                 <Check className="h-3.5 w-3.5" aria-hidden="true" />
                 <span className="truncate">
@@ -367,7 +367,7 @@ export function PresetControls({
                 if (e.key === 'Enter') handleConfirmSaveNew();
                 if (e.key === 'Escape') setIsSaveOpen(false);
               }}
-              className="min-h-[34px] min-w-0 flex-1 rounded-lg border border-purple-200/90 bg-white px-2.5 py-1 text-xs text-slate-900 placeholder:text-slate-400 focus:border-purple-500 focus:outline-none dark:border-purple-300/30 dark:bg-[#191032] dark:text-slate-100 dark:placeholder:text-purple-300/45"
+              className="min-h-[34px] min-w-0 flex-1 rounded-lg border border-indigo-200/90 bg-white px-2.5 py-1 text-xs text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none dark:border-indigo-300/30 dark:bg-[#0b132e] dark:text-slate-100 dark:placeholder:text-indigo-200/45"
             />
             <button
               type="button"
@@ -381,7 +381,7 @@ export function PresetControls({
               type="button"
               onClick={() => setIsSaveOpen(false)}
               aria-label={t.controls.close}
-              className="inline-flex h-[34px] w-[34px] shrink-0 cursor-pointer items-center justify-center rounded-lg text-slate-500 hover:bg-purple-100 dark:text-purple-200/70 dark:hover:bg-purple-500/20"
+              className="inline-flex h-[34px] w-[34px] shrink-0 cursor-pointer items-center justify-center rounded-lg text-slate-500 hover:bg-indigo-100 dark:text-indigo-200/70 dark:hover:bg-indigo-500/20"
             >
               <X className="h-3.5 w-3.5" aria-hidden="true" />
             </button>

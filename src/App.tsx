@@ -500,10 +500,10 @@ export default function App() {
           <h1 className="anchikm-title-gradient text-3xl font-bold tracking-tight text-balance sm:text-4xl">
             AnchikM Image Converter
           </h1>
-          <p className="mt-1.5 text-sm font-medium text-purple-800 dark:text-purple-200/90">
+          <p className="mt-2 text-base font-semibold tracking-tight text-slate-900 sm:text-lg dark:text-white">
             {t.hero.tagline}
           </p>
-          <p className="mt-1 text-xs text-slate-600 sm:text-sm dark:text-purple-200/70">
+          <p className="mt-1 text-xs text-slate-600 sm:text-sm dark:text-indigo-100/75">
             {t.hero.description}
           </p>
         </div>
@@ -566,7 +566,7 @@ export default function App() {
         {/* Compact Privacy First Block */}
         <aside
           aria-label={t.privacy.title}
-          className="anchikm-surface mt-6 flex items-start gap-3 rounded-2xl border border-purple-300/75 px-4 py-3.5 backdrop-blur-sm sm:items-center dark:border-purple-300/25"
+          className="anchikm-surface mt-6 flex items-start gap-3 rounded-2xl border border-indigo-300/70 px-4 py-3.5 backdrop-blur-md sm:items-center dark:border-indigo-300/25"
         >
           <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-emerald-400/70 bg-emerald-50 text-emerald-600 shadow-[0_0_16px_rgba(16,185,129,0.28)] dark:border-emerald-400/45 dark:bg-emerald-500/20 dark:text-emerald-300 dark:shadow-[0_0_18px_rgba(52,211,153,0.34)]">
             <ShieldCheck
@@ -578,7 +578,7 @@ export default function App() {
             <h2 className="text-xs font-semibold text-slate-900 dark:text-slate-100">
               {t.privacy.title}
             </h2>
-            <p className="mt-0.5 text-xs text-slate-600 dark:text-purple-200/70">
+            <p className="mt-0.5 text-xs text-slate-600 dark:text-indigo-100/75">
               {t.privacy.description}
             </p>
           </div>
@@ -592,7 +592,7 @@ export default function App() {
         />
       </main>
 
-      <footer className="border-t border-purple-200/60 py-4 dark:border-purple-500/15">
+      <footer className="border-t border-indigo-200/70 py-4 dark:border-indigo-300/15">
         <div className="mx-auto flex max-w-6xl items-center justify-center px-4 text-center text-xs text-slate-600 sm:px-6 lg:px-8 dark:text-slate-400">
           <p>
             {t.footer.createdBy}{' '}
@@ -600,7 +600,7 @@ export default function App() {
               href="https://www.anchik.net"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-semibold text-pink-700 transition-colors hover:text-pink-800 hover:underline underline-offset-4 dark:text-pink-400 dark:hover:text-pink-300"
+              className="font-semibold text-indigo-700 transition-colors hover:text-sky-600 hover:underline underline-offset-4 dark:text-sky-300 dark:hover:text-violet-300"
             >
               AnchikM
             </a>{' '}

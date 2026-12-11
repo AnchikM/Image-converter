@@ -88,7 +88,7 @@ export function ResultsSection({
     <section
       id="results-section"
       aria-labelledby="results-heading"
-      className="anchikm-surface rounded-2xl border border-purple-300/80 p-4 sm:p-5 backdrop-blur-sm dark:border-purple-300/30"
+      className="anchikm-surface rounded-2xl border border-indigo-300/75 p-4 sm:p-5 backdrop-blur-md dark:border-indigo-300/25"
     >
       <div className="flex flex-wrap items-center justify-between gap-3 pb-3.5">
         <div>
@@ -98,7 +98,7 @@ export function ResultsSection({
           >
             {t.results.title}
           </h2>
-          <p className="mt-0.5 flex flex-wrap items-center gap-x-1.5 text-xs text-slate-600 font-mono-tabular dark:text-purple-200/75">
+          <p className="mt-0.5 flex flex-wrap items-center gap-x-1.5 text-xs text-slate-600 font-mono-tabular dark:text-indigo-100/75">
             <span>{formatTranslation(t.results.convertedCount, { count: successfulResults.length })}</span>
             {failedResults.length > 0 && (
               <>
@@ -128,7 +128,7 @@ export function ResultsSection({
           <div
             role="group"
             aria-label={t.results.title}
-            className="inline-flex items-center rounded-xl border border-purple-200/85 bg-purple-50/70 p-0.5 dark:border-purple-300/25 dark:bg-[#191032]"
+            className="inline-flex items-center rounded-xl border border-indigo-200/85 bg-indigo-50/55 p-0.5 dark:border-indigo-300/25 dark:bg-[#0b132e]"
           >
             <button
               type="button"
@@ -138,8 +138,8 @@ export function ResultsSection({
               title={t.results.gridView}
               className={`inline-flex min-h-[34px] cursor-pointer items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium transition-colors whitespace-nowrap ${
                 viewMode === 'grid'
-                  ? 'bg-white text-purple-800 shadow-xs dark:bg-purple-500/25 dark:text-purple-100'
-                  : 'text-slate-600 hover:text-slate-900 dark:text-purple-200/70 dark:hover:text-white'
+                  ? 'bg-white text-indigo-900 shadow-xs dark:bg-transparent dark:bg-gradient-to-r dark:from-violet-600/45 dark:to-sky-500/45 dark:text-white'
+                  : 'text-slate-600 hover:text-slate-900 dark:text-indigo-100/75 dark:hover:text-white'
               }`}
             >
               <LayoutGrid className="h-3.5 w-3.5" aria-hidden="true" />
@@ -153,8 +153,8 @@ export function ResultsSection({
               title={t.results.listView}
               className={`inline-flex min-h-[34px] cursor-pointer items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium transition-colors whitespace-nowrap ${
                 viewMode === 'list'
-                  ? 'bg-white text-purple-800 shadow-xs dark:bg-purple-500/25 dark:text-purple-100'
-                  : 'text-slate-600 hover:text-slate-900 dark:text-purple-200/70 dark:hover:text-white'
+                  ? 'bg-white text-indigo-900 shadow-xs dark:bg-transparent dark:bg-gradient-to-r dark:from-violet-600/45 dark:to-sky-500/45 dark:text-white'
+                  : 'text-slate-600 hover:text-slate-900 dark:text-indigo-100/75 dark:hover:text-white'
               }`}
             >
               <List className="h-3.5 w-3.5" aria-hidden="true" />
@@ -167,7 +167,7 @@ export function ResultsSection({
               type="button"
               disabled={isProcessing || isZipping}
               onClick={onDownloadAllZip}
-              className="anchikm-btn-primary inline-flex min-h-[38px] cursor-pointer items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-500 disabled:cursor-not-allowed disabled:opacity-50 whitespace-nowrap shrink-0"
+              className="anchikm-btn-primary inline-flex min-h-[38px] cursor-pointer items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 disabled:cursor-not-allowed disabled:opacity-50 whitespace-nowrap shrink-0"
             >
               {isZipping ? (
                 <>
@@ -187,7 +187,7 @@ export function ResultsSection({
             type="button"
             disabled={isProcessing || isZipping}
             onClick={onClearAll}
-            className="inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-xl border border-purple-300/80 bg-white px-3.5 py-2 text-xs font-medium text-rose-600 transition-colors hover:border-rose-300 hover:bg-rose-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-500 disabled:cursor-not-allowed disabled:opacity-50 whitespace-nowrap shrink-0 dark:border-purple-500/30 dark:bg-purple-500/10 dark:text-rose-300 dark:hover:border-rose-400/40 dark:hover:bg-rose-500/15"
+            className="inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-xl border border-indigo-300/75 bg-white px-3.5 py-2 text-xs font-medium text-rose-600 transition-colors hover:border-rose-300 hover:bg-rose-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 disabled:cursor-not-allowed disabled:opacity-50 whitespace-nowrap shrink-0 dark:border-indigo-400/30 dark:bg-indigo-500/10 dark:text-rose-300 dark:hover:border-rose-400/40 dark:hover:bg-rose-500/15"
           >
             <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
             <span>{t.results.clearAll}</span>
@@ -200,7 +200,7 @@ export function ResultsSection({
         <div
           role="tablist"
           aria-label={t.settings.versionsTitle}
-          className="mb-3 flex flex-wrap items-center gap-1.5 border-t border-purple-200/60 pt-3 dark:border-purple-500/20"
+          className="mb-3 flex flex-wrap items-center gap-1.5 border-t border-indigo-200/70 pt-3 dark:border-indigo-400/20"
         >
           <button
             type="button"
@@ -209,8 +209,8 @@ export function ResultsSection({
             onClick={() => setActiveVersionTab('all')}
             className={`cursor-pointer rounded-xl border px-3 py-1.5 text-xs font-medium transition-colors ${
               activeVersionTab === 'all'
-                ? 'border-purple-500 bg-purple-500/15 text-purple-800 dark:border-purple-400 dark:bg-purple-500/25 dark:text-purple-100'
-                : 'border-purple-200/80 bg-purple-50/60 text-slate-600 hover:bg-purple-50 dark:border-purple-300/20 dark:bg-[#211542]/75 dark:text-purple-200/80'
+                ? 'border-indigo-400 bg-gradient-to-r from-violet-500/14 via-indigo-500/12 to-sky-500/16 text-indigo-900 dark:border-sky-400 dark:from-violet-500/25 dark:to-sky-500/25 dark:text-sky-100'
+                : 'border-indigo-200/80 bg-indigo-50/50 text-slate-600 hover:bg-indigo-50 dark:border-indigo-300/20 dark:bg-[#10183a]/75 dark:text-indigo-100/80'
             }`}
           >
             {t.results.allVersionsTab} ({results.length})
@@ -227,8 +227,8 @@ export function ResultsSection({
                 onClick={() => setActiveVersionTab(group.id)}
                 className={`cursor-pointer rounded-xl border px-3 py-1.5 text-xs font-medium transition-colors ${
                   active
-                    ? 'border-purple-500 bg-purple-500/15 text-purple-800 dark:border-purple-400 dark:bg-purple-500/25 dark:text-purple-100'
-                    : 'border-purple-200/80 bg-purple-50/60 text-slate-600 hover:bg-purple-50 dark:border-purple-300/20 dark:bg-[#211542]/75 dark:text-purple-200/80'
+                    ? 'border-indigo-400 bg-gradient-to-r from-violet-500/14 via-indigo-500/12 to-sky-500/16 text-indigo-900 dark:border-sky-400 dark:from-violet-500/25 dark:to-sky-500/25 dark:text-sky-100'
+                    : 'border-indigo-200/80 bg-indigo-50/50 text-slate-600 hover:bg-indigo-50 dark:border-indigo-300/20 dark:bg-[#10183a]/75 dark:text-indigo-100/80'
                 }`}
               >
                 {group.name} ({group.count})
@@ -239,7 +239,7 @@ export function ResultsSection({
       )}
 
       {viewMode === 'grid' ? (
-        <div className="grid grid-cols-1 gap-3 border-t border-purple-200/60 pt-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 dark:border-purple-500/20">
+        <div className="grid grid-cols-1 gap-3 border-t border-indigo-200/70 pt-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 dark:border-indigo-400/20">
           {visibleResults.map((item) => {
             if (item.status === 'error') {
               return (
@@ -279,13 +279,13 @@ export function ResultsSection({
             return (
               <div
                 key={item.id}
-                className="flex flex-col overflow-hidden rounded-xl border border-purple-200/85 bg-purple-50/55 transition-colors hover:border-purple-300 dark:border-purple-300/20 dark:bg-[#211542]/85 dark:hover:border-purple-300/45"
+                className="flex flex-col overflow-hidden rounded-xl border border-indigo-200/80 bg-indigo-50/40 transition-colors hover:border-sky-300 dark:border-indigo-300/20 dark:bg-[#10183a]/85 dark:hover:border-sky-300/45"
               >
                 <button
                   type="button"
                   onClick={() => onPreview(item)}
                   aria-label={formatTranslation(t.results.previewAria, { name: item.outputName })}
-                  className="group relative aspect-[4/3] w-full cursor-pointer overflow-hidden border-b border-purple-200/60 checkerboard-bg focus-visible:outline-2 focus-visible:outline-purple-500 dark:border-purple-500/20"
+                  className="group relative aspect-[4/3] w-full cursor-pointer overflow-hidden border-b border-indigo-200/70 checkerboard-bg focus-visible:outline-2 focus-visible:outline-indigo-500 dark:border-indigo-400/20"
                 >
                   <img
                     src={item.thumbnailUrl}
@@ -305,16 +305,16 @@ export function ResultsSection({
                         {item.outputName}
                       </p>
                       {hasMultipleVersions && activeVersionTab === 'all' && (
-                        <span className="shrink-0 text-[10px] font-medium text-purple-700 dark:text-purple-300">
+                        <span className="shrink-0 text-[10px] font-medium text-indigo-700 dark:text-sky-300">
                           {item.versionName}
                         </span>
                       )}
                     </div>
-                    <p className="mt-1 text-[11px] text-slate-500 font-mono-tabular dark:text-purple-200/70">
+                    <p className="mt-1 text-[11px] text-slate-500 font-mono-tabular dark:text-indigo-100/70">
                       <span className="uppercase">{item.outputFormat}</span> · {item.outputWidth}×
                       {item.outputHeight}
                     </p>
-                    <p className="mt-0.5 text-[11px] text-slate-500 font-mono-tabular dark:text-purple-200/70">
+                    <p className="mt-0.5 text-[11px] text-slate-500 font-mono-tabular dark:text-indigo-100/70">
                       {formatBytes(item.originalSize)} → {formatBytes(item.finalSize)}
                       {reduction !== null && (
                         <span className="ms-1 font-semibold text-emerald-700 dark:text-emerald-400">
@@ -358,7 +358,7 @@ export function ResultsSection({
                     <button
                       type="button"
                       onClick={() => onDownloadSingle(item)}
-                      className="inline-flex min-h-[34px] flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-purple-300/80 bg-white px-2.5 py-1 text-xs font-medium text-purple-800 transition-colors hover:bg-purple-50 whitespace-nowrap dark:border-purple-400/30 dark:bg-purple-500/10 dark:text-purple-100 dark:hover:bg-purple-500/20"
+                      className="inline-flex min-h-[34px] flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-indigo-300/75 bg-white px-2.5 py-1 text-xs font-medium text-indigo-900 transition-colors hover:bg-indigo-50 whitespace-nowrap dark:border-indigo-400/30 dark:bg-indigo-500/10 dark:text-sky-100 dark:hover:bg-indigo-500/20"
                     >
                       <Download className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>{t.results.download}</span>
@@ -368,7 +368,7 @@ export function ResultsSection({
                       onClick={() => onDeleteResult(item.id)}
                       aria-label={formatTranslation(t.results.deleteAria, { name: item.outputName })}
                       title={t.results.delete}
-                      className="inline-flex h-[34px] w-[34px] shrink-0 cursor-pointer items-center justify-center rounded-lg border border-purple-200/80 bg-white text-slate-500 transition-colors hover:border-rose-300 hover:bg-rose-50 hover:text-rose-600 dark:border-purple-400/25 dark:bg-purple-500/10 dark:text-purple-200/70 dark:hover:border-rose-400/40 dark:hover:bg-rose-500/15 dark:hover:text-rose-300"
+                      className="inline-flex h-[34px] w-[34px] shrink-0 cursor-pointer items-center justify-center rounded-lg border border-indigo-200/80 bg-white text-slate-500 transition-colors hover:border-rose-300 hover:bg-rose-50 hover:text-rose-600 dark:border-indigo-400/25 dark:bg-indigo-500/10 dark:text-indigo-100/70 dark:hover:border-rose-400/40 dark:hover:bg-rose-500/15 dark:hover:text-rose-300"
                     >
                       <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                     </button>
@@ -379,7 +379,7 @@ export function ResultsSection({
           })}
         </div>
       ) : (
-        <div className="divide-y divide-purple-200/50 border-t border-purple-200/60 dark:divide-purple-500/15 dark:border-purple-500/20">
+        <div className="divide-y divide-indigo-200/60 border-t border-indigo-200/70 dark:divide-indigo-400/15 dark:border-indigo-400/20">
           {visibleResults.map((item) => {
             if (item.status === 'error') {
               return (
@@ -420,14 +420,14 @@ export function ResultsSection({
             return (
               <div
                 key={item.id}
-                className="flex flex-wrap items-center justify-between gap-3 py-2.5 transition-colors hover:bg-purple-50/40 dark:hover:bg-purple-500/5"
+                className="flex flex-wrap items-center justify-between gap-3 py-2.5 transition-colors hover:bg-indigo-50/40 dark:hover:bg-indigo-500/5"
               >
                 <div className="flex min-w-0 flex-1 items-center gap-3">
                   <button
                     type="button"
                     onClick={() => onPreview(item)}
                     aria-label={formatTranslation(t.results.previewAria, { name: item.outputName })}
-                    className="group relative h-11 w-11 shrink-0 cursor-pointer overflow-hidden rounded-lg border border-purple-200/80 checkerboard-bg focus-visible:outline-2 focus-visible:outline-purple-500 dark:border-purple-500/25"
+                    className="group relative h-11 w-11 shrink-0 cursor-pointer overflow-hidden rounded-lg border border-indigo-200/80 checkerboard-bg focus-visible:outline-2 focus-visible:outline-indigo-500 dark:border-indigo-400/25"
                   >
                     <img
                       src={item.thumbnailUrl}
@@ -446,12 +446,12 @@ export function ResultsSection({
                         {item.outputName}
                       </p>
                       {hasMultipleVersions && activeVersionTab === 'all' && (
-                        <span className="shrink-0 text-[10px] font-medium text-purple-700 dark:text-purple-300">
+                        <span className="shrink-0 text-[10px] font-medium text-indigo-700 dark:text-sky-300">
                           · {item.versionName}
                         </span>
                       )}
                     </div>
-                    <p className="mt-0.5 flex flex-wrap items-center gap-x-1.5 text-[11px] text-slate-500 font-mono-tabular dark:text-purple-200/70">
+                    <p className="mt-0.5 flex flex-wrap items-center gap-x-1.5 text-[11px] text-slate-500 font-mono-tabular dark:text-indigo-100/70">
                       <span className="uppercase">{item.outputFormat}</span>
                       <span aria-hidden="true">·</span>
                       <span>
@@ -496,7 +496,7 @@ export function ResultsSection({
                   <button
                     type="button"
                     onClick={() => onPreview(item)}
-                    className="inline-flex min-h-[34px] cursor-pointer items-center gap-1.5 rounded-lg border border-purple-300/80 bg-white px-2.5 py-1 text-xs font-medium text-purple-800 transition-colors hover:bg-purple-50 whitespace-nowrap dark:border-purple-400/30 dark:bg-purple-500/10 dark:text-purple-100 dark:hover:bg-purple-500/20"
+                    className="inline-flex min-h-[34px] cursor-pointer items-center gap-1.5 rounded-lg border border-indigo-300/75 bg-white px-2.5 py-1 text-xs font-medium text-indigo-900 transition-colors hover:bg-indigo-50 whitespace-nowrap dark:border-indigo-400/30 dark:bg-indigo-500/10 dark:text-sky-100 dark:hover:bg-indigo-500/20"
                   >
                     <Expand className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>{t.results.preview}</span>
@@ -504,7 +504,7 @@ export function ResultsSection({
                   <button
                     type="button"
                     onClick={() => onDownloadSingle(item)}
-                    className="inline-flex min-h-[34px] cursor-pointer items-center gap-1.5 rounded-lg border border-purple-300/80 bg-white px-2.5 py-1 text-xs font-medium text-purple-800 transition-colors hover:bg-purple-50 whitespace-nowrap dark:border-purple-400/30 dark:bg-purple-500/10 dark:text-purple-100 dark:hover:bg-purple-500/20"
+                    className="inline-flex min-h-[34px] cursor-pointer items-center gap-1.5 rounded-lg border border-indigo-300/75 bg-white px-2.5 py-1 text-xs font-medium text-indigo-900 transition-colors hover:bg-indigo-50 whitespace-nowrap dark:border-indigo-400/30 dark:bg-indigo-500/10 dark:text-sky-100 dark:hover:bg-indigo-500/20"
                   >
                     <Download className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>{t.results.download}</span>
@@ -514,7 +514,7 @@ export function ResultsSection({
                     onClick={() => onDeleteResult(item.id)}
                     aria-label={formatTranslation(t.results.deleteAria, { name: item.outputName })}
                     title={t.results.delete}
-                    className="inline-flex min-h-[34px] cursor-pointer items-center gap-1.5 rounded-lg border border-purple-200/80 bg-white px-2.5 py-1 text-xs font-medium text-slate-600 transition-colors hover:border-rose-300 hover:bg-rose-50 hover:text-rose-600 whitespace-nowrap dark:border-purple-400/25 dark:bg-purple-500/10 dark:text-purple-200/80 dark:hover:border-rose-400/40 dark:hover:bg-rose-500/15 dark:hover:text-rose-300"
+                    className="inline-flex min-h-[34px] cursor-pointer items-center gap-1.5 rounded-lg border border-indigo-200/80 bg-white px-2.5 py-1 text-xs font-medium text-slate-600 transition-colors hover:border-rose-300 hover:bg-rose-50 hover:text-rose-600 whitespace-nowrap dark:border-indigo-400/25 dark:bg-indigo-500/10 dark:text-indigo-100/80 dark:hover:border-rose-400/40 dark:hover:bg-rose-500/15 dark:hover:text-rose-300"
                   >
                     <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>{t.results.delete}</span>

@@ -16,7 +16,7 @@ export function PromoBanner({
     <section aria-labelledby="other-projects-heading" className="mt-5">
       <h2
         id="other-projects-heading"
-        className="mb-2 text-[11px] font-semibold tracking-wider text-purple-700/85 uppercase dark:text-purple-300/80"
+        className="mb-2 text-[11px] font-semibold tracking-wider text-indigo-700/85 uppercase dark:text-sky-300/85"
       >
         {t.promo.sectionTitle}
       </h2>
@@ -27,10 +27,10 @@ export function PromoBanner({
           target="_blank"
           rel="noopener noreferrer"
           onClick={onSmartReaderClick}
-          className="anchikm-surface anchikm-surface-interactive group flex h-full items-center justify-between gap-3.5 rounded-2xl border border-purple-300/80 px-4 py-3.5 backdrop-blur-sm transition-colors hover:border-purple-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-500 dark:border-purple-300/25 dark:hover:border-fuchsia-300/50"
+          className="anchikm-surface anchikm-surface-interactive group flex h-full items-center justify-between gap-3.5 rounded-2xl border border-indigo-300/75 px-4 py-3.5 backdrop-blur-md transition-colors hover:border-sky-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 dark:border-indigo-300/25 dark:hover:border-sky-300/55"
         >
           <div className="flex min-w-0 items-start gap-3 sm:items-center">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-purple-300/75 bg-gradient-to-br from-purple-100/90 via-violet-100/85 to-fuchsia-100/80 p-1 shadow-2xs transition-colors group-hover:border-purple-400 dark:border-purple-400/35 dark:from-[#23194a] dark:via-[#2a1d57] dark:to-[#1e1642] dark:group-hover:border-purple-400/60">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-indigo-300/75 bg-gradient-to-br from-violet-100/90 via-indigo-100/85 to-sky-100/80 p-1 shadow-2xs transition-colors group-hover:border-sky-400 dark:border-indigo-400/35 dark:from-[#1b2252] dark:via-[#192b60] dark:to-[#13254b] dark:group-hover:border-sky-300/60">
               <img
                 src="/assets/smart-reader-icon.webp"
                 alt="AnchikM Smart Reader"
@@ -45,14 +45,14 @@ export function PromoBanner({
               <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                 AnchikM Smart Reader
               </h3>
-              <p className="mt-0.5 text-xs leading-relaxed text-slate-600 dark:text-purple-200/75">
+              <p className="mt-0.5 text-xs leading-relaxed text-slate-600 dark:text-indigo-100/75">
                 {t.promo.smartReaderDescription}
               </p>
             </div>
           </div>
 
           <ExternalLink
-            className="h-4 w-4 shrink-0 text-purple-500 transition-transform duration-150 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5 dark:text-purple-300"
+            className="h-4 w-4 shrink-0 text-indigo-600 transition-transform duration-150 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5 dark:text-sky-300"
             aria-hidden="true"
           />
         </a>
@@ -62,10 +62,10 @@ export function PromoBanner({
           target="_blank"
           rel="noopener noreferrer"
           onClick={onSmartDreamDiaryClick}
-          className="anchikm-surface anchikm-surface-interactive group flex h-full items-center justify-between gap-3.5 rounded-2xl border border-purple-300/80 px-4 py-3.5 backdrop-blur-sm transition-colors hover:border-purple-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-500 dark:border-purple-300/25 dark:hover:border-fuchsia-300/50"
+          className="anchikm-surface anchikm-surface-interactive group flex h-full items-center justify-between gap-3.5 rounded-2xl border border-indigo-300/75 px-4 py-3.5 backdrop-blur-md transition-colors hover:border-sky-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 dark:border-indigo-300/25 dark:hover:border-sky-300/55"
         >
           <div className="flex min-w-0 items-start gap-3 sm:items-center">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-purple-300/75 bg-[#120d2d] shadow-2xs transition-colors group-hover:border-purple-400 dark:border-purple-400/35 dark:group-hover:border-purple-400/60">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-indigo-300/75 bg-[#0e1535] shadow-2xs transition-colors group-hover:border-sky-400 dark:border-indigo-400/35 dark:group-hover:border-sky-300/60">
               <img
                 src="/assets/smart-dream-diary-icon.webp"
                 alt="AnchikM Smart Dream Diary"
@@ -80,14 +80,14 @@ export function PromoBanner({
               <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                 AnchikM Smart Dream Diary
               </h3>
-              <p className="mt-0.5 text-xs leading-relaxed text-slate-600 dark:text-purple-200/75">
+              <p className="mt-0.5 text-xs leading-relaxed text-slate-600 dark:text-indigo-100/75">
                 {t.promo.smartDreamDiaryDescription}
               </p>
             </div>
           </div>
 
           <ExternalLink
-            className="h-4 w-4 shrink-0 text-purple-500 transition-transform duration-150 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5 dark:text-purple-300"
+            className="h-4 w-4 shrink-0 text-indigo-600 transition-transform duration-150 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5 dark:text-sky-300"
             aria-hidden="true"
           />
         </a>

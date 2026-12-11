@@ -80,7 +80,7 @@ export function UploadSection({
     <section
       id="upload-section"
       aria-labelledby="upload-heading"
-      className="anchikm-surface rounded-2xl border border-purple-300/80 p-4 sm:p-5 backdrop-blur-sm dark:border-purple-300/30"
+      className="anchikm-surface rounded-2xl border border-indigo-300/75 p-4 sm:p-5 backdrop-blur-md dark:border-indigo-300/25"
     >
       <div className="flex flex-wrap items-center justify-between gap-3 pb-3.5">
         <div className="min-w-0">
@@ -90,7 +90,7 @@ export function UploadSection({
           >
             {t.upload.title}
           </h2>
-          <p className="mt-0.5 text-xs text-slate-600 font-mono-tabular dark:text-purple-200/70">
+          <p className="mt-0.5 text-xs text-slate-600 font-mono-tabular dark:text-indigo-100/75">
             {images.length === 0
               ? t.upload.subtitleEmpty
               : formatTranslation(t.upload.summary, {
@@ -107,7 +107,7 @@ export function UploadSection({
               type="button"
               disabled={isProcessing}
               onClick={onClearAll}
-              className="inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-xl border border-purple-300/80 bg-white px-3 py-1.5 text-xs font-medium text-rose-600 transition-colors hover:border-rose-300 hover:bg-rose-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-500 disabled:cursor-not-allowed disabled:opacity-50 whitespace-nowrap shrink-0 dark:border-purple-500/30 dark:bg-purple-500/10 dark:text-rose-300 dark:hover:border-rose-400/40 dark:hover:bg-rose-500/15"
+              className="inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-xl border border-indigo-300/75 bg-white px-3 py-1.5 text-xs font-medium text-rose-600 transition-colors hover:border-rose-300 hover:bg-rose-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 disabled:cursor-not-allowed disabled:opacity-50 whitespace-nowrap shrink-0 dark:border-indigo-400/30 dark:bg-indigo-500/10 dark:text-rose-300 dark:hover:border-rose-400/40 dark:hover:bg-rose-500/15"
             >
               <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
               <span>{t.upload.clearAll}</span>
@@ -142,13 +142,13 @@ export function UploadSection({
         onDragOver={handleDragOver}
         onDragLeave={handleDragLeave}
         onDrop={handleDrop}
-        className={`flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed px-5 py-6 text-center transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-500 ${
+        className={`flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed px-5 py-6 text-center transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 ${
           isDragging
-            ? 'border-pink-500 bg-purple-100/75 dark:border-fuchsia-400 dark:bg-purple-500/25'
-            : 'border-purple-500/75 bg-purple-50/70 hover:border-purple-600 hover:bg-purple-100/60 dark:border-purple-400/80 dark:bg-[#1b1138]/75 dark:hover:border-fuchsia-300/85 dark:hover:bg-[#231647]/85'
+            ? 'border-sky-500 bg-gradient-to-br from-violet-100/90 via-indigo-100/85 to-sky-100/95 dark:border-sky-300 dark:from-[#262b6e]/90 dark:via-[#1e3274]/85 dark:to-[#133e7a]/90'
+            : 'border-indigo-400/80 bg-gradient-to-br from-violet-100/70 via-indigo-50/75 to-sky-100/80 hover:border-sky-500 hover:from-violet-100/85 hover:to-sky-100/95 dark:border-indigo-400/80 dark:from-[#1b2056]/85 dark:via-[#17265c]/80 dark:to-[#102e5e]/85 dark:hover:border-sky-300 dark:hover:from-[#212764]/90 dark:hover:to-[#133870]/90'
         } ${isProcessing ? 'pointer-events-none opacity-60' : ''}`}
       >
-        <div className="mb-2.5 flex h-10 w-10 items-center justify-center rounded-xl border border-purple-300/70 bg-white text-purple-600 dark:border-purple-400/30 dark:bg-purple-500/15 dark:text-purple-200">
+        <div className="mb-2.5 flex h-10 w-10 items-center justify-center rounded-xl border border-indigo-300/75 bg-white/95 text-indigo-600 shadow-2xs dark:border-sky-300/35 dark:bg-indigo-500/20 dark:text-sky-200">
           <Upload className="h-5 w-5" aria-hidden="true" />
         </div>
 
@@ -156,11 +156,11 @@ export function UploadSection({
           {isDragging ? t.upload.dropTitleActive : t.upload.dropTitle}
         </p>
 
-        <span className="anchikm-btn-primary mt-3 inline-flex min-h-[38px] items-center justify-center rounded-xl px-4 py-2 text-xs font-semibold shadow-sm whitespace-nowrap">
+        <span className="anchikm-btn-primary mt-3 inline-flex min-h-[38px] items-center justify-center rounded-xl px-4 py-2 text-xs font-semibold whitespace-nowrap">
           {t.upload.chooseImages}
         </span>
 
-        <p className="mt-2.5 text-[11px] text-slate-500 dark:text-purple-200/65">
+        <p className="mt-2.5 text-[11px] text-indigo-900/65 dark:text-sky-100/75">
           {isInspecting ? t.upload.readingDimensions : t.upload.supportedFormats}
         </p>
       </div>
@@ -205,10 +205,10 @@ export function UploadSection({
             {images.map((item) => (
               <div
                 key={item.id}
-                className="flex items-center justify-between gap-2.5 rounded-xl border border-purple-200/80 bg-purple-50/55 p-2 transition-colors hover:border-purple-300 dark:border-purple-300/20 dark:bg-[#211542]/80 dark:hover:border-purple-300/40"
+                className="flex items-center justify-between gap-2.5 rounded-xl border border-indigo-200/80 bg-indigo-50/45 p-2 transition-colors hover:border-sky-300 dark:border-indigo-300/20 dark:bg-[#101c3f]/85 dark:hover:border-sky-300/45"
               >
                 <div className="flex min-w-0 items-center gap-2.5">
-                  <div className="h-10 w-10 shrink-0 overflow-hidden rounded-lg border border-purple-200/80 checkerboard-bg dark:border-purple-500/25">
+                  <div className="h-10 w-10 shrink-0 overflow-hidden rounded-lg border border-indigo-200/80 checkerboard-bg dark:border-indigo-400/25">
                     <img
                       src={item.thumbnailUrl}
                       alt={item.name}
@@ -220,7 +220,7 @@ export function UploadSection({
                     <p className="truncate text-xs font-semibold text-slate-900 dark:text-slate-100">
                       {item.name}
                     </p>
-                    <p className="mt-0.5 truncate text-[11px] text-slate-500 font-mono-tabular dark:text-purple-200/65">
+                    <p className="mt-0.5 truncate text-[11px] text-slate-500 font-mono-tabular dark:text-indigo-100/65">
                       {item.originalWidth}×{item.originalHeight} · {item.originalFormat} ·{' '}
                       {formatBytes(item.originalSize)}
                       {item.isAnimated ? ` · ${t.upload.animatedBadge}` : ''}
@@ -233,7 +233,7 @@ export function UploadSection({
                   disabled={isProcessing}
                   onClick={() => onRemoveImage(item.id)}
                   aria-label={formatTranslation(t.upload.removeAria, { name: item.name })}
-                  className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-rose-50 hover:text-rose-600 disabled:cursor-not-allowed disabled:opacity-40 dark:text-purple-200/50 dark:hover:bg-rose-500/15 dark:hover:text-rose-300"
+                  className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-rose-50 hover:text-rose-600 disabled:cursor-not-allowed disabled:opacity-40 dark:text-indigo-200/55 dark:hover:bg-rose-500/15 dark:hover:text-rose-300"
                 >
                   <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                 </button>

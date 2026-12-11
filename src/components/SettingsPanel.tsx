@@ -258,7 +258,7 @@ export function SettingsPanel({
     <section
       id="settings-section"
       aria-labelledby="settings-heading"
-      className="anchikm-surface rounded-2xl border border-purple-300/80 p-4 sm:p-5 backdrop-blur-sm dark:border-purple-300/30"
+      className="anchikm-surface rounded-2xl border border-indigo-300/75 p-4 sm:p-5 backdrop-blur-md dark:border-indigo-300/25"
     >
       <div className="flex items-center justify-between gap-3">
         <div>
@@ -268,12 +268,12 @@ export function SettingsPanel({
           >
             {t.settings.title}
           </h2>
-          <p className="mt-0.5 text-xs text-slate-600 dark:text-purple-200/70">
+          <p className="mt-0.5 text-xs text-slate-600 dark:text-indigo-100/75">
             {t.settings.subtitle}
           </p>
         </div>
         {imageCount > 0 && (
-          <span className="text-xs font-medium text-purple-700 font-mono-tabular dark:text-purple-300">
+          <span className="text-xs font-medium text-indigo-700 font-mono-tabular dark:text-sky-300">
             {formatTranslation(t.settings.queuedCount, { count: imageCount })}
           </span>
         )}
@@ -305,7 +305,7 @@ export function SettingsPanel({
         <div>
           <label
             htmlFor="resize-width"
-            className="block text-xs font-medium text-slate-700 dark:text-purple-100/90"
+            className="block text-xs font-medium text-slate-700 dark:text-indigo-100/90"
           >
             {t.settings.widthLabel}
           </label>
@@ -322,14 +322,14 @@ export function SettingsPanel({
             disabled={progress.isProcessing || isOriginalMode}
             value={isOriginalMode ? '' : settings.widthInput}
             onChange={(event) => handleDimensionChange('widthInput', event.target.value)}
-            className="mt-1 block w-full min-h-[38px] rounded-xl border border-purple-200/90 bg-white px-3 py-1.5 text-sm text-slate-900 font-mono-tabular placeholder:text-slate-400 focus:border-purple-500 focus:outline-none focus:ring-1 focus:ring-purple-500 disabled:cursor-not-allowed disabled:opacity-55 dark:border-purple-300/25 dark:bg-[#191032] dark:text-slate-100 dark:placeholder:text-purple-300/45"
+            className="mt-1 block w-full min-h-[38px] rounded-xl border border-indigo-200/90 bg-white px-3 py-1.5 text-sm text-slate-900 font-mono-tabular placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500 disabled:cursor-not-allowed disabled:opacity-55 dark:border-indigo-300/25 dark:bg-[#0b132e] dark:text-slate-100 dark:placeholder:text-indigo-200/45"
           />
         </div>
 
         <div>
           <label
             htmlFor="resize-height"
-            className="block text-xs font-medium text-slate-700 dark:text-purple-100/90"
+            className="block text-xs font-medium text-slate-700 dark:text-indigo-100/90"
           >
             {t.settings.heightLabel}
           </label>
@@ -345,25 +345,25 @@ export function SettingsPanel({
             disabled={progress.isProcessing || isOriginalMode}
             value={isOriginalMode ? '' : settings.heightInput}
             onChange={(event) => handleDimensionChange('heightInput', event.target.value)}
-            className="mt-1 block w-full min-h-[38px] rounded-xl border border-purple-200/90 bg-white px-3 py-1.5 text-sm text-slate-900 font-mono-tabular placeholder:text-slate-400 focus:border-purple-500 focus:outline-none focus:ring-1 focus:ring-purple-500 disabled:cursor-not-allowed disabled:opacity-55 dark:border-purple-300/25 dark:bg-[#191032] dark:text-slate-100 dark:placeholder:text-purple-300/45"
+            className="mt-1 block w-full min-h-[38px] rounded-xl border border-indigo-200/90 bg-white px-3 py-1.5 text-sm text-slate-900 font-mono-tabular placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500 disabled:cursor-not-allowed disabled:opacity-55 dark:border-indigo-300/25 dark:bg-[#0b132e] dark:text-slate-100 dark:placeholder:text-indigo-200/45"
           />
         </div>
       </div>
 
-      <p className="mt-1.5 text-[11px] text-slate-500 dark:text-purple-200/65">
+      <p className="mt-1.5 text-[11px] text-slate-500 dark:text-indigo-100/65">
         {getSizingBehaviorSummary()}
       </p>
 
       {/* Resize Mode with Visual Icons */}
       {bothDimensionsSet && (
         <div className="mt-3.5">
-          <span className="block text-xs font-medium text-slate-700 dark:text-purple-100/90">
+          <span className="block text-xs font-medium text-slate-700 dark:text-indigo-100/90">
             {t.settings.resizeModeLabel}
           </span>
           <div
             role="radiogroup"
             aria-label={t.settings.resizeModeLabel}
-            className="mt-1.5 grid grid-cols-3 gap-1.5 rounded-xl border border-purple-200/80 bg-purple-50/70 p-1 dark:border-purple-300/20 dark:bg-[#191032]/90"
+            className="mt-1.5 grid grid-cols-3 gap-1.5 rounded-xl border border-indigo-200/85 bg-indigo-50/55 p-1 dark:border-indigo-300/20 dark:bg-[#0b132e]/90"
           >
             {resizeModes.map((mode) => {
               const isSelected = settings.resizeMode === mode.id;
@@ -376,10 +376,10 @@ export function SettingsPanel({
                   title={mode.description}
                   disabled={progress.isProcessing}
                   onClick={() => onChangeSettings({ ...settings, resizeMode: mode.id })}
-                  className={`inline-flex min-h-[36px] cursor-pointer items-center justify-center gap-1.5 rounded-lg px-2 py-1 text-xs font-medium transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-purple-500 disabled:cursor-not-allowed disabled:opacity-50 ${
+                  className={`inline-flex min-h-[36px] cursor-pointer items-center justify-center gap-1.5 rounded-lg px-2 py-1 text-xs font-medium transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-indigo-500 disabled:cursor-not-allowed disabled:opacity-50 ${
                     isSelected
-                      ? 'border border-purple-400/70 bg-white text-purple-800 shadow-xs dark:border-purple-400/40 dark:bg-purple-500/25 dark:text-purple-100'
-                      : 'text-slate-600 hover:text-slate-900 dark:text-purple-200/70 dark:hover:text-white'
+                      ? 'border border-indigo-400/70 bg-white text-indigo-900 shadow-xs dark:border-sky-400/55 dark:bg-transparent dark:bg-gradient-to-r dark:from-violet-600/45 dark:via-indigo-500/40 dark:to-sky-500/45 dark:text-white'
+                      : 'text-slate-600 hover:text-slate-900 dark:text-indigo-100/75 dark:hover:text-white'
                   }`}
                 >
                   <ResizeModeIcon mode={mode.id} />
@@ -392,12 +392,12 @@ export function SettingsPanel({
       )}
 
       {/* Format & Quality / Target File Size */}
-      <div className="mt-3.5 border-t border-purple-200/60 pt-3.5 dark:border-purple-500/20">
+      <div className="mt-3.5 border-t border-indigo-200/70 pt-3.5 dark:border-indigo-400/20">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
           <div>
             <label
               htmlFor="output-format"
-              className="block text-xs font-medium text-slate-700 dark:text-purple-100/90"
+              className="block text-xs font-medium text-slate-700 dark:text-indigo-100/90"
             >
               {t.settings.outputFormatLabel}
             </label>
@@ -422,7 +422,7 @@ export function SettingsPanel({
                   <div
                     role="tablist"
                     aria-label={t.settings.qualityLabel}
-                    className="inline-flex rounded-lg border border-purple-200/85 bg-purple-50/75 p-0.5 text-[11px] dark:border-purple-300/25 dark:bg-[#191032]"
+                    className="inline-flex rounded-lg border border-indigo-200/85 bg-indigo-50/60 p-0.5 text-[11px] dark:border-indigo-300/25 dark:bg-[#0b132e]"
                   >
                     <button
                       type="button"
@@ -434,8 +434,8 @@ export function SettingsPanel({
                       }
                       className={`cursor-pointer rounded-md px-2 py-0.5 font-medium transition-colors ${
                         settings.optimizationMode === 'quality'
-                          ? 'bg-white text-purple-800 shadow-2xs dark:bg-purple-500/25 dark:text-purple-100'
-                          : 'text-slate-600 hover:text-slate-900 dark:text-purple-200/70'
+                          ? 'bg-white text-indigo-900 shadow-2xs dark:bg-transparent dark:bg-gradient-to-r dark:from-violet-600/45 dark:to-sky-500/45 dark:text-white'
+                          : 'text-slate-600 hover:text-slate-900 dark:text-indigo-100/75'
                       }`}
                     >
                       {t.settings.qualityLabel}
@@ -450,8 +450,8 @@ export function SettingsPanel({
                       }
                       className={`cursor-pointer rounded-md px-2 py-0.5 font-medium transition-colors ${
                         settings.optimizationMode === 'targetSize'
-                          ? 'bg-white text-purple-800 shadow-2xs dark:bg-purple-500/25 dark:text-purple-100'
-                          : 'text-slate-600 hover:text-slate-900 dark:text-purple-200/70'
+                          ? 'bg-white text-indigo-900 shadow-2xs dark:bg-transparent dark:bg-gradient-to-r dark:from-violet-600/45 dark:to-sky-500/45 dark:text-white'
+                          : 'text-slate-600 hover:text-slate-900 dark:text-indigo-100/75'
                       }`}
                     >
                       {t.settings.targetSizeLabel}
@@ -459,7 +459,7 @@ export function SettingsPanel({
                   </div>
 
                   {settings.optimizationMode === 'quality' && (
-                    <span className="text-xs font-semibold text-purple-700 font-mono-tabular dark:text-purple-300">
+                    <span className="text-xs font-semibold text-indigo-700 font-mono-tabular dark:text-sky-300">
                       {settings.quality}%
                     </span>
                   )}
@@ -480,7 +480,7 @@ export function SettingsPanel({
                         quality: Number(event.target.value),
                       })
                     }
-                    className="mt-3 block w-full cursor-pointer accent-purple-600 disabled:cursor-not-allowed disabled:opacity-40 dark:accent-fuchsia-400"
+                    className="mt-3 block w-full cursor-pointer accent-indigo-600 disabled:cursor-not-allowed disabled:opacity-40 dark:accent-sky-400"
                   />
                 ) : (
                   <div className="mt-1.5 flex items-center gap-1.5">
@@ -498,7 +498,7 @@ export function SettingsPanel({
                           targetSizeValue: e.target.value,
                         })
                       }
-                      className="min-h-[36px] min-w-0 flex-1 rounded-xl border border-purple-200/90 bg-white px-2.5 py-1 text-sm font-mono-tabular text-slate-900 focus:border-purple-500 focus:outline-none focus:ring-1 focus:ring-purple-500 dark:border-purple-300/25 dark:bg-[#191032] dark:text-slate-100"
+                      className="min-h-[36px] min-w-0 flex-1 rounded-xl border border-indigo-200/90 bg-white px-2.5 py-1 text-sm font-mono-tabular text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500 dark:border-indigo-300/25 dark:bg-[#0b132e] dark:text-slate-100"
                     />
                     <select
                       disabled={progress.isProcessing}
@@ -510,7 +510,7 @@ export function SettingsPanel({
                           targetSizeUnit: e.target.value as TargetSizeUnit,
                         })
                       }
-                      className="min-h-[36px] cursor-pointer rounded-xl border border-purple-200/90 bg-white px-2.5 py-1 text-xs font-semibold text-slate-800 focus:border-purple-500 focus:outline-none dark:border-purple-300/25 dark:bg-[#191032] dark:text-slate-100"
+                      className="min-h-[36px] cursor-pointer rounded-xl border border-indigo-200/90 bg-white px-2.5 py-1 text-xs font-semibold text-slate-800 focus:border-indigo-500 focus:outline-none dark:border-indigo-300/25 dark:bg-[#0b132e] dark:text-slate-100"
                     >
                       <option value="KB">KB</option>
                       <option value="MB">MB</option>
@@ -522,7 +522,7 @@ export function SettingsPanel({
               <div>
                 <label
                   htmlFor="ico-size-preset"
-                  className="block text-xs font-medium text-slate-700 dark:text-purple-100/90"
+                  className="block text-xs font-medium text-slate-700 dark:text-indigo-100/90"
                 >
                   {t.settings.icoSizesLabel}
                 </label>
@@ -540,7 +540,7 @@ export function SettingsPanel({
                           : [];
                     onChangeSettings({ ...settings, icoSizes });
                   }}
-                  className="mt-1 block w-full min-h-[38px] cursor-pointer rounded-xl border border-purple-200/90 bg-white px-3 py-1.5 text-xs font-medium text-slate-900 focus:border-purple-500 focus:outline-none dark:border-purple-300/25 dark:bg-[#191032] dark:text-slate-100"
+                  className="mt-1 block w-full min-h-[38px] cursor-pointer rounded-xl border border-indigo-200/90 bg-white px-3 py-1.5 text-xs font-medium text-slate-900 focus:border-indigo-500 focus:outline-none dark:border-indigo-300/25 dark:bg-[#0b132e] dark:text-slate-100"
                 >
                   <option value="favicon">{t.settings.icoFaviconSet}</option>
                   <option value="full">{t.settings.icoFullSet}</option>
@@ -550,10 +550,10 @@ export function SettingsPanel({
             ) : (
               <div>
                 <div className="flex items-center justify-between">
-                  <span className="block text-xs font-medium text-slate-700 dark:text-purple-100/90">
+                  <span className="block text-xs font-medium text-slate-700 dark:text-indigo-100/90">
                     {t.settings.qualityLabel}
                   </span>
-                  <span className="text-xs font-semibold text-purple-700 font-mono-tabular dark:text-purple-300">
+                  <span className="text-xs font-semibold text-indigo-700 font-mono-tabular dark:text-sky-300">
                     {settings.outputFormat === 'gif'
                       ? t.settings.palette256
                       : FORMAT_META[settings.outputFormat].supportsTransparency
@@ -561,13 +561,13 @@ export function SettingsPanel({
                         : t.settings.qualityUnsupportedBadge}
                   </span>
                 </div>
-                <div className="mt-3 h-2 w-full rounded-full bg-purple-100/80 dark:bg-purple-950/60" />
+                <div className="mt-3 h-2 w-full rounded-full bg-indigo-100/90 dark:bg-indigo-950/70" />
               </div>
             )}
           </div>
         </div>
 
-        <p className="mt-2 text-[11px] text-slate-500 dark:text-purple-200/65">
+        <p className="mt-2 text-[11px] text-slate-500 dark:text-indigo-100/65">
           {supportsQuality && settings.optimizationMode === 'targetSize'
             ? t.settings.targetSizeHint
             : getFormatHint(settings.outputFormat)}
@@ -612,14 +612,14 @@ export function SettingsPanel({
       {/* Primary Convert Action directly below settings */}
       <div
         id="convert-section"
-        className="mt-4 border-t border-purple-200/60 pt-4 dark:border-purple-500/20"
+        className="mt-4 border-t border-indigo-200/70 pt-4 dark:border-indigo-400/20"
       >
         <div className="flex items-center gap-2.5">
           <button
             type="button"
             disabled={imageCount === 0 || progress.isProcessing}
             onClick={onConvert}
-            className="anchikm-btn-primary inline-flex min-h-[44px] flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-500 disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-400 disabled:shadow-none dark:disabled:bg-purple-950/60 dark:disabled:text-purple-300/40"
+            className="anchikm-btn-primary inline-flex min-h-[44px] flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 disabled:cursor-not-allowed disabled:bg-indigo-100/80 disabled:text-indigo-400 dark:disabled:bg-[#18224c] dark:disabled:text-indigo-200/45"
           >
             {progress.isProcessing ? (
               <>
@@ -637,7 +637,7 @@ export function SettingsPanel({
           </button>
 
           {activeVersions.length > 1 && imageCount > 0 && !progress.isProcessing && (
-            <span className="shrink-0 rounded-xl border border-purple-300/80 bg-purple-50/70 px-3 py-2.5 text-xs font-semibold text-purple-800 font-mono-tabular dark:border-purple-400/30 dark:bg-purple-500/15 dark:text-purple-200">
+            <span className="shrink-0 rounded-xl border border-indigo-300/75 bg-indigo-50/75 px-3 py-2.5 text-xs font-semibold text-indigo-900 font-mono-tabular dark:border-indigo-400/30 dark:bg-indigo-500/15 dark:text-sky-200">
               {formatTranslation(t.settings.expectedTotalBadge, {
                 count: expectedTotalOutputs,
               })}
@@ -647,7 +647,7 @@ export function SettingsPanel({
 
         {progress.isProcessing && (
           <div className="mt-3 space-y-1.5" aria-live="polite">
-            <div className="flex items-center justify-between gap-2 text-xs text-slate-600 dark:text-purple-200/80">
+            <div className="flex items-center justify-between gap-2 text-xs text-slate-600 dark:text-indigo-100/80">
               <span className="truncate">
                 {progress.currentFileName || t.settings.processingBatch}
               </span>
@@ -655,9 +655,9 @@ export function SettingsPanel({
                 {progress.processed} / {progress.total}
               </span>
             </div>
-            <div className="h-2 w-full overflow-hidden rounded-full bg-purple-100 dark:bg-purple-950/80">
+            <div className="h-2 w-full overflow-hidden rounded-full bg-indigo-100 dark:bg-indigo-950/80">
               <div
-                className="h-full rounded-full bg-gradient-to-r from-violet-600 via-fuchsia-500 to-pink-500 transition-all duration-150"
+                className="h-full rounded-full bg-gradient-to-r from-violet-500 via-indigo-400 to-sky-400 transition-all duration-150"
                 style={{ width: `${progressPercent}%` }}
               />
             </div>
@@ -665,7 +665,7 @@ export function SettingsPanel({
         )}
 
         {!progress.isProcessing && hasResults && (
-          <p className="mt-2.5 text-[11px] text-slate-500 dark:text-purple-200/65">
+          <p className="mt-2.5 text-[11px] text-slate-500 dark:text-indigo-100/65">
             {t.settings.reconvertHint}
           </p>
         )}

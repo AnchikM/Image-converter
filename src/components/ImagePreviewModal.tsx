@@ -35,13 +35,13 @@ export function ImagePreviewModal({ item, t, onClose, onDownload }: ImagePreview
       aria-modal="true"
       aria-labelledby="preview-modal-title"
       onClick={onClose}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#090717]/80 p-4 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#040918]/80 p-4 backdrop-blur-xs"
     >
       <div
         onClick={(event) => event.stopPropagation()}
-        className="anchikm-surface-solid flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-purple-300/85 dark:border-purple-300/30"
+        className="anchikm-surface-solid flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-indigo-300/80 dark:border-indigo-300/30"
       >
-        <div className="flex items-center justify-between gap-4 border-b border-purple-200/70 px-5 py-3.5 dark:border-purple-500/20">
+        <div className="flex items-center justify-between gap-4 border-b border-indigo-200/75 px-5 py-3.5 dark:border-indigo-400/20">
           <div className="min-w-0">
             <h3
               id="preview-modal-title"
@@ -49,7 +49,7 @@ export function ImagePreviewModal({ item, t, onClose, onDownload }: ImagePreview
             >
               {item.outputName}
             </h3>
-            <p className="mt-0.5 flex flex-wrap items-center gap-x-1.5 text-xs text-slate-500 font-mono-tabular dark:text-purple-200/75">
+            <p className="mt-0.5 flex flex-wrap items-center gap-x-1.5 text-xs text-slate-500 font-mono-tabular dark:text-indigo-100/75">
               <span className="uppercase">{item.outputFormat}</span>
               <span aria-hidden="true">·</span>
               <span>
@@ -83,7 +83,7 @@ export function ImagePreviewModal({ item, t, onClose, onDownload }: ImagePreview
               type="button"
               onClick={onClose}
               aria-label={t.results.closePreview}
-              className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl border border-purple-200/80 text-slate-600 transition-colors hover:bg-purple-50 dark:border-purple-500/30 dark:text-purple-200 dark:hover:bg-purple-500/15"
+              className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl border border-indigo-200/85 text-slate-600 transition-colors hover:bg-indigo-50 dark:border-indigo-400/30 dark:text-sky-200 dark:hover:bg-indigo-500/15"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>

@@ -65,12 +65,12 @@ export function Header({
           aria-haspopup="listbox"
           aria-expanded={isOpen}
           aria-label={t.controls.languageLabel}
-          className="anchikm-surface anchikm-surface-interactive inline-flex h-[30px] cursor-pointer items-center gap-1.5 rounded-[10px] border border-purple-300/85 px-2.5 text-[11px] font-medium leading-none text-slate-800 transition-colors hover:border-purple-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-500 whitespace-nowrap shrink-0 dark:border-purple-300/30 dark:text-slate-100 dark:hover:border-fuchsia-300/55"
+          className="anchikm-surface anchikm-surface-interactive inline-flex h-[30px] cursor-pointer items-center gap-1.5 rounded-[10px] border border-indigo-300/80 px-2.5 text-[11px] font-medium leading-none text-slate-800 transition-colors hover:border-sky-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 whitespace-nowrap shrink-0 dark:border-indigo-300/30 dark:text-slate-100 dark:hover:border-sky-300/60"
         >
           <CountryFlagIcon code={currentLang.code} className="h-3 w-4" />
           <span>{currentLang.nativeName}</span>
           <ChevronDown
-            className={`h-3 w-3 shrink-0 text-purple-600 transition-transform duration-150 dark:text-purple-300 ${
+            className={`h-3 w-3 shrink-0 text-indigo-600 transition-transform duration-150 dark:text-sky-300 ${
               isOpen ? 'rotate-180' : ''
             }`}
             aria-hidden="true"
@@ -81,7 +81,7 @@ export function Header({
           <ul
             role="listbox"
             aria-label={t.controls.languageLabel}
-            className="anchikm-surface-solid absolute end-0 z-50 mt-1.5 max-h-80 w-52 overflow-y-auto rounded-2xl border border-purple-300/85 p-1.5 backdrop-blur-md dark:border-purple-300/30"
+            className="anchikm-surface-solid absolute end-0 z-50 mt-1.5 max-h-80 w-52 overflow-y-auto rounded-2xl border border-indigo-300/80 p-1.5 backdrop-blur-md dark:border-indigo-300/30"
           >
             {SUPPORTED_LANGUAGES.map((lang) => {
               const isSelected = lang.code === language;
@@ -92,8 +92,8 @@ export function Header({
                     onClick={() => handleSelectLanguage(lang.code)}
                     className={`flex w-full cursor-pointer items-center justify-between gap-2.5 rounded-xl px-2.5 py-2 text-start text-xs font-medium transition-colors ${
                       isSelected
-                        ? 'bg-purple-500/15 text-purple-800 dark:bg-purple-500/25 dark:text-purple-100'
-                        : 'text-slate-700 hover:bg-purple-50 dark:text-slate-200 dark:hover:bg-purple-500/15'
+                        ? 'bg-gradient-to-r from-violet-500/14 via-indigo-500/12 to-sky-500/16 text-indigo-900 dark:from-violet-500/24 dark:to-sky-500/24 dark:text-sky-100'
+                        : 'text-slate-700 hover:bg-indigo-50/75 dark:text-slate-200 dark:hover:bg-indigo-500/15'
                     }`}
                   >
                     <span className="flex min-w-0 items-center gap-2.5">
@@ -102,7 +102,7 @@ export function Header({
                     </span>
                     {isSelected && (
                       <Check
-                        className="h-3.5 w-3.5 shrink-0 text-purple-600 dark:text-pink-300"
+                        className="h-3.5 w-3.5 shrink-0 text-indigo-600 dark:text-sky-300"
                         aria-hidden="true"
                       />
                     )}
@@ -118,7 +118,7 @@ export function Header({
         type="button"
         onClick={onToggleTheme}
         aria-label={theme === 'dark' ? t.controls.switchToLightAria : t.controls.switchToDarkAria}
-        className="anchikm-surface anchikm-surface-interactive inline-flex h-[30px] cursor-pointer items-center gap-1.5 rounded-[10px] border border-purple-300/85 px-2.5 text-[11px] font-medium leading-none text-slate-800 transition-colors hover:border-purple-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-500 whitespace-nowrap shrink-0 dark:border-purple-300/30 dark:text-slate-100 dark:hover:border-fuchsia-300/55"
+        className="anchikm-surface anchikm-surface-interactive inline-flex h-[30px] cursor-pointer items-center gap-1.5 rounded-[10px] border border-indigo-300/80 px-2.5 text-[11px] font-medium leading-none text-slate-800 transition-colors hover:border-sky-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 whitespace-nowrap shrink-0 dark:border-indigo-300/30 dark:text-slate-100 dark:hover:border-sky-300/60"
       >
         {theme === 'dark' ? (
           <>
@@ -127,7 +127,7 @@ export function Header({
           </>
         ) : (
           <>
-            <Moon className="h-3.5 w-3.5 text-purple-600" aria-hidden="true" />
+            <Moon className="h-3.5 w-3.5 text-indigo-600" aria-hidden="true" />
             <span>{t.controls.switchToDark}</span>
           </>
         )}
