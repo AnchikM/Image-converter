@@ -191,6 +191,8 @@ export default function App() {
     setSettings((prev) => ({
       ...prev,
       sizingMode: mode,
+      widthInput: mode === 'custom' ? '' : prev.widthInput,
+      heightInput: mode === 'custom' ? '' : prev.heightInput,
     }));
   }, []);
 
@@ -497,10 +499,10 @@ export default function App() {
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 pt-2 pb-6 sm:px-6 lg:px-8">
         {/* Centered Brand Hero */}
         <div className="mx-auto mb-5 max-w-2xl text-center">
-          <h1 className="anchikm-title-gradient text-3xl font-bold tracking-tight text-balance sm:text-4xl">
+          <h1 className="anchikm-title-gradient pb-1 text-3xl leading-[1.24] font-bold tracking-tight text-balance sm:text-4xl sm:leading-[1.22]">
             AnchikM Image Converter
           </h1>
-          <p className="mt-2 text-base font-semibold tracking-tight text-slate-900 sm:text-lg dark:text-white">
+          <p className="mt-1 text-base font-semibold tracking-tight text-slate-900 sm:text-lg dark:text-white">
             {t.hero.tagline}
           </p>
           <p className="mt-1 text-xs text-slate-600 sm:text-sm dark:text-indigo-100/75">

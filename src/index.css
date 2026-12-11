@@ -79,6 +79,9 @@
 }
 
 .anchikm-title-gradient {
+  display: inline-block;
+  padding-bottom: 0.12em;
+  line-height: 1.24;
   background-image: linear-gradient(105deg, #6d28d9 0%, #7c3aed 26%, #2563eb 64%, #0284c7 86%, #0891b2 100%);
   -webkit-background-clip: text;
   background-clip: text;

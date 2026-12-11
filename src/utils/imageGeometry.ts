@@ -122,8 +122,8 @@ export function createDefaultSettings(): ConversionSettings {
   return {
     primaryVersionName: 'Main',
     sizingMode: 'custom',
-    widthInput: '333',
-    heightInput: '500',
+    widthInput: '',
+    heightInput: '',
     resizeMode: 'fit',
     outputFormat: 'webp',
     quality: 100,
