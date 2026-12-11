@@ -1,0 +1,111 @@
+{
+  "seo": {
+    "title": "AnchikM Image Converter – Stapel-Bildkonverter & WebP-Tool",
+    "description": "Privater Stapel-Bildkonverter und Online-Größenänderer. PNG und JPG in WebP umwandeln, Fotos skalieren und Vorschaubilder lokal im Browser erstellen."
+  },
+  "hero": {
+    "tagline": "Skalieren. Konvertieren. Vereinfachen.",
+    "description": "Mehrere Bilder gleichzeitig skalieren und konvertieren. Schnell, einfach und vollkommen privat."
+  },
+  "controls": {
+    "languageLabel": "Sprache",
+    "switchToLight": "Hell",
+    "switchToDark": "Dunkel",
+    "switchToLightAria": "Zum hellen Design wechseln",
+    "switchToDarkAria": "Zum dunklen Design wechseln"
+  },
+  "upload": {
+    "title": "Bilder hochladen",
+    "subtitleEmpty": "Fügen Sie Bilder hinzu, um sie gesammelt zu skalieren oder zu konvertieren.",
+    "summary": "{{count}} {{unit}} · {{size}}",
+    "imageSingular": "Bild",
+    "imagePlural": "Bilder",
+    "clearAll": "Alle leeren",
+    "dropTitle": "Bilder hierher ziehen & ablegen",
+    "dropTitleActive": "Bilder zum Laden loslassen",
+    "chooseImages": "Bilder auswählen",
+    "supportedFormats": "Unterstützt PNG, JPG, WebP, GIF, BMP, AVIF, SVG",
+    "readingDimensions": "Bildabmessungen werden gelesen...",
+    "warningTitle": "Einige Dateien konnten nicht geladen werden:",
+    "warningMore": "Und {{count}} weitere nicht unterstützte Dateien.",
+    "warningUnsupported": "{{name}} ist kein unterstütztes Bildformat.",
+    "warningDecode": "{{name}} konnte nicht dekodiert werden.",
+    "dismissWarning": "Warnung schließen",
+    "removeAria": "{{name}} entfernen"
+  },
+  "settings": {
+    "title": "Größen- & Formateinstellungen",
+    "subtitle": "Werden auf alle hochgeladenen Bilder angewendet.",
+    "presetsLabel": "Vorlagen",
+    "presetStandard": "Standard",
+    "presetStandardHint": "333 × 500",
+    "presetThumbnail": "Vorschaubild",
+    "presetThumbnailHint": "160 × 240",
+    "presetOriginal": "Original",
+    "presetOriginalHint": "Größe behalten",
+    "presetCustom": "Benutzerdef.",
+    "presetCustomHint": "Manuell",
+    "widthLabel": "Breite (px)",
+    "heightLabel": "Höhe (px)",
+    "autoPlaceholder": "Auto",
+    "summaryBoth": "Ziel {{width}} × {{height}} px · {{mode}}",
+    "summaryWidthOnly": "Breite {{width}} px · Höhe wird pro Bild proportional berechnet.",
+    "summaryHeightOnly": "Höhe {{height}} px · Breite wird pro Bild proportional berechnet.",
+    "summaryOriginal": "Originalabmessungen bleiben erhalten · Nur Format & Qualität.",
+    "resizeModeLabel": "Skalierungsmodus",
+    "modeFit": "Einpassen",
+    "modeFitDesc": "Seitenverhältnis ohne Zuschnitt erhalten",
+    "modeCrop": "Zuschneiden",
+    "modeCropDesc": "Zielgröße füllen, Überstand zuschneiden",
+    "modeStretch": "Strecken",
+    "modeStretchDesc": "Exakte Breite und Höhe",
+    "outputFormatLabel": "Ausgabeformat",
+    "qualityLabel": "Qualität",
+    "lossless": "Verlustfrei",
+    "formatWebpHint": "Erhält Transparenz · Hocheffiziente Komprimierung.",
+    "formatPngHint": "Erhält Transparenz · Verlustfreie Komprimierung.",
+    "formatJpgHint": "Keine Transparenz · Transparente Bereiche werden weiß gefüllt.",
+    "convertButton": "Bilder konvertieren",
+    "reconvertButton": "Erneut konvertieren",
+    "converting": "Konvertiere...",
+    "queuedCount": "{{count}} in Warteschlange",
+    "processingBatch": "Stapel wird verarbeitet...",
+    "reconvertHint": "Passen Sie oben eine Einstellung an und konvertieren Sie ohne erneuten Upload."
+  },
+  "results": {
+    "title": "Konvertierte Bilder",
+    "convertedCount": "{{count}} konvertiert",
+    "failedCount": "{{count}} fehlgeschlagen",
+    "downloadAllZip": "Alle als ZIP herunterladen",
+    "buildingZip": "ZIP wird erstellt...",
+    "clearAll": "Alle leeren",
+    "gridView": "Rasteransicht",
+    "listView": "Listenansicht",
+    "preview": "Vorschau",
+    "previewAria": "Vorschau von {{name}}",
+    "download": "Herunterladen",
+    "delete": "Löschen",
+    "deleteAria": "{{name}} löschen",
+    "closePreview": "Vorschau schließen",
+    "conversionFailed": "Konvertierung fehlgeschlagen: {{error}}",
+    "defaultError": "Bild konnte nicht verarbeitet werden."
+  },
+  "privacy": {
+    "title": "Datenschutz zuerst",
+    "description": "Ihre Bilder verlassen niemals Ihr Gerät. Alle Bildverarbeitung und Dateikonvertierung findet lokal in Ihrem Browser statt."
+  },
+  "promo": {
+    "sectionTitle": "WEITERE PROJEKTE",
+    "smartReaderDescription": "Lernen Sie Fremdsprachen beim Lesen Ihrer Lieblingsbücher. Übersetzung, Lautschrift und Audio-Aussprache mit einem Tipp."
+  },
+  "consent": {
+    "message": "Wir verwenden Analyse-Cookies zur Nutzungsauswertung. Ihre Bilder werden niemals hochgeladen oder verfolgt.",
+    "accept": "Akzeptieren",
+    "decline": "Ablehnen",
+    "manageLabel": "Analyse-Einstellungen"
+  },
+  "footer": {
+    "createdBy": "Erstellt von",
+    "rights": "© 2026 Alle Rechte vorbehalten."
+  }
+}

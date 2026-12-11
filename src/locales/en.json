@@ -1,0 +1,111 @@
+{
+  "seo": {
+    "title": "AnchikM Image Converter – Batch Image Resizer & WebP Tool",
+    "description": "Free private batch image converter and online image resizer. Convert PNG or JPG to WebP, resize photos, and generate thumbnails locally in your browser."
+  },
+  "hero": {
+    "tagline": "Resize. Convert. Simplify.",
+    "description": "Resize and convert multiple images at once. Fast, simple, and completely private."
+  },
+  "controls": {
+    "languageLabel": "Language",
+    "switchToLight": "Light",
+    "switchToDark": "Dark",
+    "switchToLightAria": "Switch to light theme",
+    "switchToDarkAria": "Switch to dark theme"
+  },
+  "upload": {
+    "title": "Upload Images",
+    "subtitleEmpty": "Add images to resize or convert in bulk.",
+    "summary": "{{count}} {{unit}} · {{size}}",
+    "imageSingular": "image",
+    "imagePlural": "images",
+    "clearAll": "Clear All",
+    "dropTitle": "Drag & drop images here",
+    "dropTitleActive": "Drop images to load them",
+    "chooseImages": "Choose Images",
+    "supportedFormats": "Supports PNG, JPG, WebP, GIF, BMP, AVIF, SVG",
+    "readingDimensions": "Reading image dimensions...",
+    "warningTitle": "Some files could not be loaded:",
+    "warningMore": "And {{count}} more unsupported files.",
+    "warningUnsupported": "{{name}} is not a supported image format.",
+    "warningDecode": "{{name}} could not be decoded.",
+    "dismissWarning": "Dismiss warning",
+    "removeAria": "Remove {{name}}"
+  },
+  "settings": {
+    "title": "Resize & Format Settings",
+    "subtitle": "Applied to all uploaded images.",
+    "presetsLabel": "Presets",
+    "presetStandard": "Standard",
+    "presetStandardHint": "333 × 500",
+    "presetThumbnail": "Thumbnail",
+    "presetThumbnailHint": "160 × 240",
+    "presetOriginal": "Original",
+    "presetOriginalHint": "Keep size",
+    "presetCustom": "Custom",
+    "presetCustomHint": "Manual",
+    "widthLabel": "Width (px)",
+    "heightLabel": "Height (px)",
+    "autoPlaceholder": "Auto",
+    "summaryBoth": "Target {{width}} × {{height}} px · {{mode}}",
+    "summaryWidthOnly": "Width {{width}} px · Height auto-calculated per image.",
+    "summaryHeightOnly": "Height {{height}} px · Width auto-calculated per image.",
+    "summaryOriginal": "Original dimensions preserved · Format & quality only.",
+    "resizeModeLabel": "Resize Mode",
+    "modeFit": "Fit",
+    "modeFitDesc": "Preserve ratio without cropping",
+    "modeCrop": "Crop",
+    "modeCropDesc": "Fill target size, crop excess",
+    "modeStretch": "Stretch",
+    "modeStretchDesc": "Exact width and height",
+    "outputFormatLabel": "Output Format",
+    "qualityLabel": "Quality",
+    "lossless": "Lossless",
+    "formatWebpHint": "Preserves transparency · High-efficiency compression.",
+    "formatPngHint": "Preserves transparency · Lossless compression.",
+    "formatJpgHint": "No transparency · Transparent areas filled with white.",
+    "convertButton": "Convert Images",
+    "reconvertButton": "Re-convert Images",
+    "converting": "Converting...",
+    "queuedCount": "{{count}} queued",
+    "processingBatch": "Processing batch...",
+    "reconvertHint": "Adjust any setting above and re-convert without re-uploading."
+  },
+  "results": {
+    "title": "Converted Images",
+    "convertedCount": "{{count}} converted",
+    "failedCount": "{{count}} failed",
+    "downloadAllZip": "Download All as ZIP",
+    "buildingZip": "Building ZIP...",
+    "clearAll": "Clear All",
+    "gridView": "Grid View",
+    "listView": "List View",
+    "preview": "Preview",
+    "previewAria": "Preview {{name}}",
+    "download": "Download",
+    "delete": "Delete",
+    "deleteAria": "Delete {{name}}",
+    "closePreview": "Close preview",
+    "conversionFailed": "Conversion failed: {{error}}",
+    "defaultError": "Failed to process image."
+  },
+  "privacy": {
+    "title": "Privacy First",
+    "description": "Your images never leave your device. All image processing and file conversion happen locally in your browser."
+  },
+  "promo": {
+    "sectionTitle": "OTHER PROJECTS",
+    "smartReaderDescription": "Learn foreign languages by reading your favorite books. Translation, phonetic transcription, and pronunciation audio in one tap."
+  },
+  "consent": {
+    "message": "We use privacy-safe analytics cookies to measure feature usage. Your images are never uploaded or tracked.",
+    "accept": "Accept",
+    "decline": "Decline",
+    "manageLabel": "Analytics Preferences"
+  },
+  "footer": {
+    "createdBy": "Created by",
+    "rights": "© 2026 All rights reserved."
+  }
+}

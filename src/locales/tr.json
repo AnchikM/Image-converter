@@ -1,0 +1,111 @@
+{
+  "seo": {
+    "title": "AnchikM Image Converter – Toplu Görsel Boyutlandırma ve WebP Aracı",
+    "description": "Ücretsiz ve gizli toplu görsel dönüştürücü ve boyutlandırıcı. PNG veya JPG görselleri WebP formatına çevirin ve tarayıcınızda yerel olarak küçültün."
+  },
+  "hero": {
+    "tagline": "Yeniden Boyutlandır. Dönüştür. Sadeleştir.",
+    "description": "Birden fazla görseli tek seferde yeniden boyutlandırın ve dönüştürün. Hızlı, basit ve tamamen gizli."
+  },
+  "controls": {
+    "languageLabel": "Dil",
+    "switchToLight": "Açık",
+    "switchToDark": "Koyu",
+    "switchToLightAria": "Açık temaya geç",
+    "switchToDarkAria": "Koyu temaya geç"
+  },
+  "upload": {
+    "title": "Görselleri Yükle",
+    "subtitleEmpty": "Toplu yeniden boyutlandırma veya dönüştürme için görsel ekleyin.",
+    "summary": "{{count}} {{unit}} · {{size}}",
+    "imageSingular": "görsel",
+    "imagePlural": "görsel",
+    "clearAll": "Tümünü Temizle",
+    "dropTitle": "Görselleri buraya sürükleyip bırakın",
+    "dropTitleActive": "Yüklemek için görselleri bırakın",
+    "chooseImages": "Görsel Seç",
+    "supportedFormats": "PNG, JPG, WebP, GIF, BMP, AVIF, SVG desteklenir",
+    "readingDimensions": "Görsel boyutları okunuyor...",
+    "warningTitle": "Bazı dosyalar yüklenemedi:",
+    "warningMore": "Ve {{count}} desteklenmeyen dosya daha.",
+    "warningUnsupported": "{{name}} desteklenen bir görsel formatı değil.",
+    "warningDecode": "{{name}} çözümlenemedi.",
+    "dismissWarning": "Uyarıyı kapat",
+    "removeAria": "{{name}} kaldır"
+  },
+  "settings": {
+    "title": "Boyut ve Format Ayarları",
+    "subtitle": "Yüklenen tüm görsellere uygulanır.",
+    "presetsLabel": "Hazır Ayarlar",
+    "presetStandard": "Standart",
+    "presetStandardHint": "333 × 500",
+    "presetThumbnail": "Küçük Resim",
+    "presetThumbnailHint": "160 × 240",
+    "presetOriginal": "Orijinal",
+    "presetOriginalHint": "Koru",
+    "presetCustom": "Özel",
+    "presetCustomHint": "Manuel",
+    "widthLabel": "Genişlik (px)",
+    "heightLabel": "Yükseklik (px)",
+    "autoPlaceholder": "Oto",
+    "summaryBoth": "Hedef {{width}} × {{height}} px · {{mode}}",
+    "summaryWidthOnly": "Genişlik {{width}} px · Yükseklik orantılı olarak hesaplanır.",
+    "summaryHeightOnly": "Yükseklik {{height}} px · Genişlik orantılı olarak hesaplanır.",
+    "summaryOriginal": "Orijinal boyutlar korunur · Yalnızca format ve kalite.",
+    "resizeModeLabel": "Boyutlandırma Modu",
+    "modeFit": "Sığdır",
+    "modeFitDesc": "Kırpmadan en-boy oranını koru",
+    "modeCrop": "Kırp",
+    "modeCropDesc": "Hedef boyutu doldur, fazlalığı kırp",
+    "modeStretch": "Esnet",
+    "modeStretchDesc": "Tam genişlik ve yükseklik",
+    "outputFormatLabel": "Çıktı Formatı",
+    "qualityLabel": "Kalite",
+    "lossless": "Kayıpsız",
+    "formatWebpHint": "Şeffaflığı korur · Yüksek verimli sıkıştırma.",
+    "formatPngHint": "Şeffaflığı korur · Kayıpsız sıkıştırma.",
+    "formatJpgHint": "Şeffaflık yok · Şeffaf alanlar beyaz ile doldurulur.",
+    "convertButton": "Görselleri Dönüştür",
+    "reconvertButton": "Tekrar Dönüştür",
+    "converting": "Dönüştürülüyor...",
+    "queuedCount": "{{count}} sırada",
+    "processingBatch": "Toplu işlem sürüyor...",
+    "reconvertHint": "Yukarıdaki ayarları değiştirip yeniden yüklemeden tekrar dönüştürebilirsiniz."
+  },
+  "results": {
+    "title": "Dönüştürülen Görseller",
+    "convertedCount": "{{count}} dönüştürüldü",
+    "failedCount": "{{count}} başarısız",
+    "downloadAllZip": "Tümünü ZIP Olarak İndir",
+    "buildingZip": "ZIP hazırlanıyor...",
+    "clearAll": "Tümünü Temizle",
+    "gridView": "Izgara",
+    "listView": "Liste",
+    "preview": "Önizleme",
+    "previewAria": "{{name}} önizle",
+    "download": "İndir",
+    "delete": "Sil",
+    "deleteAria": "{{name}} sil",
+    "closePreview": "Önizlemeyi kapat",
+    "conversionFailed": "Dönüştürme başarısız: {{error}}",
+    "defaultError": "Görsel işlenemedi."
+  },
+  "privacy": {
+    "title": "Önce Gizlilik",
+    "description": "Görselleriniz asla cihazınızdan çıkmaz. Tüm işleme ve dosya dönüştürme işlemleri tarayıcınızda yerel olarak gerçekleşir."
+  },
+  "promo": {
+    "sectionTitle": "DİĞER PROJELER",
+    "smartReaderDescription": "En sevdiğiniz kitapları okuyarak yabancı dil öğrenin. Tek dokunuşla çeviri, fonetik transkripsiyon ve telaffuz sesi."
+  },
+  "consent": {
+    "message": "Özellik kullanımını ölçmek için gizlilik dostu analiz çerezleri kullanıyoruz. Görselleriniz asla yüklenmez veya izlenmez.",
+    "accept": "Kabul Et",
+    "decline": "Reddet",
+    "manageLabel": "Analiz Tercihleri"
+  },
+  "footer": {
+    "createdBy": "Geliştirici",
+    "rights": "© 2026 Tüm hakları saklıdır."
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "seo": {
+    "title": "AnchikM Image Converter — Пакетне стиснення та конвертація у WebP",
+    "description": "Приватний онлайн-конвертер і зміна розміру зображень у пакеті. Конвертуйте PNG та JPG у WebP, створюйте мініатюри локально у браузері."
+  },
+  "hero": {
+    "tagline": "Змінюйте розмір. Конвертуйте. Спрощуйте.",
+    "description": "Масова зміна розмірів та конвертація зображень. Швидко, просто і повністю конфіденційно."
+  },
+  "controls": {
+    "languageLabel": "Мова",
+    "switchToLight": "Світла",
+    "switchToDark": "Темна",
+    "switchToLightAria": "Перемкнути на світлу тему",
+    "switchToDarkAria": "Перемкнути на темну тему"
+  },
+  "upload": {
+    "title": "Завантаження зображень",
+    "subtitleEmpty": "Додайте зображення для масової зміни розміру або формату.",
+    "summary": "{{count}} {{unit}} · {{size}}",
+    "imageSingular": "зображення",
+    "imagePlural": "зображ.",
+    "clearAll": "Очистити все",
+    "dropTitle": "Перетягніть зображення сюди",
+    "dropTitleActive": "Відпустіть файли для завантаження",
+    "chooseImages": "Вибрати зображення",
+    "supportedFormats": "Підтримка PNG, JPG, WebP, GIF, BMP, AVIF, SVG",
+    "readingDimensions": "Зчитування розмірів зображень...",
+    "warningTitle": "Деякі файли не вдалося завантажити:",
+    "warningMore": "І ще {{count}} непідтримуваних файлів.",
+    "warningUnsupported": "Файл {{name}} має непідтримуваний формат.",
+    "warningDecode": "Не вдалося декодувати файл {{name}}.",
+    "dismissWarning": "Закрити попередження",
+    "removeAria": "Видалити {{name}}"
+  },
+  "settings": {
+    "title": "Налаштування розміру та формату",
+    "subtitle": "Застосовуються до всіх завантажених зображень.",
+    "presetsLabel": "Пресети",
+    "presetStandard": "Standard",
+    "presetStandardHint": "333 × 500",
+    "presetThumbnail": "Thumbnail",
+    "presetThumbnailHint": "160 × 240",
+    "presetOriginal": "Original",
+    "presetOriginalHint": "Оригінал",
+    "presetCustom": "Custom",
+    "presetCustomHint": "Власний",
+    "widthLabel": "Ширина (px)",
+    "heightLabel": "Висота (px)",
+    "autoPlaceholder": "Авто",
+    "summaryBoth": "Ціль {{width}} × {{height}} px · {{mode}}",
+    "summaryWidthOnly": "Ширина {{width}} px · Висота розраховується пропорційно.",
+    "summaryHeightOnly": "Висота {{height}} px · Ширина розраховується пропорційно.",
+    "summaryOriginal": "Оригінальні розміри збережено · Лише формат і якість.",
+    "resizeModeLabel": "Режим зміни розміру",
+    "modeFit": "Fit",
+    "modeFitDesc": "Зберегти пропорції без обрізання",
+    "modeCrop": "Crop",
+    "modeCropDesc": "Заповнити розмір з обрізанням зайвого",
+    "modeStretch": "Stretch",
+    "modeStretchDesc": "Точна ширина та висота",
+    "outputFormatLabel": "Вихідний формат",
+    "qualityLabel": "Якість",
+    "lossless": "Без втрат",
+    "formatWebpHint": "Зберігає прозорість · Ефективне стиснення.",
+    "formatPngHint": "Зберігає прозорість · Стиснення без втрат.",
+    "formatJpgHint": "Без прозорості · Прозорі області заповнюються білим.",
+    "convertButton": "Конвертувати зображення",
+    "reconvertButton": "Конвертувати повторно",
+    "converting": "Обробка...",
+    "queuedCount": "У черзі: {{count}}",
+    "processingBatch": "Обробка пакета...",
+    "reconvertHint": "Змініть налаштування вище та повторіть конвертацію без повторного завантаження."
+  },
+  "results": {
+    "title": "Оброблені зображення",
+    "convertedCount": "Готово: {{count}}",
+    "failedCount": "Помилок: {{count}}",
+    "downloadAllZip": "Завантажити все в ZIP",
+    "buildingZip": "Створення ZIP...",
+    "clearAll": "Очистити все",
+    "gridView": "Сітка",
+    "listView": "Список",
+    "preview": "Перегляд",
+    "previewAria": "Переглянути {{name}}",
+    "download": "Завантажити",
+    "delete": "Видалити",
+    "deleteAria": "Видалити {{name}}",
+    "closePreview": "Закрити перегляд",
+    "conversionFailed": "Помилка конвертації: {{error}}",
+    "defaultError": "Не вдалося обробити зображення."
+  },
+  "privacy": {
+    "title": "Конфіденційність передусім",
+    "description": "Ваші зображення ніколи не залишають ваш пристрій. Уся обробка та конвертація файлів відбуваються локально у браузері."
+  },
+  "promo": {
+    "sectionTitle": "ІНШІ ПРОЄКТИ",
+    "smartReaderDescription": "Вивчайте іноземні мови, читаючи улюблені книги. Переклад, транскрипція та озвучування в один дотик."
+  },
+  "consent": {
+    "message": "Ми використовуємо аналітичні cookies для аналізу роботи сервісу. Ваші зображення не завантажуються і не відстежуються.",
+    "accept": "Прийняти",
+    "decline": "Відхилити",
+    "manageLabel": "Налаштування аналітики"
+  },
+  "footer": {
+    "createdBy": "Створено",
+    "rights": "© 2026 Усі права захищено."
+  }
+}

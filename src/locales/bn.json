@@ -1,0 +1,111 @@
+{
+  "seo": {
+    "title": "AnchikM Image Converter – ব্যাচ ইমেজ রিসাইজার ও WebP কনভার্টার",
+    "description": "সম্পূর্ণ ব্যক্তিগত ব্রাউজার-ভিত্তিক ব্যাচ ইমেজ কনভার্টার ও রিসাইজার। একসাথে PNG বা JPG থেকে WebP রূপান্তর এবং থাম্বনেইল তৈরি করুন।"
+  },
+  "hero": {
+    "tagline": "রিসাইজ। কনভার্ট। সিম্পলিফাই।",
+    "description": "একসাথে একাধিক ছবির মাপ পরিবর্তন এবং ফরম্যাট রূপান্তর করুন। দ্রুত, সহজ এবং সম্পূর্ণ ব্যক্তিগত।"
+  },
+  "controls": {
+    "languageLabel": "ভাষা",
+    "switchToLight": "লাইট",
+    "switchToDark": "ডার্ক",
+    "switchToLightAria": "লাইট থিমে পরিবর্তন করুন",
+    "switchToDarkAria": "ডার্ক থিমে পরিবর্তন করুন"
+  },
+  "upload": {
+    "title": "ছবি আপলোড করুন",
+    "subtitleEmpty": "একসাথে রিসাইজ বা কনভার্ট করতে ছবি যোগ করুন।",
+    "summary": "{{count}} {{unit}} · {{size}}",
+    "imageSingular": "ছবি",
+    "imagePlural": "টি ছবি",
+    "clearAll": "সব মুছুন",
+    "dropTitle": "এখানে ছবি টেনে এনে ছাড়ুন",
+    "dropTitleActive": "লোড করতে ছবিগুলো ছেড়ে দিন",
+    "chooseImages": "ছবি নির্বাচন করুন",
+    "supportedFormats": "PNG, JPG, WebP, GIF, BMP, AVIF, SVG সমর্থিত",
+    "readingDimensions": "ছবির মাপ পড়া হচ্ছে...",
+    "warningTitle": "কিছু ফাইল লোড করা যায়নি:",
+    "warningMore": "এবং আরও {{count}}টি অসমর্থিত ফাইল।",
+    "warningUnsupported": "{{name}} একটি সমর্থিত ছবির ফরম্যাট নয়।",
+    "warningDecode": "{{name}} ডিকোড করা যায়নি।",
+    "dismissWarning": "সতর্কতা বন্ধ করুন",
+    "removeAria": "{{name}} সরান"
+  },
+  "settings": {
+    "title": "রিসাইজ ও ফরম্যাট সেটিংস",
+    "subtitle": "আপলোড করা সব ছবির ক্ষেত্রে প্রযোজ্য।",
+    "presetsLabel": "প্রিসেট",
+    "presetStandard": "স্ট্যান্ডার্ড",
+    "presetStandardHint": "333 × 500",
+    "presetThumbnail": "থাম্বনেইল",
+    "presetThumbnailHint": "160 × 240",
+    "presetOriginal": "অরিজিনাল",
+    "presetOriginalHint": "আসল মাপ",
+    "presetCustom": "কাস্টম",
+    "presetCustomHint": "ম্যানুয়াল",
+    "widthLabel": "প্রস্থ (px)",
+    "heightLabel": "উচ্চতা (px)",
+    "autoPlaceholder": "স্বয়ংক্রিয়",
+    "summaryBoth": "লক্ষ্য {{width}} × {{height}} px · {{mode}}",
+    "summaryWidthOnly": "প্রস্থ {{width}} px · উচ্চতা স্বয়ংক্রিয়ভাবে অনুপাত অনুযায়ী হবে।",
+    "summaryHeightOnly": "উচ্চতা {{height}} px · প্রস্থ স্বয়ংক্রিয়ভাবে অনুপাত অনুযায়ী হবে।",
+    "summaryOriginal": "আসল মাপ অপরিবর্তিত · শুধুমাত্র ফরম্যাট ও মান পরিবর্তন হবে।",
+    "resizeModeLabel": "রিসাইজ মোড",
+    "modeFit": "ফিট",
+    "modeFitDesc": "ক্রপ ছাড়াই অনুপাত বজায় রাখুন",
+    "modeCrop": "ক্রপ",
+    "modeCropDesc": "মাপ পূরণ করুন, বাড়তি অংশ কাটুন",
+    "modeStretch": "স্ট্রেচ",
+    "modeStretchDesc": "নির্দিষ্ট প্রস্থ ও উচ্চতা",
+    "outputFormatLabel": "আউটপুট ফরম্যাট",
+    "qualityLabel": "গুণমান",
+    "lossless": "লসলেস",
+    "formatWebpHint": "স্বচ্ছতা বজায় থাকে · উচ্চ-দক্ষতার কম্প্রেশন।",
+    "formatPngHint": "স্বচ্ছতা বজায় থাকে · লসলেস কম্প্রেশন।",
+    "formatJpgHint": "স্বচ্ছতা নেই · স্বচ্ছ অংশ সাদা রঙে পূর্ণ হবে।",
+    "convertButton": "ছবি কনভার্ট করুন",
+    "reconvertButton": "পুনরায় কনভার্ট করুন",
+    "converting": "কনভার্ট হচ্ছে...",
+    "queuedCount": "{{count}}টি সারিবদ্ধ",
+    "processingBatch": "ব্যাচ প্রসেস হচ্ছে...",
+    "reconvertHint": "উপরের যেকোনো সেটিং পরিবর্তন করে পুনরায় আপলোড ছাড়াই কনভার্ট করুন।"
+  },
+  "results": {
+    "title": "রূপান্তরিত ছবিসমূহ",
+    "convertedCount": "{{count}}টি সম্পন্ন",
+    "failedCount": "{{count}}টি ব্যর্থ",
+    "downloadAllZip": "সব ZIP হিসেবে ডাউনলোড",
+    "buildingZip": "ZIP তৈরি হচ্ছে...",
+    "clearAll": "সব মুছুন",
+    "gridView": "গ্রিড ভিউ",
+    "listView": "তালিকা ভিউ",
+    "preview": "প্রিভিউ",
+    "previewAria": "{{name}} প্রিভিউ করুন",
+    "download": "ডাউনলোড",
+    "delete": "মুছুন",
+    "deleteAria": "{{name}} মুছুন",
+    "closePreview": "প্রিভিউ বন্ধ করুন",
+    "conversionFailed": "রূপান্তর ব্যর্থ: {{error}}",
+    "defaultError": "ছবি প্রক্রিয়া করা যায়নি।"
+  },
+  "privacy": {
+    "title": "গোপনীয়তা সবার আগে",
+    "description": "আপনার ছবি কখনোই আপনার ডিভাইস থেকে বাইরে যায় না। সব প্রসেসিং এবং ফাইল রূপান্তর সরাসরি আপনার ব্রাউজারে সম্পন্ন হয়।"
+  },
+  "promo": {
+    "sectionTitle": "অন্যান্য প্রজেক্ট",
+    "smartReaderDescription": "আপনার প্রিয় বই পড়তে পড়তে বিদেশি ভাষা শিখুন। এক ট্যাপেই অনুবাদ, ধ্বনিগত প্রতিবর্ণীকরণ এবং উচ্চারণ অডিও।"
+  },
+  "consent": {
+    "message": "ফিচার ব্যবহারের পরিসংখ্যান বুঝতে আমরা অ্যানালিটিক্স কুকি ব্যবহার করি। আপনার ছবি কখনো আপলোড বা ট্র্যাক করা হয় না।",
+    "accept": "সম্মত",
+    "decline": "প্রত্যাখ্যান",
+    "manageLabel": "অ্যানালিটিক্স পছন্দসমূহ"
+  },
+  "footer": {
+    "createdBy": "নির্মাতা",
+    "rights": "© 2026 সর্বস্বত্ব সংরক্ষিত।"
+  }
+}

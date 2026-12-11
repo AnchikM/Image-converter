@@ -1,0 +1,111 @@
+{
+  "seo": {
+    "title": "AnchikM Image Converter – Redimensionador e Conversor WebP",
+    "description": "Conversor e redimensionador de imagens em lote gratuito e privado. Converta PNG ou JPG para WebP e crie miniaturas localmente no seu navegador."
+  },
+  "hero": {
+    "tagline": "Redimensione. Converta. Simplifique.",
+    "description": "Redimensione e converta várias imagens de uma só vez. Rápido, simples e totalmente privado."
+  },
+  "controls": {
+    "languageLabel": "Idioma",
+    "switchToLight": "Claro",
+    "switchToDark": "Escuro",
+    "switchToLightAria": "Mudar para tema claro",
+    "switchToDarkAria": "Mudar para tema escuro"
+  },
+  "upload": {
+    "title": "Enviar imagens",
+    "subtitleEmpty": "Adicione imagens para redimensionar ou converter em lote.",
+    "summary": "{{count}} {{unit}} · {{size}}",
+    "imageSingular": "imagem",
+    "imagePlural": "imagens",
+    "clearAll": "Limpar tudo",
+    "dropTitle": "Arraste e solte as imagens aqui",
+    "dropTitleActive": "Solte as imagens para carregar",
+    "chooseImages": "Escolher imagens",
+    "supportedFormats": "Suporta PNG, JPG, WebP, GIF, BMP, AVIF, SVG",
+    "readingDimensions": "Lendo dimensões da imagem...",
+    "warningTitle": "Alguns arquivos não puderam ser carregados:",
+    "warningMore": "E mais {{count}} arquivos não suportados.",
+    "warningUnsupported": "{{name}} não é um formato de imagem suportado.",
+    "warningDecode": "Não foi possível decodificar {{name}}.",
+    "dismissWarning": "Dispensar aviso",
+    "removeAria": "Remover {{name}}"
+  },
+  "settings": {
+    "title": "Configurações de tamanho e formato",
+    "subtitle": "Aplicadas a todas as imagens enviadas.",
+    "presetsLabel": "Predefinições",
+    "presetStandard": "Padrão",
+    "presetStandardHint": "333 × 500",
+    "presetThumbnail": "Miniatura",
+    "presetThumbnailHint": "160 × 240",
+    "presetOriginal": "Original",
+    "presetOriginalHint": "Original",
+    "presetCustom": "Personaliz.",
+    "presetCustomHint": "Manual",
+    "widthLabel": "Largura (px)",
+    "heightLabel": "Altura (px)",
+    "autoPlaceholder": "Auto",
+    "summaryBoth": "Alvo {{width}} × {{height}} px · {{mode}}",
+    "summaryWidthOnly": "Largura {{width}} px · Altura calculada proporcionalmente.",
+    "summaryHeightOnly": "Altura {{height}} px · Largura calculada proporcionalmente.",
+    "summaryOriginal": "Dimensões originais mantidas · Apenas formato e qualidade.",
+    "resizeModeLabel": "Modo de redimensionamento",
+    "modeFit": "Ajustar",
+    "modeFitDesc": "Preservar proporção sem cortar",
+    "modeCrop": "Cortar",
+    "modeCropDesc": "Preencher tamanho, cortar excesso",
+    "modeStretch": "Esticar",
+    "modeStretchDesc": "Largura e altura exatas",
+    "outputFormatLabel": "Formato de saída",
+    "qualityLabel": "Qualidade",
+    "lossless": "Sem perdas",
+    "formatWebpHint": "Preserva transparência · Compressão de alta eficiência.",
+    "formatPngHint": "Preserva transparência · Compressão sem perdas.",
+    "formatJpgHint": "Sem transparência · Áreas transparentes preenchidas em branco.",
+    "convertButton": "Converter imagens",
+    "reconvertButton": "Reconverter imagens",
+    "converting": "Convertendo...",
+    "queuedCount": "{{count}} na fila",
+    "processingBatch": "Processando lote...",
+    "reconvertHint": "Altere qualquer configuração acima e reconverta sem reenviar os arquivos."
+  },
+  "results": {
+    "title": "Imagens convertidas",
+    "convertedCount": "{{count}} convertida(s)",
+    "failedCount": "{{count}} falha(s)",
+    "downloadAllZip": "Baixar tudo em ZIP",
+    "buildingZip": "Gerando ZIP...",
+    "clearAll": "Limpar tudo",
+    "gridView": "Grade",
+    "listView": "Lista",
+    "preview": "Visualizar",
+    "previewAria": "Visualizar {{name}}",
+    "download": "Baixar",
+    "delete": "Excluir",
+    "deleteAria": "Excluir {{name}}",
+    "closePreview": "Fechar visualização",
+    "conversionFailed": "Falha na conversão: {{error}}",
+    "defaultError": "Falha ao processar a imagem."
+  },
+  "privacy": {
+    "title": "Privacidade em primeiro lugar",
+    "description": "Suas imagens nunca saem do seu dispositivo. Todo o processamento e a conversão de arquivos acontecem localmente no seu navegador."
+  },
+  "promo": {
+    "sectionTitle": "OUTROS PROJETOS",
+    "smartReaderDescription": "Aprenda idiomas estrangeiros lendo seus livros favoritos. Tradução, transcrição fonética e áudio de pronúncia em um toque."
+  },
+  "consent": {
+    "message": "Usamos cookies analíticos para medir o uso dos recursos. Suas imagens nunca são enviadas nem rastreadas.",
+    "accept": "Aceitar",
+    "decline": "Recusar",
+    "manageLabel": "Preferências de análise"
+  },
+  "footer": {
+    "createdBy": "Criado por",
+    "rights": "© 2026 Todos os direitos reservados."
+  }
+}

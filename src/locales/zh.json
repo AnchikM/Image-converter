@@ -1,0 +1,111 @@
+{
+  "seo": {
+    "title": "AnchikM Image Converter – 批量图片尺寸调整与 WebP 转换器",
+    "description": "免费且注重隐私的浏览器本地批量图片转换和缩放工具。支持将 PNG 或 JPG 批量转换为 WebP，并快速生成缩略图。"
+  },
+  "hero": {
+    "tagline": "调整尺寸 · 格式转换 · 化繁为简",
+    "description": "批量调整多张图片尺寸并转换格式。快速、简洁、完全本地隐私。"
+  },
+  "controls": {
+    "languageLabel": "语言",
+    "switchToLight": "浅色",
+    "switchToDark": "深色",
+    "switchToLightAria": "切换到浅色主题",
+    "switchToDarkAria": "切换到深色主题"
+  },
+  "upload": {
+    "title": "上传图片",
+    "subtitleEmpty": "添加图片以批量调整尺寸或转换格式。",
+    "summary": "{{count}} {{unit}} · {{size}}",
+    "imageSingular": "张图片",
+    "imagePlural": "张图片",
+    "clearAll": "全部清空",
+    "dropTitle": "将图片拖放到此处",
+    "dropTitleActive": "松开鼠标加载图片",
+    "chooseImages": "选择图片",
+    "supportedFormats": "支持 PNG, JPG, WebP, GIF, BMP, AVIF, SVG",
+    "readingDimensions": "正在读取图片尺寸...",
+    "warningTitle": "部分文件无法加载：",
+    "warningMore": "以及另外 {{count}} 个不支持的文件。",
+    "warningUnsupported": "{{name}} 不是受支持的图片格式。",
+    "warningDecode": "无法解码 {{name}}。",
+    "dismissWarning": "关闭提示",
+    "removeAria": "移除 {{name}}"
+  },
+  "settings": {
+    "title": "尺寸与格式设置",
+    "subtitle": "应用于所有已上传的图片。",
+    "presetsLabel": "预设尺寸",
+    "presetStandard": "标准",
+    "presetStandardHint": "333 × 500",
+    "presetThumbnail": "缩略图",
+    "presetThumbnailHint": "160 × 240",
+    "presetOriginal": "原始尺寸",
+    "presetOriginalHint": "保持原样",
+    "presetCustom": "自定义",
+    "presetCustomHint": "手动输入",
+    "widthLabel": "宽度 (px)",
+    "heightLabel": "高度 (px)",
+    "autoPlaceholder": "自动",
+    "summaryBoth": "目标 {{width}} × {{height}} px · {{mode}}",
+    "summaryWidthOnly": "宽度 {{width}} px · 高度按原图比例自动计算。",
+    "summaryHeightOnly": "高度 {{height}} px · 宽度按原图比例自动计算。",
+    "summaryOriginal": "保留原始像素尺寸 · 仅转换格式与质量。",
+    "resizeModeLabel": "缩放模式",
+    "modeFit": "适应",
+    "modeFitDesc": "保持比例且不裁剪",
+    "modeCrop": "裁剪",
+    "modeCropDesc": "填满目标尺寸并居中裁剪",
+    "modeStretch": "拉伸",
+    "modeStretchDesc": "精确匹配宽高",
+    "outputFormatLabel": "输出格式",
+    "qualityLabel": "图像质量",
+    "lossless": "无损",
+    "formatWebpHint": "保留透明通道 · 高效压缩体积。",
+    "formatPngHint": "保留透明通道 · 无损压缩。",
+    "formatJpgHint": "不支持透明 · 透明区域将填充白色背景。",
+    "convertButton": "转换图片",
+    "reconvertButton": "重新转换",
+    "converting": "正在转换...",
+    "queuedCount": "已添加 {{count}} 项",
+    "processingBatch": "正在批量处理...",
+    "reconvertHint": "调整上方任意设置后可直接重新转换，无需重新上传。"
+  },
+  "results": {
+    "title": "转换结果",
+    "convertedCount": "已完成 {{count}} 项",
+    "failedCount": "失败 {{count}} 项",
+    "downloadAllZip": "打包下载 ZIP",
+    "buildingZip": "正在生成 ZIP...",
+    "clearAll": "全部清空",
+    "gridView": "网格视图",
+    "listView": "列表视图",
+    "preview": "预览",
+    "previewAria": "预览 {{name}}",
+    "download": "下载",
+    "delete": "删除",
+    "deleteAria": "删除 {{name}}",
+    "closePreview": "关闭预览",
+    "conversionFailed": "转换失败：{{error}}",
+    "defaultError": "图片处理失败。"
+  },
+  "privacy": {
+    "title": "隐私优先",
+    "description": "您的图片绝不会离开您的设备。所有图像处理和格式转换均在您的浏览器本地完成。"
+  },
+  "promo": {
+    "sectionTitle": "其他项目",
+    "smartReaderDescription": "通过阅读喜爱的书籍学习外语。一键翻译、音标转录和发音朗读。"
+  },
+  "consent": {
+    "message": "我们使用注重隐私的分析 Cookie 来统计功能使用情况。您的图片绝不会被上传或追踪。",
+    "accept": "接受",
+    "decline": "拒绝",
+    "manageLabel": "分析设置"
+  },
+  "footer": {
+    "createdBy": "作者",
+    "rights": "© 2026 保留所有权利。"
+  }
+}

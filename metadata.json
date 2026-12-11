@@ -1,0 +1,8 @@
+{
+  "name": "AnchikM Image Converter",
+  "description": "Fast, private, browser-based batch image resizer and format converter.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

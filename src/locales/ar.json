@@ -1,0 +1,111 @@
+{
+  "seo": {
+    "title": "AnchikM Image Converter – محوّل الصور وتغيير الحجم دفعة واحدة",
+    "description": "محوّل صور ومغيّر حجم مجاني وخاص يعمل محلياً في متصفحك. حوّل صور PNG و JPG إلى WebP وأنشئ صوراً مصغرة بخصوصية تامة."
+  },
+  "hero": {
+    "tagline": "غيّر الحجم. حوّل. بسّط.",
+    "description": "غيّر حجم الصور وحوّل صيغها دفعة واحدة. سريع وبسيط وبخصوصية تامة."
+  },
+  "controls": {
+    "languageLabel": "اللغة",
+    "switchToLight": "فاتح",
+    "switchToDark": "داكن",
+    "switchToLightAria": "التبديل إلى المظهر الفاتح",
+    "switchToDarkAria": "التبديل إلى المظهر الداكن"
+  },
+  "upload": {
+    "title": "رفع الصور",
+    "subtitleEmpty": "أضف صوراً لتغيير حجمها أو تحويلها دفعة واحدة.",
+    "summary": "{{count}} {{unit}} · {{size}}",
+    "imageSingular": "صورة",
+    "imagePlural": "صور",
+    "clearAll": "مسح الكل",
+    "dropTitle": "اسحب الصور وأفلتها هنا",
+    "dropTitleActive": "أفلت الصور لتحميلها",
+    "chooseImages": "اختر الصور",
+    "supportedFormats": "يدعم PNG و JPG و WebP و GIF و BMP و AVIF و SVG",
+    "readingDimensions": "جارٍ قراءة أبعاد الصور...",
+    "warningTitle": "تعذر تحميل بعض الملفات:",
+    "warningMore": "و {{count}} ملفات أخرى غير مدعومة.",
+    "warningUnsupported": "الملف {{name}} ليس بصيغة صورة مدعومة.",
+    "warningDecode": "تعذر فك ترميز {{name}}.",
+    "dismissWarning": "إغلاق التنبيه",
+    "removeAria": "إزالة {{name}}"
+  },
+  "settings": {
+    "title": "إعدادات الحجم والصيغة",
+    "subtitle": "تُطبق على جميع الصور المرفوعة.",
+    "presetsLabel": "الإعدادات المسبقة",
+    "presetStandard": "قياسي",
+    "presetStandardHint": "333 × 500",
+    "presetThumbnail": "مصغرة",
+    "presetThumbnailHint": "160 × 240",
+    "presetOriginal": "الأصلي",
+    "presetOriginalHint": "الأبعاد الأصلية",
+    "presetCustom": "مخصص",
+    "presetCustomHint": "يدوي",
+    "widthLabel": "العرض (px)",
+    "heightLabel": "الارتفاع (px)",
+    "autoPlaceholder": "تلقائي",
+    "summaryBoth": "الهدف {{width}} × {{height}} px · {{mode}}",
+    "summaryWidthOnly": "العرض {{width}} px · يُحسب الارتفاع تلقائياً بنسبة الأبعاد.",
+    "summaryHeightOnly": "الارتفاع {{height}} px · يُحسب العرض تلقائياً بنسبة الأبعاد.",
+    "summaryOriginal": "الحفاظ على الأبعاد الأصلية · الصيغة والجودة فقط.",
+    "resizeModeLabel": "وضع تغيير الحجم",
+    "modeFit": "ملاءمة",
+    "modeFitDesc": "الحفاظ على النسبة دون قص",
+    "modeCrop": "قص",
+    "modeCropDesc": "ملء الأبعاد مع قص الزوائد",
+    "modeStretch": "تمديد",
+    "modeStretchDesc": "العرض والارتفاع بدقة",
+    "outputFormatLabel": "صيغة الإخراج",
+    "qualityLabel": "الجودة",
+    "lossless": "بدون فقدان",
+    "formatWebpHint": "يحفظ الشفافية · ضغط عالي الكفاءة.",
+    "formatPngHint": "يحفظ الشفافية · ضغط بدون فقدان للجودة.",
+    "formatJpgHint": "بدون شفافية · تُملأ المناطق الشفافة باللون الأبيض.",
+    "convertButton": "تحويل الصور",
+    "reconvertButton": "إعادة التحويل",
+    "converting": "جارٍ التحويل...",
+    "queuedCount": "{{count}} بالانتظار",
+    "processingBatch": "جارٍ معالجة الدفعة...",
+    "reconvertHint": "عدّل أي إعداد أعلاه وأعد التحويل دون إعادة رفع الملفات."
+  },
+  "results": {
+    "title": "الصور المحوّلة",
+    "convertedCount": "تم تحويل {{count}}",
+    "failedCount": "فشل {{count}}",
+    "downloadAllZip": "تنزيل الكل كـ ZIP",
+    "buildingZip": "جارٍ إنشاء ZIP...",
+    "clearAll": "مسح الكل",
+    "gridView": "شبكة",
+    "listView": "قائمة",
+    "preview": "معاينة",
+    "previewAria": "معاينة {{name}}",
+    "download": "تنزيل",
+    "delete": "حذف",
+    "deleteAria": "حذف {{name}}",
+    "closePreview": "إغلاق المعاينة",
+    "conversionFailed": "فشل التحويل: {{error}}",
+    "defaultError": "تعذرت معالجة الصورة."
+  },
+  "privacy": {
+    "title": "الخصوصية أولاً",
+    "description": "صورك لا تغادر جهازك أبداً. تتم جميع عمليات المعالجة والتحويل محلياً داخل متصفحك."
+  },
+  "promo": {
+    "sectionTitle": "مشاريع أخرى",
+    "smartReaderDescription": "تعلّم اللغات الأجنبية بقراءة كتبك المفضلة. ترجمة ونطق صوتي ونسخ صوتي بلمسة واحدة."
+  },
+  "consent": {
+    "message": "نستخدم ملفات تعريف ارتباط تحليلية آمنة لقياس استخدام الميزات. لا يتم رفع صورك أو تتبعها أبداً.",
+    "accept": "موافق",
+    "decline": "رفض",
+    "manageLabel": "تفضيلات التحليلات"
+  },
+  "footer": {
+    "createdBy": "تم التطوير بواسطة",
+    "rights": "© 2026 جميع الحقوق محفوظة."
+  }
+}

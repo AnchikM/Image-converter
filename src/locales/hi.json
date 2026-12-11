@@ -1,0 +1,111 @@
+{
+  "seo": {
+    "title": "AnchikM Image Converter – बैच इमेज रीसाइज़र और WebP कन्वर्टर",
+    "description": "निजी और तेज़ ब्राउज़र-आधारित बैच इमेज कन्वर्टर और रीसाइज़र। एक साथ PNG या JPG को WebP में बदलें और स्थानीय रूप से थंबनेल बनाएं।"
+  },
+  "hero": {
+    "tagline": "रीसाइज़ करें। कन्वर्ट करें। आसान बनाएं।",
+    "description": "एक साथ कई छवियों का आकार और फ़ॉर्मेट बदलें। तेज़, सरल और पूरी तरह निजी।"
+  },
+  "controls": {
+    "languageLabel": "भाषा",
+    "switchToLight": "लाइट",
+    "switchToDark": "डार्क",
+    "switchToLightAria": "लाइट थीम पर स्विच करें",
+    "switchToDarkAria": "डार्क थीम पर स्विच करें"
+  },
+  "upload": {
+    "title": "छवियाँ अपलोड करें",
+    "subtitleEmpty": "एक साथ रीसाइज़ या कन्वर्ट करने के लिए छवियाँ जोड़ें।",
+    "summary": "{{count}} {{unit}} · {{size}}",
+    "imageSingular": "छवि",
+    "imagePlural": "छवियाँ",
+    "clearAll": "सभी हटाएं",
+    "dropTitle": "छवियाँ यहाँ खींचें और छोड़ें",
+    "dropTitleActive": "लोड करने के लिए छवियाँ छोड़ें",
+    "chooseImages": "छवियाँ चुनें",
+    "supportedFormats": "PNG, JPG, WebP, GIF, BMP, AVIF, SVG समर्थित",
+    "readingDimensions": "छवि के आयाम पढ़े जा रहे हैं...",
+    "warningTitle": "कुछ फ़ाइलें लोड नहीं हो सकीं:",
+    "warningMore": "और {{count}} असमर्थित फ़ाइलें।",
+    "warningUnsupported": "{{name}} समर्थित छवि फ़ॉर्मेट नहीं है।",
+    "warningDecode": "{{name}} को डिकोड नहीं किया जा सका।",
+    "dismissWarning": "चेतावनी बंद करें",
+    "removeAria": "{{name}} हटाएं"
+  },
+  "settings": {
+    "title": "आकार और फ़ॉर्मेट सेटिंग्स",
+    "subtitle": "अपलोड की गई सभी छवियों पर लागू।",
+    "presetsLabel": "प्रीसेट",
+    "presetStandard": "स्टैंडर्ड",
+    "presetStandardHint": "333 × 500",
+    "presetThumbnail": "थंबनेल",
+    "presetThumbnailHint": "160 × 240",
+    "presetOriginal": "ओरिजिनल",
+    "presetOriginalHint": "मूल आकार",
+    "presetCustom": "कस्टम",
+    "presetCustomHint": "मैनुअल",
+    "widthLabel": "चौड़ाई (px)",
+    "heightLabel": "ऊँचाई (px)",
+    "autoPlaceholder": "ऑटो",
+    "summaryBoth": "लक्ष्य {{width}} × {{height}} px · {{mode}}",
+    "summaryWidthOnly": "चौड़ाई {{width}} px · ऊँचाई अनुपात के अनुसार तय होगी।",
+    "summaryHeightOnly": "ऊँचाई {{height}} px · चौड़ाई अनुपात के अनुसार तय होगी।",
+    "summaryOriginal": "मूल आकार सुरक्षित · केवल फ़ॉर्मेट और गुणवत्ता बदलें।",
+    "resizeModeLabel": "रीसाइज़ मोड",
+    "modeFit": "फ़िट",
+    "modeFitDesc": "बिना क्रॉप किए अनुपात बनाए रखें",
+    "modeCrop": "क्रॉप",
+    "modeCropDesc": "लक्ष्य आकार भरें, अतिरिक्त भाग काटें",
+    "modeStretch": "स्ट्रेच",
+    "modeStretchDesc": "सटीक चौड़ाई और ऊँचाई",
+    "outputFormatLabel": "आउटपुट फ़ॉर्मेट",
+    "qualityLabel": "गुणवत्ता",
+    "lossless": "लॉसलेस",
+    "formatWebpHint": "पारदर्शिता सुरक्षित · उच्च दक्षता संपीड़न।",
+    "formatPngHint": "पारदर्शिता सुरक्षित · लॉसलेस संपीड़न।",
+    "formatJpgHint": "पारदर्शिता नहीं · पारदर्शी हिस्से सफेद रंग से भरेंगे।",
+    "convertButton": "छवियाँ कन्वर्ट करें",
+    "reconvertButton": "फिर से कन्वर्ट करें",
+    "converting": "कन्वर्ट हो रहा है...",
+    "queuedCount": "{{count}} कतार में",
+    "processingBatch": "बैच प्रोसेस हो रहा है...",
+    "reconvertHint": "ऊपर कोई भी सेटिंग बदलें और दोबारा अपलोड किए बिना फिर कन्वर्ट करें।"
+  },
+  "results": {
+    "title": "कन्वर्ट की गई छवियाँ",
+    "convertedCount": "{{count}} पूर्ण",
+    "failedCount": "{{count}} विफल",
+    "downloadAllZip": "सभी ZIP में डाउनलोड करें",
+    "buildingZip": "ZIP बन रही है...",
+    "clearAll": "सभी हटाएं",
+    "gridView": "ग्रिड दृश्य",
+    "listView": "सूची दृश्य",
+    "preview": "प्रीव्यू",
+    "previewAria": "{{name}} प्रीव्यू करें",
+    "download": "डाउनलोड",
+    "delete": "हटाएं",
+    "deleteAria": "{{name}} हटाएं",
+    "closePreview": "प्रीव्यू बंद करें",
+    "conversionFailed": "रूपांतरण विफल: {{error}}",
+    "defaultError": "छवि प्रोसेस नहीं हो सकी।"
+  },
+  "privacy": {
+    "title": "गोपनीयता सर्वोपरि",
+    "description": "आपकी छवियाँ कभी आपका डिवाइस नहीं छोड़तीं। सारी प्रोसेसिंग और फ़ाइल रूपांतरण आपके ब्राउज़र में स्थानीय रूप से होते हैं।"
+  },
+  "promo": {
+    "sectionTitle": "अन्य प्रोजेक्ट्स",
+    "smartReaderDescription": "अपनी पसंदीदा किताबें पढ़ते हुए विदेशी भाषाएँ सीखें। एक टैप में अनुवाद, ध्वन्यात्मक प्रतिलेखन और उच्चारण ऑडियो।"
+  },
+  "consent": {
+    "message": "हम उपयोग को समझने के लिए गोपनीयता-सुरक्षित एनालिटिक्स कुकीज़ का उपयोग करते हैं। आपकी छवियाँ कभी अपलोड या ट्रैक नहीं की जातीं।",
+    "accept": "स्वीकार करें",
+    "decline": "अस्वीकार करें",
+    "manageLabel": "एनालिटिक्स प्राथमिकताएँ"
+  },
+  "footer": {
+    "createdBy": "निर्माता",
+    "rights": "© 2026 सर्वाधिकार सुरक्षित।"
+  }
+}

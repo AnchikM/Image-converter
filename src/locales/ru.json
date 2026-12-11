@@ -1,0 +1,111 @@
+{
+  "seo": {
+    "title": "AnchikM Image Converter — Пакетное сжатие и конвертация в WebP",
+    "description": "Приватный онлайн-конвертер и изменение размера изображений в пакете. Конвертируйте PNG и JPG в WebP, создавайте миниатюры локально в браузере."
+  },
+  "hero": {
+    "tagline": "Изменяйте размер. Конвертируйте. Упрощайте.",
+    "description": "Массовое изменение размеров и конвертация изображений. Быстро, удобно и полностью конфиденциально."
+  },
+  "controls": {
+    "languageLabel": "Язык",
+    "switchToLight": "Светлая",
+    "switchToDark": "Тёмная",
+    "switchToLightAria": "Переключить на светлую тему",
+    "switchToDarkAria": "Переключить на тёмную тему"
+  },
+  "upload": {
+    "title": "Загрузка изображений",
+    "subtitleEmpty": "Добавьте изображения для массового изменения размера или формата.",
+    "summary": "{{count}} {{unit}} · {{size}}",
+    "imageSingular": "изображение",
+    "imagePlural": "изобр.",
+    "clearAll": "Очистить всё",
+    "dropTitle": "Перетащите изображения сюда",
+    "dropTitleActive": "Отпустите файлы для загрузки",
+    "chooseImages": "Выбрать изображения",
+    "supportedFormats": "Поддержка PNG, JPG, WebP, GIF, BMP, AVIF, SVG",
+    "readingDimensions": "Определение размеров изображений...",
+    "warningTitle": "Некоторые файлы не удалось загрузить:",
+    "warningMore": "И ещё {{count}} неподдерживаемых файлов.",
+    "warningUnsupported": "Файл {{name}} имеет неподдерживаемый формат.",
+    "warningDecode": "Не удалось декодировать файл {{name}}.",
+    "dismissWarning": "Закрыть предупреждение",
+    "removeAria": "Удалить {{name}}"
+  },
+  "settings": {
+    "title": "Настройки размера и формата",
+    "subtitle": "Применяются ко всем загруженным изображениям.",
+    "presetsLabel": "Пресеты",
+    "presetStandard": "Standard",
+    "presetStandardHint": "333 × 500",
+    "presetThumbnail": "Thumbnail",
+    "presetThumbnailHint": "160 × 240",
+    "presetOriginal": "Original",
+    "presetOriginalHint": "Исходный",
+    "presetCustom": "Custom",
+    "presetCustomHint": "Свой",
+    "widthLabel": "Ширина (px)",
+    "heightLabel": "Высота (px)",
+    "autoPlaceholder": "Авто",
+    "summaryBoth": "Размер {{width}} × {{height}} px · {{mode}}",
+    "summaryWidthOnly": "Ширина {{width}} px · Высота вычисляется пропорционально.",
+    "summaryHeightOnly": "Высота {{height}} px · Ширина вычисляется пропорционально.",
+    "summaryOriginal": "Исходные размеры сохраняются · Только формат и качество.",
+    "resizeModeLabel": "Режим изменения размера",
+    "modeFit": "Fit",
+    "modeFitDesc": "Сохранить пропорции без обрезки",
+    "modeCrop": "Crop",
+    "modeCropDesc": "Заполнить размер с обрезкой краёв",
+    "modeStretch": "Stretch",
+    "modeStretchDesc": "Точная ширина и высота",
+    "outputFormatLabel": "Выходной формат",
+    "qualityLabel": "Качество",
+    "lossless": "Без потерь",
+    "formatWebpHint": "Сохраняет прозрачность · Эффективное сжатие.",
+    "formatPngHint": "Сохраняет прозрачность · Сжатие без потерь.",
+    "formatJpgHint": "Без прозрачности · Прозрачный фон заливается белым.",
+    "convertButton": "Конвертировать изображения",
+    "reconvertButton": "Конвертировать повторно",
+    "converting": "Обработка...",
+    "queuedCount": "В очереди: {{count}}",
+    "processingBatch": "Обработка пакета...",
+    "reconvertHint": "Измените настройки выше и повторите конвертацию без повторной загрузки."
+  },
+  "results": {
+    "title": "Обработанные изображения",
+    "convertedCount": "Готово: {{count}}",
+    "failedCount": "Ошибок: {{count}}",
+    "downloadAllZip": "Скачать всё в ZIP",
+    "buildingZip": "Создание ZIP...",
+    "clearAll": "Очистить всё",
+    "gridView": "Сетка",
+    "listView": "Список",
+    "preview": "Просмотр",
+    "previewAria": "Увеличить {{name}}",
+    "download": "Скачать",
+    "delete": "Удалить",
+    "deleteAria": "Удалить {{name}}",
+    "closePreview": "Закрыть просмотр",
+    "conversionFailed": "Ошибка конвертации: {{error}}",
+    "defaultError": "Не удалось обработать изображение."
+  },
+  "privacy": {
+    "title": "Конфиденциальность прежде всего",
+    "description": "Ваши изображения никогда не покидают ваше устройство. Вся обработка и конвертация файлов выполняются локально в браузере."
+  },
+  "promo": {
+    "sectionTitle": "ДРУГИЕ ПРОЕКТЫ",
+    "smartReaderDescription": "Изучайте иностранные языки, читая любимые книги. Перевод, транскрипция и озвучка в одно касание."
+  },
+  "consent": {
+    "message": "Мы используем аналитические cookies для оценки работы интерфейса. Ваши изображения не загружаются и не отслеживаются.",
+    "accept": "Принять",
+    "decline": "Отклонить",
+    "manageLabel": "Настройки аналитики"
+  },
+  "footer": {
+    "createdBy": "Создано",
+    "rights": "© 2026 Все права защищены."
+  }
+}
