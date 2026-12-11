@@ -124,7 +124,7 @@ export function PresetControls({
             aria-haspopup="listbox"
             aria-expanded={isDropdownOpen}
             onClick={() => setIsDropdownOpen((prev) => !prev)}
-            className="flex min-h-[38px] w-full cursor-pointer items-center justify-between gap-2 rounded-xl border border-purple-200/90 bg-white px-3 py-1.5 text-start text-xs font-semibold text-slate-900 transition-colors hover:border-purple-400 focus:border-purple-500 focus:outline-none focus:ring-1 focus:ring-purple-500 disabled:cursor-not-allowed disabled:opacity-50 dark:border-purple-500/30 dark:bg-[#0e0b22] dark:text-slate-100 dark:hover:border-purple-400/60"
+            className="flex min-h-[38px] w-full cursor-pointer items-center justify-between gap-2 rounded-xl border border-purple-200/90 bg-white px-3 py-1.5 text-start text-xs font-semibold text-slate-900 transition-colors hover:border-purple-400 focus:border-purple-500 focus:outline-none focus:ring-1 focus:ring-purple-500 disabled:cursor-not-allowed disabled:opacity-50 dark:border-purple-300/25 dark:bg-[#191032] dark:text-slate-100 dark:hover:border-purple-300/55"
           >
             <span className="truncate">{currentTriggerLabel}</span>
             <ChevronDown
@@ -139,7 +139,7 @@ export function PresetControls({
             <div
               role="listbox"
               aria-label={t.settings.presetsLabel}
-              className="absolute start-0 z-50 mt-1.5 max-h-72 w-full min-w-[240px] overflow-y-auto rounded-2xl border border-purple-300/80 bg-white/95 p-1.5 shadow-xl backdrop-blur-md dark:border-purple-500/35 dark:bg-[#161233]/95"
+              className="anchikm-surface-solid absolute start-0 z-50 mt-1.5 max-h-72 w-full min-w-[240px] overflow-y-auto rounded-2xl border border-purple-300/85 p-1.5 backdrop-blur-md dark:border-purple-300/30"
             >
               {/* Permanent Built-in Presets */}
               <div className="space-y-0.5">
@@ -239,7 +239,7 @@ export function PresetControls({
                                   if (e.key === 'Enter') handleCommitRename(preset.id);
                                   if (e.key === 'Escape') setRenamingId(null);
                                 }}
-                                className="min-w-0 flex-1 rounded-lg border border-purple-400 bg-white px-2 py-1 text-xs text-slate-900 focus:outline-none dark:border-purple-400/50 dark:bg-[#0e0b22] dark:text-slate-100"
+                                className="min-w-0 flex-1 rounded-lg border border-purple-400 bg-white px-2 py-1 text-xs text-slate-900 focus:outline-none dark:border-purple-300/45 dark:bg-[#191032] dark:text-slate-100"
                               />
                               <button
                                 type="button"
@@ -336,7 +336,7 @@ export function PresetControls({
 
       {/* Compact inline Save/Update Preset bar */}
       {isSaveOpen && (
-        <div className="mt-2 rounded-xl border border-purple-300/80 bg-purple-50/60 p-2.5 dark:border-purple-500/30 dark:bg-[#1a1538]/90">
+        <div className="mt-2 rounded-xl border border-purple-300/80 bg-purple-50/75 p-2.5 dark:border-purple-300/25 dark:bg-[#221542]/90">
           {activeUserPreset && (
             <div className="mb-2 flex items-center justify-between gap-2 border-b border-purple-200/70 pb-2 dark:border-purple-500/20">
               <button
@@ -367,7 +367,7 @@ export function PresetControls({
                 if (e.key === 'Enter') handleConfirmSaveNew();
                 if (e.key === 'Escape') setIsSaveOpen(false);
               }}
-              className="min-h-[34px] min-w-0 flex-1 rounded-lg border border-purple-200/90 bg-white px-2.5 py-1 text-xs text-slate-900 placeholder:text-slate-400 focus:border-purple-500 focus:outline-none dark:border-purple-500/35 dark:bg-[#0e0b22] dark:text-slate-100 dark:placeholder:text-purple-300/40"
+              className="min-h-[34px] min-w-0 flex-1 rounded-lg border border-purple-200/90 bg-white px-2.5 py-1 text-xs text-slate-900 placeholder:text-slate-400 focus:border-purple-500 focus:outline-none dark:border-purple-300/30 dark:bg-[#191032] dark:text-slate-100 dark:placeholder:text-purple-300/45"
             />
             <button
               type="button"

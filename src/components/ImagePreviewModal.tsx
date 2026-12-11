@@ -39,7 +39,7 @@ export function ImagePreviewModal({ item, t, onClose, onDownload }: ImagePreview
     >
       <div
         onClick={(event) => event.stopPropagation()}
-        className="flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-purple-300/80 bg-white shadow-2xl dark:border-purple-500/35 dark:bg-[#14102b]"
+        className="anchikm-surface-solid flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-purple-300/85 dark:border-purple-300/30"
       >
         <div className="flex items-center justify-between gap-4 border-b border-purple-200/70 px-5 py-3.5 dark:border-purple-500/20">
           <div className="min-w-0">

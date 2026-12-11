@@ -82,7 +82,7 @@ export function OutputFormatSelect({
             return next;
           });
         }}
-        className={`flex w-full cursor-pointer items-center justify-between gap-2 rounded-xl border border-purple-200/90 bg-white px-3 text-start font-medium text-slate-900 transition-colors hover:border-purple-400 focus:border-purple-500 focus:outline-none focus:ring-1 focus:ring-purple-500 disabled:cursor-not-allowed disabled:opacity-50 dark:border-purple-500/30 dark:bg-[#0e0b22] dark:text-slate-100 dark:hover:border-purple-400/60 ${
+        className={`flex w-full cursor-pointer items-center justify-between gap-2 rounded-xl border border-purple-200/90 bg-white px-3 text-start font-medium text-slate-900 transition-colors hover:border-purple-400 focus:border-purple-500 focus:outline-none focus:ring-1 focus:ring-purple-500 disabled:cursor-not-allowed disabled:opacity-50 dark:border-purple-300/25 dark:bg-[#191032] dark:text-slate-100 dark:hover:border-purple-300/55 ${
           compact ? 'min-h-[34px] py-1 text-xs' : 'mt-1 min-h-[38px] py-1.5 text-sm'
         }`}
       >
@@ -99,7 +99,7 @@ export function OutputFormatSelect({
         <div
           role="listbox"
           aria-label={t.settings.outputFormatLabel}
-          className="absolute start-0 z-50 mt-1.5 w-full min-w-[190px] rounded-2xl border border-purple-300/80 bg-white/95 p-1.5 shadow-xl backdrop-blur-md dark:border-purple-500/35 dark:bg-[#161233]/95"
+          className="anchikm-surface-solid absolute start-0 z-50 mt-1.5 w-full min-w-[190px] rounded-2xl border border-purple-300/85 p-1.5 backdrop-blur-md dark:border-purple-300/30"
         >
           {/* Primary visible formats */}
           <div className="space-y-0.5">
@@ -170,7 +170,7 @@ export function OutputFormatSelect({
 
             {/* Submenu: inline accordion on mobile (<sm), floating side menu inward (sm:) */}
             {isMoreOpen && (
-              <div className="mt-1 space-y-0.5 rounded-xl border border-purple-200/70 bg-purple-50/50 p-1 sm:absolute sm:end-full sm:top-0 sm:z-50 sm:me-1.5 sm:mt-0 sm:w-44 sm:border-purple-300/80 sm:bg-white/95 sm:p-1.5 sm:shadow-xl sm:backdrop-blur-md dark:border-purple-500/25 dark:bg-[#100d26] sm:dark:border-purple-500/35 sm:dark:bg-[#161233]/95">
+              <div className="mt-1 space-y-0.5 rounded-xl border border-purple-200/75 bg-purple-50/70 p-1 sm:absolute sm:end-full sm:top-0 sm:z-50 sm:me-1.5 sm:mt-0 sm:w-44 sm:border-purple-300/85 sm:bg-white/98 sm:p-1.5 sm:shadow-xl sm:backdrop-blur-md dark:border-purple-300/25 dark:bg-[#191032] sm:dark:border-purple-300/30 sm:dark:bg-[#2a1746]">
                 {MORE_FORMATS.map((fmt) => {
                   const active = value === fmt;
                   return (

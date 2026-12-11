@@ -46,7 +46,7 @@ function CollapsibleSection({
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <div className="rounded-xl border border-purple-200/80 bg-purple-50/35 dark:border-purple-500/20 dark:bg-[#1a1538]/55">
+    <div className="rounded-xl border border-purple-200/85 bg-purple-50/60 dark:border-purple-300/25 dark:bg-[#221542]/80">
       <button
         type="button"
         aria-expanded={isOpen}
@@ -313,7 +313,7 @@ export function BatchExtrasSections({
           </div>
 
           {/* Copy #1 (Main settings summary) */}
-          <div className="flex items-center justify-between gap-2 rounded-xl border border-purple-200/80 bg-white/85 px-2.5 py-2 dark:border-purple-500/25 dark:bg-[#120e28]">
+          <div className="flex items-center justify-between gap-2 rounded-xl border border-purple-200/85 bg-white/90 px-2.5 py-2 dark:border-purple-300/20 dark:bg-[#191032]/85">
             <div className="flex min-w-0 items-center gap-2">
               <span className="text-[11px] font-semibold text-purple-700 dark:text-purple-300 shrink-0">
                 #1
@@ -347,7 +347,7 @@ export function BatchExtrasSections({
             return (
               <div
                 key={ver.id}
-                className="rounded-xl border border-purple-200/85 bg-white/90 p-2.5 space-y-1.5 dark:border-purple-500/25 dark:bg-[#120e28]"
+                className="rounded-xl border border-purple-200/90 bg-white/95 p-2.5 space-y-1.5 dark:border-purple-300/20 dark:bg-[#191032]/85"
               >
                 <div className="flex items-center gap-2">
                   <span className="text-[11px] font-semibold text-purple-700 dark:text-purple-300 shrink-0">
@@ -364,7 +364,7 @@ export function BatchExtrasSections({
                         handleSelectCopyPreset(ver.id, nextId);
                       }
                     }}
-                    className="min-h-[34px] min-w-0 flex-1 cursor-pointer rounded-lg border border-purple-200/90 bg-white px-2.5 py-1 text-xs font-medium text-slate-900 focus:border-purple-500 focus:outline-none disabled:opacity-50 dark:border-purple-500/30 dark:bg-[#0e0b22] dark:text-slate-100"
+                    className="min-h-[34px] min-w-0 flex-1 cursor-pointer rounded-lg border border-purple-200/90 bg-white px-2.5 py-1 text-xs font-medium text-slate-900 focus:border-purple-500 focus:outline-none disabled:opacity-50 dark:border-purple-300/25 dark:bg-[#140c29] dark:text-slate-100"
                   >
                     {selectValue === '__snapshot__' && (
                       <option value="__snapshot__">{ver.name}</option>
@@ -404,7 +404,7 @@ export function BatchExtrasSections({
           })}
 
           {userPresets.length === 0 && (
-            <p className="rounded-lg border border-purple-200/70 bg-white/70 px-2.5 py-2 text-[11px] leading-relaxed text-slate-600 dark:border-purple-500/20 dark:bg-[#120e28]/75 dark:text-purple-200/75">
+            <p className="rounded-lg border border-purple-200/75 bg-white/80 px-2.5 py-2 text-[11px] leading-relaxed text-slate-600 dark:border-purple-300/20 dark:bg-[#191032]/80 dark:text-purple-200/75">
               {t.settings.copiesNoPresetsHint}
             </p>
           )}
@@ -454,7 +454,7 @@ export function BatchExtrasSections({
                 value={settings.rename.prefix}
                 placeholder="tarot_"
                 onChange={(e) => updateRename({ prefix: e.target.value })}
-                className="mt-1 block w-full rounded-lg border border-purple-200/90 bg-white px-2.5 py-1.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-purple-500 focus:outline-none disabled:opacity-50 dark:border-purple-500/30 dark:bg-[#0e0b22] dark:text-slate-100"
+                className="mt-1 block w-full rounded-lg border border-purple-200/90 bg-white px-2.5 py-1.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-purple-500 focus:outline-none disabled:opacity-50 dark:border-purple-300/25 dark:bg-[#191032] dark:text-slate-100"
               />
             </div>
 
@@ -469,7 +469,7 @@ export function BatchExtrasSections({
                 value={settings.rename.suffix}
                 placeholder="_web"
                 onChange={(e) => updateRename({ suffix: e.target.value })}
-                className="mt-1 block w-full rounded-lg border border-purple-200/90 bg-white px-2.5 py-1.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-purple-500 focus:outline-none disabled:opacity-50 dark:border-purple-500/30 dark:bg-[#0e0b22] dark:text-slate-100"
+                className="mt-1 block w-full rounded-lg border border-purple-200/90 bg-white px-2.5 py-1.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-purple-500 focus:outline-none disabled:opacity-50 dark:border-purple-300/25 dark:bg-[#191032] dark:text-slate-100"
               />
             </div>
           </div>
@@ -503,7 +503,7 @@ export function BatchExtrasSections({
                         startNumber: Math.max(0, Number(e.target.value) || 0),
                       })
                     }
-                    className="w-14 rounded-lg border border-purple-200/90 bg-white px-2 py-1 text-xs font-mono-tabular text-slate-900 disabled:opacity-50 dark:border-purple-500/30 dark:bg-[#0e0b22] dark:text-slate-100"
+                    className="w-14 rounded-lg border border-purple-200/90 bg-white px-2 py-1 text-xs font-mono-tabular text-slate-900 disabled:opacity-50 dark:border-purple-300/25 dark:bg-[#191032] dark:text-slate-100"
                   />
                 </div>
                 <div className="flex items-center gap-1">
@@ -521,14 +521,14 @@ export function BatchExtrasSections({
                         padding: Math.min(6, Math.max(1, Number(e.target.value) || 1)),
                       })
                     }
-                    className="w-12 rounded-lg border border-purple-200/90 bg-white px-2 py-1 text-xs font-mono-tabular text-slate-900 disabled:opacity-50 dark:border-purple-500/30 dark:bg-[#0e0b22] dark:text-slate-100"
+                    className="w-12 rounded-lg border border-purple-200/90 bg-white px-2 py-1 text-xs font-mono-tabular text-slate-900 disabled:opacity-50 dark:border-purple-300/25 dark:bg-[#191032] dark:text-slate-100"
                   />
                 </div>
               </div>
             )}
           </div>
 
-          <div className="rounded-lg border border-purple-200/70 bg-white/80 px-2.5 py-2 text-[11px] dark:border-purple-500/20 dark:bg-[#0e0b22]/80">
+          <div className="rounded-lg border border-purple-200/75 bg-white/85 px-2.5 py-2 text-[11px] dark:border-purple-300/20 dark:bg-[#191032]/85">
             <span className="font-medium text-slate-500 dark:text-purple-200/65">
               {t.settings.renamePreviewLabel}
             </span>
@@ -557,7 +557,7 @@ export function BatchExtrasSections({
               title={t.settings.rotateCcw}
               aria-label={t.settings.rotateCcw}
               onClick={() => rotateBy(270)}
-              className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl border border-purple-200/90 bg-white text-slate-700 transition-colors hover:border-purple-400 hover:bg-purple-50 hover:text-purple-700 disabled:opacity-50 dark:border-purple-500/30 dark:bg-[#0e0b22] dark:text-purple-200 dark:hover:bg-purple-500/20"
+              className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl border border-purple-200/90 bg-white text-slate-700 transition-colors hover:border-purple-400 hover:bg-purple-50 hover:text-purple-700 disabled:opacity-50 dark:border-purple-300/25 dark:bg-[#191032] dark:text-purple-200 dark:hover:bg-purple-500/20"
             >
               <RotateCcw className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -568,7 +568,7 @@ export function BatchExtrasSections({
               title={t.settings.rotate180}
               aria-label={t.settings.rotate180}
               onClick={() => rotateBy(180)}
-              className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl border border-purple-200/90 bg-white text-slate-700 transition-colors hover:border-purple-400 hover:bg-purple-50 hover:text-purple-700 disabled:opacity-50 dark:border-purple-500/30 dark:bg-[#0e0b22] dark:text-purple-200 dark:hover:bg-purple-500/20"
+              className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl border border-purple-200/90 bg-white text-slate-700 transition-colors hover:border-purple-400 hover:bg-purple-50 hover:text-purple-700 disabled:opacity-50 dark:border-purple-300/25 dark:bg-[#191032] dark:text-purple-200 dark:hover:bg-purple-500/20"
             >
               <RefreshCw className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -579,7 +579,7 @@ export function BatchExtrasSections({
               title={t.settings.rotateCw}
               aria-label={t.settings.rotateCw}
               onClick={() => rotateBy(90)}
-              className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl border border-purple-200/90 bg-white text-slate-700 transition-colors hover:border-purple-400 hover:bg-purple-50 hover:text-purple-700 disabled:opacity-50 dark:border-purple-500/30 dark:bg-[#0e0b22] dark:text-purple-200 dark:hover:bg-purple-500/20"
+              className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl border border-purple-200/90 bg-white text-slate-700 transition-colors hover:border-purple-400 hover:bg-purple-50 hover:text-purple-700 disabled:opacity-50 dark:border-purple-300/25 dark:bg-[#191032] dark:text-purple-200 dark:hover:bg-purple-500/20"
             >
               <RotateCw className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -596,7 +596,7 @@ export function BatchExtrasSections({
               className={`inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl border transition-colors disabled:opacity-50 ${
                 settings.transform.flipHorizontal
                   ? 'border-purple-500 bg-purple-500/15 text-purple-700 dark:border-purple-400 dark:bg-purple-500/25 dark:text-pink-300'
-                  : 'border-purple-200/90 bg-white text-slate-700 hover:border-purple-400 hover:bg-purple-50 dark:border-purple-500/30 dark:bg-[#0e0b22] dark:text-purple-200 dark:hover:bg-purple-500/20'
+                  : 'border-purple-200/90 bg-white text-slate-700 hover:border-purple-400 hover:bg-purple-50 dark:border-purple-300/25 dark:bg-[#191032] dark:text-purple-200 dark:hover:bg-purple-500/20'
               }`}
             >
               <FlipHorizontal2 className="h-4 w-4" aria-hidden="true" />
@@ -614,7 +614,7 @@ export function BatchExtrasSections({
               className={`inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl border transition-colors disabled:opacity-50 ${
                 settings.transform.flipVertical
                   ? 'border-purple-500 bg-purple-500/15 text-purple-700 dark:border-purple-400 dark:bg-purple-500/25 dark:text-pink-300'
-                  : 'border-purple-200/90 bg-white text-slate-700 hover:border-purple-400 hover:bg-purple-50 dark:border-purple-500/30 dark:bg-[#0e0b22] dark:text-purple-200 dark:hover:bg-purple-500/20'
+                  : 'border-purple-200/90 bg-white text-slate-700 hover:border-purple-400 hover:bg-purple-50 dark:border-purple-300/25 dark:bg-[#191032] dark:text-purple-200 dark:hover:bg-purple-500/20'
               }`}
             >
               <FlipVertical2 className="h-4 w-4" aria-hidden="true" />
@@ -637,7 +637,7 @@ export function BatchExtrasSections({
                   flipVertical: false,
                 })
               }
-              className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl border border-purple-200/90 bg-white text-slate-500 transition-colors hover:border-rose-300 hover:bg-rose-50 hover:text-rose-600 disabled:cursor-not-allowed disabled:opacity-40 dark:border-purple-500/30 dark:bg-[#0e0b22] dark:text-purple-200/70 dark:hover:bg-rose-500/15 dark:hover:text-rose-300"
+              className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl border border-purple-200/90 bg-white text-slate-500 transition-colors hover:border-rose-300 hover:bg-rose-50 hover:text-rose-600 disabled:cursor-not-allowed disabled:opacity-40 dark:border-purple-300/25 dark:bg-[#191032] dark:text-purple-200/70 dark:hover:bg-rose-500/15 dark:hover:text-rose-300"
             >
               <Undo2 className="h-4 w-4" aria-hidden="true" />
             </button>

@@ -80,7 +80,7 @@ export function UploadSection({
     <section
       id="upload-section"
       aria-labelledby="upload-heading"
-      className="rounded-2xl border border-purple-200/80 bg-white/85 p-4 sm:p-5 shadow-xs backdrop-blur-sm dark:border-purple-500/25 dark:bg-[#14102b]/85"
+      className="anchikm-surface rounded-2xl border border-purple-300/80 p-4 sm:p-5 backdrop-blur-sm dark:border-purple-300/30"
     >
       <div className="flex flex-wrap items-center justify-between gap-3 pb-3.5">
         <div className="min-w-0">
@@ -144,8 +144,8 @@ export function UploadSection({
         onDrop={handleDrop}
         className={`flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed px-5 py-6 text-center transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-500 ${
           isDragging
-            ? 'border-pink-500 bg-purple-100/75 dark:border-fuchsia-400 dark:bg-purple-500/20'
-            : 'border-purple-500/75 bg-purple-50/55 hover:border-purple-600 hover:bg-purple-50/90 dark:border-purple-400/80 dark:bg-[#161133]/70 dark:hover:border-purple-300 dark:hover:bg-[#1e1744]/85'
+            ? 'border-pink-500 bg-purple-100/75 dark:border-fuchsia-400 dark:bg-purple-500/25'
+            : 'border-purple-500/75 bg-purple-50/70 hover:border-purple-600 hover:bg-purple-100/60 dark:border-purple-400/80 dark:bg-[#1b1138]/75 dark:hover:border-fuchsia-300/85 dark:hover:bg-[#231647]/85'
         } ${isProcessing ? 'pointer-events-none opacity-60' : ''}`}
       >
         <div className="mb-2.5 flex h-10 w-10 items-center justify-center rounded-xl border border-purple-300/70 bg-white text-purple-600 dark:border-purple-400/30 dark:bg-purple-500/15 dark:text-purple-200">
@@ -205,7 +205,7 @@ export function UploadSection({
             {images.map((item) => (
               <div
                 key={item.id}
-                className="flex items-center justify-between gap-2.5 rounded-xl border border-purple-200/70 bg-purple-50/35 p-2 transition-colors hover:border-purple-300 dark:border-purple-500/20 dark:bg-[#1a1538]/70 dark:hover:border-purple-400/40"
+                className="flex items-center justify-between gap-2.5 rounded-xl border border-purple-200/80 bg-purple-50/55 p-2 transition-colors hover:border-purple-300 dark:border-purple-300/20 dark:bg-[#211542]/80 dark:hover:border-purple-300/40"
               >
                 <div className="flex min-w-0 items-center gap-2.5">
                   <div className="h-10 w-10 shrink-0 overflow-hidden rounded-lg border border-purple-200/80 checkerboard-bg dark:border-purple-500/25">

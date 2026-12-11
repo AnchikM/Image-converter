@@ -258,7 +258,7 @@ export function SettingsPanel({
     <section
       id="settings-section"
       aria-labelledby="settings-heading"
-      className="rounded-2xl border border-purple-200/80 bg-white/85 p-4 sm:p-5 shadow-xs backdrop-blur-sm dark:border-purple-500/25 dark:bg-[#14102b]/85"
+      className="anchikm-surface rounded-2xl border border-purple-300/80 p-4 sm:p-5 backdrop-blur-sm dark:border-purple-300/30"
     >
       <div className="flex items-center justify-between gap-3">
         <div>
@@ -322,7 +322,7 @@ export function SettingsPanel({
             disabled={progress.isProcessing || isOriginalMode}
             value={isOriginalMode ? '' : settings.widthInput}
             onChange={(event) => handleDimensionChange('widthInput', event.target.value)}
-            className="mt-1 block w-full min-h-[38px] rounded-xl border border-purple-200/90 bg-white px-3 py-1.5 text-sm text-slate-900 font-mono-tabular placeholder:text-slate-400 focus:border-purple-500 focus:outline-none focus:ring-1 focus:ring-purple-500 disabled:cursor-not-allowed disabled:opacity-55 dark:border-purple-500/30 dark:bg-[#0e0b22] dark:text-slate-100 dark:placeholder:text-purple-300/40"
+            className="mt-1 block w-full min-h-[38px] rounded-xl border border-purple-200/90 bg-white px-3 py-1.5 text-sm text-slate-900 font-mono-tabular placeholder:text-slate-400 focus:border-purple-500 focus:outline-none focus:ring-1 focus:ring-purple-500 disabled:cursor-not-allowed disabled:opacity-55 dark:border-purple-300/25 dark:bg-[#191032] dark:text-slate-100 dark:placeholder:text-purple-300/45"
           />
         </div>
 
@@ -345,7 +345,7 @@ export function SettingsPanel({
             disabled={progress.isProcessing || isOriginalMode}
             value={isOriginalMode ? '' : settings.heightInput}
             onChange={(event) => handleDimensionChange('heightInput', event.target.value)}
-            className="mt-1 block w-full min-h-[38px] rounded-xl border border-purple-200/90 bg-white px-3 py-1.5 text-sm text-slate-900 font-mono-tabular placeholder:text-slate-400 focus:border-purple-500 focus:outline-none focus:ring-1 focus:ring-purple-500 disabled:cursor-not-allowed disabled:opacity-55 dark:border-purple-500/30 dark:bg-[#0e0b22] dark:text-slate-100 dark:placeholder:text-purple-300/40"
+            className="mt-1 block w-full min-h-[38px] rounded-xl border border-purple-200/90 bg-white px-3 py-1.5 text-sm text-slate-900 font-mono-tabular placeholder:text-slate-400 focus:border-purple-500 focus:outline-none focus:ring-1 focus:ring-purple-500 disabled:cursor-not-allowed disabled:opacity-55 dark:border-purple-300/25 dark:bg-[#191032] dark:text-slate-100 dark:placeholder:text-purple-300/45"
           />
         </div>
       </div>
@@ -363,7 +363,7 @@ export function SettingsPanel({
           <div
             role="radiogroup"
             aria-label={t.settings.resizeModeLabel}
-            className="mt-1.5 grid grid-cols-3 gap-1.5 rounded-xl border border-purple-200/70 bg-purple-50/50 p-1 dark:border-purple-500/20 dark:bg-[#0e0b22]/80"
+            className="mt-1.5 grid grid-cols-3 gap-1.5 rounded-xl border border-purple-200/80 bg-purple-50/70 p-1 dark:border-purple-300/20 dark:bg-[#191032]/90"
           >
             {resizeModes.map((mode) => {
               const isSelected = settings.resizeMode === mode.id;
@@ -422,7 +422,7 @@ export function SettingsPanel({
                   <div
                     role="tablist"
                     aria-label={t.settings.qualityLabel}
-                    className="inline-flex rounded-lg border border-purple-200/80 bg-purple-50/60 p-0.5 text-[11px] dark:border-purple-500/25 dark:bg-[#0e0b22]"
+                    className="inline-flex rounded-lg border border-purple-200/85 bg-purple-50/75 p-0.5 text-[11px] dark:border-purple-300/25 dark:bg-[#191032]"
                   >
                     <button
                       type="button"
@@ -498,7 +498,7 @@ export function SettingsPanel({
                           targetSizeValue: e.target.value,
                         })
                       }
-                      className="min-h-[36px] min-w-0 flex-1 rounded-xl border border-purple-200/90 bg-white px-2.5 py-1 text-sm font-mono-tabular text-slate-900 focus:border-purple-500 focus:outline-none focus:ring-1 focus:ring-purple-500 dark:border-purple-500/30 dark:bg-[#0e0b22] dark:text-slate-100"
+                      className="min-h-[36px] min-w-0 flex-1 rounded-xl border border-purple-200/90 bg-white px-2.5 py-1 text-sm font-mono-tabular text-slate-900 focus:border-purple-500 focus:outline-none focus:ring-1 focus:ring-purple-500 dark:border-purple-300/25 dark:bg-[#191032] dark:text-slate-100"
                     />
                     <select
                       disabled={progress.isProcessing}
@@ -510,7 +510,7 @@ export function SettingsPanel({
                           targetSizeUnit: e.target.value as TargetSizeUnit,
                         })
                       }
-                      className="min-h-[36px] cursor-pointer rounded-xl border border-purple-200/90 bg-white px-2.5 py-1 text-xs font-semibold text-slate-800 focus:border-purple-500 focus:outline-none dark:border-purple-500/30 dark:bg-[#0e0b22] dark:text-slate-100"
+                      className="min-h-[36px] cursor-pointer rounded-xl border border-purple-200/90 bg-white px-2.5 py-1 text-xs font-semibold text-slate-800 focus:border-purple-500 focus:outline-none dark:border-purple-300/25 dark:bg-[#191032] dark:text-slate-100"
                     >
                       <option value="KB">KB</option>
                       <option value="MB">MB</option>
@@ -540,7 +540,7 @@ export function SettingsPanel({
                           : [];
                     onChangeSettings({ ...settings, icoSizes });
                   }}
-                  className="mt-1 block w-full min-h-[38px] cursor-pointer rounded-xl border border-purple-200/90 bg-white px-3 py-1.5 text-xs font-medium text-slate-900 focus:border-purple-500 focus:outline-none dark:border-purple-500/30 dark:bg-[#0e0b22] dark:text-slate-100"
+                  className="mt-1 block w-full min-h-[38px] cursor-pointer rounded-xl border border-purple-200/90 bg-white px-3 py-1.5 text-xs font-medium text-slate-900 focus:border-purple-500 focus:outline-none dark:border-purple-300/25 dark:bg-[#191032] dark:text-slate-100"
                 >
                   <option value="favicon">{t.settings.icoFaviconSet}</option>
                   <option value="full">{t.settings.icoFullSet}</option>

@@ -65,7 +65,7 @@ export function Header({
           aria-haspopup="listbox"
           aria-expanded={isOpen}
           aria-label={t.controls.languageLabel}
-          className="inline-flex h-[30px] cursor-pointer items-center gap-1.5 rounded-[10px] border border-purple-300/80 bg-white/90 px-2.5 text-[11px] font-medium leading-none text-slate-800 transition-colors hover:border-purple-400 hover:bg-purple-50/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-500 whitespace-nowrap shrink-0 dark:border-purple-500/40 dark:bg-[#131029]/90 dark:text-slate-100 dark:hover:border-purple-400/70 dark:hover:bg-purple-500/15"
+          className="anchikm-surface anchikm-surface-interactive inline-flex h-[30px] cursor-pointer items-center gap-1.5 rounded-[10px] border border-purple-300/85 px-2.5 text-[11px] font-medium leading-none text-slate-800 transition-colors hover:border-purple-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-500 whitespace-nowrap shrink-0 dark:border-purple-300/30 dark:text-slate-100 dark:hover:border-fuchsia-300/55"
         >
           <CountryFlagIcon code={currentLang.code} className="h-3 w-4" />
           <span>{currentLang.nativeName}</span>
@@ -81,7 +81,7 @@ export function Header({
           <ul
             role="listbox"
             aria-label={t.controls.languageLabel}
-            className="absolute end-0 z-50 mt-1.5 max-h-80 w-52 overflow-y-auto rounded-2xl border border-purple-300/80 bg-white/95 p-1.5 shadow-xl backdrop-blur-md dark:border-purple-500/35 dark:bg-[#161233]/95"
+            className="anchikm-surface-solid absolute end-0 z-50 mt-1.5 max-h-80 w-52 overflow-y-auto rounded-2xl border border-purple-300/85 p-1.5 backdrop-blur-md dark:border-purple-300/30"
           >
             {SUPPORTED_LANGUAGES.map((lang) => {
               const isSelected = lang.code === language;
@@ -118,7 +118,7 @@ export function Header({
         type="button"
         onClick={onToggleTheme}
         aria-label={theme === 'dark' ? t.controls.switchToLightAria : t.controls.switchToDarkAria}
-        className="inline-flex h-[30px] cursor-pointer items-center gap-1.5 rounded-[10px] border border-purple-300/80 bg-white/90 px-2.5 text-[11px] font-medium leading-none text-slate-800 transition-colors hover:border-purple-400 hover:bg-purple-50/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-500 whitespace-nowrap shrink-0 dark:border-purple-500/40 dark:bg-[#131029]/90 dark:text-slate-100 dark:hover:border-purple-400/70 dark:hover:bg-purple-500/15"
+        className="anchikm-surface anchikm-surface-interactive inline-flex h-[30px] cursor-pointer items-center gap-1.5 rounded-[10px] border border-purple-300/85 px-2.5 text-[11px] font-medium leading-none text-slate-800 transition-colors hover:border-purple-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-500 whitespace-nowrap shrink-0 dark:border-purple-300/30 dark:text-slate-100 dark:hover:border-fuchsia-300/55"
       >
         {theme === 'dark' ? (
           <>

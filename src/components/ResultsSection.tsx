@@ -88,7 +88,7 @@ export function ResultsSection({
     <section
       id="results-section"
       aria-labelledby="results-heading"
-      className="rounded-2xl border border-purple-200/80 bg-white/85 p-4 sm:p-5 shadow-xs backdrop-blur-sm dark:border-purple-500/25 dark:bg-[#14102b]/85"
+      className="anchikm-surface rounded-2xl border border-purple-300/80 p-4 sm:p-5 backdrop-blur-sm dark:border-purple-300/30"
     >
       <div className="flex flex-wrap items-center justify-between gap-3 pb-3.5">
         <div>
@@ -128,7 +128,7 @@ export function ResultsSection({
           <div
             role="group"
             aria-label={t.results.title}
-            className="inline-flex items-center rounded-xl border border-purple-200/80 bg-purple-50/50 p-0.5 dark:border-purple-500/25 dark:bg-[#0e0b22]"
+            className="inline-flex items-center rounded-xl border border-purple-200/85 bg-purple-50/70 p-0.5 dark:border-purple-300/25 dark:bg-[#191032]"
           >
             <button
               type="button"
@@ -210,7 +210,7 @@ export function ResultsSection({
             className={`cursor-pointer rounded-xl border px-3 py-1.5 text-xs font-medium transition-colors ${
               activeVersionTab === 'all'
                 ? 'border-purple-500 bg-purple-500/15 text-purple-800 dark:border-purple-400 dark:bg-purple-500/25 dark:text-purple-100'
-                : 'border-purple-200/80 bg-purple-50/40 text-slate-600 hover:bg-purple-50 dark:border-purple-500/20 dark:bg-[#1a1538]/70 dark:text-purple-200/75'
+                : 'border-purple-200/80 bg-purple-50/60 text-slate-600 hover:bg-purple-50 dark:border-purple-300/20 dark:bg-[#211542]/75 dark:text-purple-200/80'
             }`}
           >
             {t.results.allVersionsTab} ({results.length})
@@ -228,7 +228,7 @@ export function ResultsSection({
                 className={`cursor-pointer rounded-xl border px-3 py-1.5 text-xs font-medium transition-colors ${
                   active
                     ? 'border-purple-500 bg-purple-500/15 text-purple-800 dark:border-purple-400 dark:bg-purple-500/25 dark:text-purple-100'
-                    : 'border-purple-200/80 bg-purple-50/40 text-slate-600 hover:bg-purple-50 dark:border-purple-500/20 dark:bg-[#1a1538]/70 dark:text-purple-200/75'
+                    : 'border-purple-200/80 bg-purple-50/60 text-slate-600 hover:bg-purple-50 dark:border-purple-300/20 dark:bg-[#211542]/75 dark:text-purple-200/80'
                 }`}
               >
                 {group.name} ({group.count})
@@ -279,7 +279,7 @@ export function ResultsSection({
             return (
               <div
                 key={item.id}
-                className="flex flex-col overflow-hidden rounded-xl border border-purple-200/75 bg-purple-50/35 transition-colors hover:border-purple-300 dark:border-purple-500/20 dark:bg-[#1a1538]/75 dark:hover:border-purple-400/45"
+                className="flex flex-col overflow-hidden rounded-xl border border-purple-200/85 bg-purple-50/55 transition-colors hover:border-purple-300 dark:border-purple-300/20 dark:bg-[#211542]/85 dark:hover:border-purple-300/45"
               >
                 <button
                   type="button"

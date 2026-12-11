@@ -27,7 +27,7 @@ export function PromoBanner({
           target="_blank"
           rel="noopener noreferrer"
           onClick={onSmartReaderClick}
-          className="group flex h-full items-center justify-between gap-3.5 rounded-2xl border border-purple-200/85 bg-white/80 px-4 py-3.5 shadow-xs backdrop-blur-sm transition-colors hover:border-purple-400 hover:bg-purple-50/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-500 dark:border-purple-500/25 dark:bg-[#14102b]/80 dark:hover:border-purple-400/55 dark:hover:bg-[#1a153a]/90"
+          className="anchikm-surface anchikm-surface-interactive group flex h-full items-center justify-between gap-3.5 rounded-2xl border border-purple-300/80 px-4 py-3.5 backdrop-blur-sm transition-colors hover:border-purple-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-500 dark:border-purple-300/25 dark:hover:border-fuchsia-300/50"
         >
           <div className="flex min-w-0 items-start gap-3 sm:items-center">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-purple-300/75 bg-gradient-to-br from-purple-100/90 via-violet-100/85 to-fuchsia-100/80 p-1 shadow-2xs transition-colors group-hover:border-purple-400 dark:border-purple-400/35 dark:from-[#23194a] dark:via-[#2a1d57] dark:to-[#1e1642] dark:group-hover:border-purple-400/60">
@@ -62,7 +62,7 @@ export function PromoBanner({
           target="_blank"
           rel="noopener noreferrer"
           onClick={onSmartDreamDiaryClick}
-          className="group flex h-full items-center justify-between gap-3.5 rounded-2xl border border-purple-200/85 bg-white/80 px-4 py-3.5 shadow-xs backdrop-blur-sm transition-colors hover:border-purple-400 hover:bg-purple-50/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-500 dark:border-purple-500/25 dark:bg-[#14102b]/80 dark:hover:border-purple-400/55 dark:hover:bg-[#1a153a]/90"
+          className="anchikm-surface anchikm-surface-interactive group flex h-full items-center justify-between gap-3.5 rounded-2xl border border-purple-300/80 px-4 py-3.5 backdrop-blur-sm transition-colors hover:border-purple-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-500 dark:border-purple-300/25 dark:hover:border-fuchsia-300/50"
         >
           <div className="flex min-w-0 items-start gap-3 sm:items-center">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-purple-300/75 bg-[#120d2d] shadow-2xs transition-colors group-hover:border-purple-400 dark:border-purple-400/35 dark:group-hover:border-purple-400/60">
