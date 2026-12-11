@@ -2,11 +2,23 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
   MAX_IMAGE_DIMENSION,
+  ORIGINAL_COPY_PRESET_ID,
+  buildRenamedBaseFilename,
   calculateResizeGeometry,
+  createDefaultSettings,
   deduplicateOutputFilename,
+  getActiveOutputVersions,
+  getTransformedDimensions,
   parseDimensionInput,
+  sanitizeFolderName,
 } from '../imageGeometry.ts';
-import { runBatchConversion } from '../imageProcessor.ts';
+import { findBestQualityBlob, runBatchConversion } from '../imageProcessor.ts';
+import { sanitizeConversionSettings } from '../presetsStorage.ts';
+import { encodeRgbaToBmpBytes } from '../encoders/bmpEncoder.ts';
+import { encodeRgbaToTiffBytes } from '../encoders/tiffEncoder.ts';
+import { encodePngEntriesToIcoBytes } from '../encoders/icoEncoder.ts';
+import { encodePngBytesToSvgString } from '../encoders/svgEncoder.ts';
+import { encodeJpegBytesToPdfBytes } from '../encoders/pdfEncoder.ts';
 
 test('calculateResizeGeometry: preserves original dimensions when both inputs are null', () => {
   const geo = calculateResizeGeometry(1920, 1080, null, null, 'fit');
@@ -121,4 +133,154 @@ test('runBatchConversion: tracks progress, deduplicates names, and continues aft
 
   const lastProgress = progressEvents[progressEvents.length - 1];
   assert.deepEqual(lastProgress, { processed: 3, total: 3, file: 'hero.jpg' });
+});
+
+test('batch rename and folder sanitization: formats prefix, suffix, sequential padding, and safe folder names', () => {
+  const renamed = buildRenamedBaseFilename('deck/fool.png', 4, {
+    enabled: true,
+    keepOriginalName: true,
+    prefix: 'tarot_',
+    suffix: '_web',
+    sequentialNumbering: true,
+    startNumber: 10,
+    padding: 3,
+  });
+  assert.equal(renamed, 'tarot_fool_014_web');
+
+  const noOrig = buildRenamedBaseFilename('photo.jpg', 0, {
+    enabled: true,
+    keepOriginalName: false,
+    prefix: 'card_',
+    suffix: '',
+    sequentialNumbering: true,
+    startNumber: 1,
+    padding: 4,
+  });
+  assert.equal(noOrig, 'card_0001');
+
+  assert.equal(sanitizeFolderName('../My Version 2: Web!'), 'my-version-2-web');
+});
+
+test('getTransformedDimensions: swaps width and height for 90 and 270 degree rotations', () => {
+  assert.deepEqual(
+    getTransformedDimensions(800, 600, { rotate: 90, flipHorizontal: false, flipVertical: false }),
+    { width: 600, height: 800 }
+  );
+  assert.deepEqual(
+    getTransformedDimensions(800, 600, { rotate: 180, flipHorizontal: true, flipVertical: false }),
+    { width: 800, height: 600 }
+  );
+  assert.deepEqual(
+    getTransformedDimensions(800, 600, { rotate: 270, flipHorizontal: false, flipVertical: true }),
+    { width: 600, height: 800 }
+  );
+});
+
+test('sanitizeConversionSettings: preserves Auto empty dimensions instead of falling back to defaults', () => {
+  const base = createDefaultSettings();
+  const sanitized = sanitizeConversionSettings({
+    ...base,
+    sizingMode: 'custom',
+    widthInput: '800',
+    heightInput: '',
+    outputFormat: 'avif',
+  });
+  assert.equal(sanitized.widthInput, '800');
+  assert.equal(sanitized.heightInput, '');
+  assert.equal(sanitized.outputFormat, 'avif');
+});
+
+test('findBestQualityBlob: converges within target size and flags impossible targets', async () => {
+  // Simulated encoder where byte size grows linearly with quality (10 KB .. 500 KB)
+  const encodeSimulated = async (q: number) => ({
+    size: Math.round(10_000 + q * 490_000),
+    q,
+  });
+
+  const met = await findBestQualityBlob(200_000, encodeSimulated);
+  assert.equal(met.targetMet, true);
+  assert.ok(met.blob.size <= 200_000);
+  assert.ok(met.iterations <= 8);
+
+  const missed = await findBestQualityBlob(5_000, encodeSimulated);
+  assert.equal(missed.targetMet, false);
+  assert.equal(missed.blob.q, 0.02);
+});
+
+test('binary encoders: produce valid BMP, TIFF, ICO, SVG, and PDF headers', () => {
+  const rgba = new Uint8ClampedArray([
+    255, 0, 0, 255, 0, 255, 0, 128,
+    0, 0, 255, 255, 255, 255, 255, 255,
+  ]);
+
+  const bmp = encodeRgbaToBmpBytes(rgba, 2, 2);
+  assert.equal(String.fromCharCode(bmp[0], bmp[1]), 'BM');
+
+  const tiff = encodeRgbaToTiffBytes(rgba, 2, 2);
+  assert.equal(String.fromCharCode(tiff[0], tiff[1]), 'II');
+  assert.equal(tiff[2], 42);
+
+  const ico = encodePngEntriesToIcoBytes([
+    { width: 16, height: 16, pngBytes: new Uint8Array([137, 80, 78, 71]) },
+    { width: 32, height: 32, pngBytes: new Uint8Array([137, 80, 78, 71, 13, 10]) },
+  ]);
+  assert.equal(ico[2], 1); // Icon type
+  assert.equal(ico[4], 2); // 2 images
+
+  const svg = encodePngBytesToSvgString(new Uint8Array([1, 2, 3]), 100, 50);
+  assert.ok(svg.includes('<svg') && svg.includes('width="100"') && svg.includes('data:image/png;base64,'));
+
+  const pdf = encodeJpegBytesToPdfBytes(new Uint8Array([0xff, 0xd8, 0xff, 0xd9]), 400, 200);
+  const pdfText = new TextDecoder().decode(pdf);
+  assert.ok(pdfText.startsWith('%PDF-1.4'));
+  assert.ok(pdfText.includes('/Filter /DCTDecode'));
+  assert.ok(pdfText.trimEnd().endsWith('%%EOF'));
+});
+
+test('getActiveOutputVersions: resolves preset-linked extra copies and Original Size dynamically', () => {
+  const base = createDefaultSettings();
+  const savedPreset = {
+    id: 'preset-thumb',
+    name: 'Thumb PNG',
+    updatedAt: 1,
+    settings: {
+      ...createDefaultSettings(),
+      sizingMode: 'custom' as const,
+      widthInput: '150',
+      heightInput: '',
+      outputFormat: 'png' as const,
+    },
+  };
+
+  const versions = getActiveOutputVersions(
+    {
+      ...base,
+      multipleVersionsEnabled: true,
+      extraVersions: [
+        {
+          ...base,
+          id: 'copy-2',
+          presetId: 'preset-thumb',
+          name: 'Old Name',
+        },
+        {
+          ...base,
+          id: 'copy-3',
+          presetId: ORIGINAL_COPY_PRESET_ID,
+          name: 'Original Size',
+        },
+      ],
+    },
+    [savedPreset],
+    'Hero Banner',
+    'Original Size'
+  );
+
+  assert.equal(versions.length, 3);
+  assert.equal(versions[0].name, 'Hero Banner');
+  assert.equal(versions[1].name, 'Thumb PNG');
+  assert.equal(versions[1].widthInput, '150');
+  assert.equal(versions[1].outputFormat, 'png');
+  assert.equal(versions[2].sizingMode, 'original');
+  assert.equal(versions[2].name, 'Original Size');
 });

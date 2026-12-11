@@ -17,9 +17,12 @@ import type {
   BatchProgress,
   ConversionSettings,
   ConvertedImageItem,
+  SizingMode,
   UploadedImageItem,
+  UserPreset,
 } from './types/converter';
 import { trackAnalyticsEvent } from './utils/analytics';
+import { createDefaultSettings, getActiveOutputVersions } from './utils/imageGeometry';
 import {
   createZipFromConvertedImages,
   inspectUploadedFile,
@@ -28,14 +31,12 @@ import {
   revokeUploadedItemUrls,
   triggerBlobDownload,
 } from './utils/imageProcessor';
-
-const DEFAULT_SETTINGS: ConversionSettings = {
-  widthInput: '333',
-  heightInput: '500',
-  resizeMode: 'fit',
-  outputFormat: 'webp',
-  quality: 100,
-};
+import {
+  cloneSettingsSnapshot,
+  loadUserPresets,
+  saveUserPresets,
+  settingsEqual,
+} from './utils/presetsStorage';
 
 function getInitialTheme(): 'light' | 'dark' {
   if (typeof window === 'undefined') return 'dark';
@@ -73,7 +74,9 @@ export default function App() {
   const [language, setLanguage] = useState<LanguageCode>(getInitialLanguage);
   const [uploadedImages, setUploadedImages] = useState<UploadedImageItem[]>([]);
   const [convertedImages, setConvertedImages] = useState<ConvertedImageItem[]>([]);
-  const [settings, setSettings] = useState<ConversionSettings>(DEFAULT_SETTINGS);
+  const [settings, setSettings] = useState<ConversionSettings>(createDefaultSettings);
+  const [userPresets, setUserPresets] = useState<UserPreset[]>(loadUserPresets);
+  const [activeUserPresetId, setActiveUserPresetId] = useState<string | null>(null);
   const [isInspecting, setIsInspecting] = useState(false);
   const [isZipping, setIsZipping] = useState(false);
   const [uploadWarnings, setUploadWarnings] = useState<string[]>([]);
@@ -92,6 +95,13 @@ export default function App() {
   const convertedRef = useRef<ConvertedImageItem[]>([]);
   uploadedRef.current = uploadedImages;
   convertedRef.current = convertedImages;
+
+  const activeUserPreset = activeUserPresetId
+    ? userPresets.find((p) => p.id === activeUserPresetId) ?? null
+    : null;
+  const isPresetModified = Boolean(
+    activeUserPreset && !settingsEqual(settings, activeUserPreset.settings)
+  );
 
   useEffect(() => {
     const root = document.documentElement;
@@ -118,7 +128,6 @@ export default function App() {
       // Ignore storage errors
     }
 
-    // Sync localized SEO metadata
     const seo = TRANSLATIONS[language].seo;
     document.title = seo.title;
     updateMetaContent('meta[name="description"]', seo.description);
@@ -127,7 +136,6 @@ export default function App() {
     updateMetaContent('meta[name="twitter:title"]', seo.title);
     updateMetaContent('meta[name="twitter:description"]', seo.description);
 
-    // Sync canonical and ?lang query URL cleanly without creating phantom paths
     const url = new URL(window.location.href);
     if (language === 'en' && !url.searchParams.has('lang')) {
       // Keep clean root URL for default English when no ?lang is set
@@ -178,6 +186,102 @@ export default function App() {
     [settings.outputFormat]
   );
 
+  const handleSelectBuiltInPreset = useCallback((mode: SizingMode) => {
+    setActiveUserPresetId(null);
+    setSettings((prev) => ({
+      ...prev,
+      sizingMode: mode,
+    }));
+  }, []);
+
+  const handleSelectUserPreset = useCallback((preset: UserPreset) => {
+    setActiveUserPresetId(preset.id);
+    setSettings(cloneSettingsSnapshot(preset.settings));
+  }, []);
+
+  const handleSaveNewPreset = useCallback(
+    (name: string) => {
+      const newPreset: UserPreset = {
+        id: `preset-${crypto.randomUUID()}`,
+        name: name.trim().slice(0, 60),
+        settings: cloneSettingsSnapshot(settings),
+        updatedAt: Date.now(),
+      };
+      setUserPresets((prev) => {
+        const next = [...prev, newPreset];
+        saveUserPresets(next);
+        return next;
+      });
+      setActiveUserPresetId(newPreset.id);
+    },
+    [settings]
+  );
+
+  const handleUpdateActivePreset = useCallback(() => {
+    if (!activeUserPresetId) return;
+    setUserPresets((prev) => {
+      const next = prev.map((preset) =>
+        preset.id === activeUserPresetId
+          ? {
+              ...preset,
+              settings: cloneSettingsSnapshot(settings),
+              updatedAt: Date.now(),
+            }
+          : preset
+      );
+      saveUserPresets(next);
+      return next;
+    });
+  }, [activeUserPresetId, settings]);
+
+  const handleRenameUserPreset = useCallback((id: string, nextName: string) => {
+    const cleanName = nextName.trim().slice(0, 60);
+    if (!cleanName) return;
+    setUserPresets((prev) => {
+      const next = prev.map((preset) =>
+        preset.id === id ? { ...preset, name: cleanName, updatedAt: Date.now() } : preset
+      );
+      saveUserPresets(next);
+      return next;
+    });
+  }, []);
+
+  const handleDeleteUserPreset = useCallback(
+    (id: string) => {
+      const deletedPreset = userPresets.find((p) => p.id === id);
+      if (deletedPreset) {
+        setSettings((prev) => ({
+          ...prev,
+          extraVersions: prev.extraVersions.map((ver) =>
+            ver.presetId === id
+              ? {
+                  id: ver.id,
+                  name: deletedPreset.name,
+                  sizingMode: deletedPreset.settings.sizingMode,
+                  widthInput: deletedPreset.settings.widthInput,
+                  heightInput: deletedPreset.settings.heightInput,
+                  resizeMode: deletedPreset.settings.resizeMode,
+                  outputFormat: deletedPreset.settings.outputFormat,
+                  quality: deletedPreset.settings.quality,
+                  optimizationMode: deletedPreset.settings.optimizationMode,
+                  targetSizeValue: deletedPreset.settings.targetSizeValue,
+                  targetSizeUnit: deletedPreset.settings.targetSizeUnit,
+                  icoSizes: deletedPreset.settings.icoSizes,
+                }
+              : ver
+          ),
+        }));
+      }
+      setUserPresets((prev) => {
+        const next = prev.filter((preset) => preset.id !== id);
+        saveUserPresets(next);
+        return next;
+      });
+      setActiveUserPresetId((prev) => (prev === id ? null : prev));
+    },
+    [userPresets]
+  );
+
   const handleFilesSelected = useCallback(
     async (fileList: FileList | File[]) => {
       const files = Array.from(fileList);
@@ -190,7 +294,7 @@ export default function App() {
       for (const file of files) {
         const looksLikeImage =
           file.type.startsWith('image/') ||
-          /\.(jpe?g|png|webp|gif|bmp|avif|svg|tiff?)$/i.test(file.name);
+          /\.(jpe?g|png|webp|gif|bmp|avif|svg|tiff?|ico)$/i.test(file.name);
 
         if (!looksLikeImage) {
           warnings.push(
@@ -268,8 +372,19 @@ export default function App() {
     setPreviewItem(null);
 
     const snapshot = [...uploadedRef.current];
+    const activePresetName =
+      activeUserPreset && !isPresetModified ? activeUserPreset.name : null;
+    const activeVersions = getActiveOutputVersions(
+      settings,
+      userPresets,
+      activePresetName,
+      t.settings.presetOriginal
+    );
+    const totalTasks = snapshot.length * activeVersions.length;
+
     trackAnalyticsEvent('conversion_started', {
       image_count: snapshot.length,
+      version_count: activeVersions.length,
       output_format: settings.outputFormat,
       resize_mode: settings.resizeMode,
     });
@@ -277,7 +392,7 @@ export default function App() {
     setProgress({
       isProcessing: true,
       processed: 0,
-      total: snapshot.length,
+      total: totalTasks,
       currentFileName: snapshot[0]?.name ?? '',
     });
 
@@ -292,7 +407,11 @@ export default function App() {
             total,
             currentFileName,
           });
-        }
+        },
+        t.settings.gifAnimatedWarning,
+        userPresets,
+        activePresetName,
+        t.settings.presetOriginal
       );
       setConvertedImages(results);
 
@@ -313,7 +432,15 @@ export default function App() {
         currentFileName: '',
       });
     }
-  }, [progress.isProcessing, settings]);
+  }, [
+    activeUserPreset,
+    isPresetModified,
+    progress.isProcessing,
+    settings,
+    t.settings.gifAnimatedWarning,
+    t.settings.presetOriginal,
+    userPresets,
+  ]);
 
   const handleDownloadSingle = useCallback((item: ConvertedImageItem) => {
     if (item.status !== 'success') return;
@@ -324,19 +451,23 @@ export default function App() {
   }, []);
 
   const handleDownloadAllZip = useCallback(async () => {
-    const successfulCount = convertedRef.current.filter((item) => item.status === 'success').length;
-    if (isZipping || successfulCount === 0) return;
+    const successfulItems = convertedRef.current.filter((item) => item.status === 'success');
+    if (isZipping || successfulItems.length === 0) return;
     setIsZipping(true);
     try {
-      const zipBlob = await createZipFromConvertedImages(convertedRef.current);
+      const distinctVersions = new Set(successfulItems.map((item) => item.versionId));
+      const useVersionFolders =
+        distinctVersions.size > 1 ||
+        (settings.multipleVersionsEnabled && settings.extraVersions.length > 0);
+      const zipBlob = await createZipFromConvertedImages(convertedRef.current, useVersionFolders);
       triggerBlobDownload(zipBlob, 'anchikm-converted-images.zip');
       trackAnalyticsEvent('zip_downloaded', {
-        image_count: successfulCount,
+        image_count: successfulItems.length,
       });
     } finally {
       setIsZipping(false);
     }
-  }, [isZipping]);
+  }, [isZipping, settings.extraVersions.length, settings.multipleVersionsEnabled]);
 
   const handleSmartReaderBannerClick = useCallback(() => {
     trackAnalyticsEvent('smart_reader_banner_click', {
@@ -390,11 +521,20 @@ export default function App() {
           <div className="lg:col-span-5">
             <SettingsPanel
               settings={settings}
-              imageCount={uploadedImages.length}
+              activeUserPresetId={activeUserPresetId}
+              isPresetModified={isPresetModified}
+              userPresets={userPresets}
+              uploadedImages={uploadedImages}
               hasResults={convertedImages.length > 0}
               progress={progress}
               t={t}
               onChangeSettings={handleChangeSettings}
+              onSelectBuiltInPreset={handleSelectBuiltInPreset}
+              onSelectUserPreset={handleSelectUserPreset}
+              onSaveNewPreset={handleSaveNewPreset}
+              onUpdateActivePreset={handleUpdateActivePreset}
+              onRenameUserPreset={handleRenameUserPreset}
+              onDeleteUserPreset={handleDeleteUserPreset}
               onConvert={handleConvert}
             />
           </div>

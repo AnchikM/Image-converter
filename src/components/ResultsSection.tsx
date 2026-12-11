@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   AlertTriangle,
   Archive,
+  CheckCircle2,
   Download,
   Expand,
   LayoutGrid,
@@ -37,10 +38,44 @@ export function ResultsSection({
   onPreview,
 }: ResultsSectionProps) {
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
+  const [activeVersionTab, setActiveVersionTab] = useState<string>('all');
+
+  // Collect distinct output version groups in order of appearance
+  const versionGroups: Array<{ id: string; name: string; count: number }> = [];
+  const groupIndexMap = new Map<string, number>();
+  for (const item of results) {
+    const existingIdx = groupIndexMap.get(item.versionId);
+    if (existingIdx !== undefined) {
+      versionGroups[existingIdx].count += 1;
+    } else {
+      groupIndexMap.set(item.versionId, versionGroups.length);
+      versionGroups.push({
+        id: item.versionId,
+        name: item.versionName,
+        count: 1,
+      });
+    }
+  }
+
+  const hasMultipleVersions = versionGroups.length > 1;
+
+  useEffect(() => {
+    if (
+      activeVersionTab !== 'all' &&
+      !versionGroups.some((group) => group.id === activeVersionTab)
+    ) {
+      setActiveVersionTab('all');
+    }
+  }, [activeVersionTab, results.length]);
 
   if (results.length === 0) {
     return null;
   }
+
+  const visibleResults =
+    hasMultipleVersions && activeVersionTab !== 'all'
+      ? results.filter((item) => item.versionId === activeVersionTab)
+      : results;
 
   const successfulResults = results.filter((item) => item.status === 'success');
   const failedResults = results.filter((item) => item.status === 'error');
@@ -55,7 +90,7 @@ export function ResultsSection({
       aria-labelledby="results-heading"
       className="rounded-2xl border border-purple-200/80 bg-white/85 p-4 sm:p-5 shadow-xs backdrop-blur-sm dark:border-purple-500/25 dark:bg-[#14102b]/85"
     >
-      <div className="flex flex-wrap items-center justify-between gap-3 pb-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 pb-3.5">
         <div>
           <h2
             id="results-heading"
@@ -160,9 +195,52 @@ export function ResultsSection({
         </div>
       </div>
 
+      {/* Compact version group tabs when multiple output versions are present */}
+      {hasMultipleVersions && (
+        <div
+          role="tablist"
+          aria-label={t.settings.versionsTitle}
+          className="mb-3 flex flex-wrap items-center gap-1.5 border-t border-purple-200/60 pt-3 dark:border-purple-500/20"
+        >
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeVersionTab === 'all'}
+            onClick={() => setActiveVersionTab('all')}
+            className={`cursor-pointer rounded-xl border px-3 py-1.5 text-xs font-medium transition-colors ${
+              activeVersionTab === 'all'
+                ? 'border-purple-500 bg-purple-500/15 text-purple-800 dark:border-purple-400 dark:bg-purple-500/25 dark:text-purple-100'
+                : 'border-purple-200/80 bg-purple-50/40 text-slate-600 hover:bg-purple-50 dark:border-purple-500/20 dark:bg-[#1a1538]/70 dark:text-purple-200/75'
+            }`}
+          >
+            {t.results.allVersionsTab} ({results.length})
+          </button>
+
+          {versionGroups.map((group) => {
+            const active = activeVersionTab === group.id;
+            return (
+              <button
+                key={group.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setActiveVersionTab(group.id)}
+                className={`cursor-pointer rounded-xl border px-3 py-1.5 text-xs font-medium transition-colors ${
+                  active
+                    ? 'border-purple-500 bg-purple-500/15 text-purple-800 dark:border-purple-400 dark:bg-purple-500/25 dark:text-purple-100'
+                    : 'border-purple-200/80 bg-purple-50/40 text-slate-600 hover:bg-purple-50 dark:border-purple-500/20 dark:bg-[#1a1538]/70 dark:text-purple-200/75'
+                }`}
+              >
+                {group.name} ({group.count})
+              </button>
+            );
+          })}
+        </div>
+      )}
+
       {viewMode === 'grid' ? (
         <div className="grid grid-cols-1 gap-3 border-t border-purple-200/60 pt-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 dark:border-purple-500/20">
-          {results.map((item) => {
+          {visibleResults.map((item) => {
             if (item.status === 'error') {
               return (
                 <div
@@ -174,6 +252,9 @@ export function ResultsSection({
                       <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />
                       <p className="truncate font-semibold">{item.outputName}</p>
                     </div>
+                    {hasMultipleVersions && activeVersionTab === 'all' && (
+                      <p className="mt-1 text-[10px] font-medium opacity-75">{item.versionName}</p>
+                    )}
                     <p className="mt-2 text-[11px]">
                       {formatTranslation(t.results.conversionFailed, {
                         error: item.errorMessage || t.results.defaultError,
@@ -219,9 +300,16 @@ export function ResultsSection({
 
                 <div className="flex flex-1 flex-col justify-between p-3">
                   <div>
-                    <p className="truncate text-xs font-semibold text-slate-900 dark:text-slate-100">
-                      {item.outputName}
-                    </p>
+                    <div className="flex items-center justify-between gap-1.5">
+                      <p className="truncate text-xs font-semibold text-slate-900 dark:text-slate-100">
+                        {item.outputName}
+                      </p>
+                      {hasMultipleVersions && activeVersionTab === 'all' && (
+                        <span className="shrink-0 text-[10px] font-medium text-purple-700 dark:text-purple-300">
+                          {item.versionName}
+                        </span>
+                      )}
+                    </div>
                     <p className="mt-1 text-[11px] text-slate-500 font-mono-tabular dark:text-purple-200/70">
                       <span className="uppercase">{item.outputFormat}</span> · {item.outputWidth}×
                       {item.outputHeight}
@@ -234,6 +322,36 @@ export function ResultsSection({
                         </span>
                       )}
                     </p>
+
+                    {item.targetSizeBytes !== undefined && (
+                      <p
+                        className={`mt-1 flex items-center gap-1 text-[10px] font-medium ${
+                          item.targetSizeMet
+                            ? 'text-emerald-700 dark:text-emerald-400'
+                            : 'text-amber-700 dark:text-amber-300'
+                        }`}
+                      >
+                        {item.targetSizeMet ? (
+                          <CheckCircle2 className="h-3 w-3 shrink-0" aria-hidden="true" />
+                        ) : (
+                          <AlertTriangle className="h-3 w-3 shrink-0" aria-hidden="true" />
+                        )}
+                        <span>
+                          {formatTranslation(
+                            item.targetSizeMet
+                              ? t.results.targetMetBadge
+                              : t.results.targetMissedBadge,
+                            { target: formatBytes(item.targetSizeBytes) }
+                          )}
+                        </span>
+                      </p>
+                    )}
+
+                    {item.warningMessage && (
+                      <p className="mt-1 text-[10px] leading-tight text-amber-700 dark:text-amber-300">
+                        {item.warningMessage}
+                      </p>
+                    )}
                   </div>
 
                   <div className="mt-2.5 flex items-center gap-1.5">
@@ -262,7 +380,7 @@ export function ResultsSection({
         </div>
       ) : (
         <div className="divide-y divide-purple-200/50 border-t border-purple-200/60 dark:divide-purple-500/15 dark:border-purple-500/20">
-          {results.map((item) => {
+          {visibleResults.map((item) => {
             if (item.status === 'error') {
               return (
                 <div
@@ -323,9 +441,16 @@ export function ResultsSection({
                   </button>
 
                   <div className="min-w-0">
-                    <p className="truncate text-xs font-semibold text-slate-900 dark:text-slate-100">
-                      {item.outputName}
-                    </p>
+                    <div className="flex items-center gap-2">
+                      <p className="truncate text-xs font-semibold text-slate-900 dark:text-slate-100">
+                        {item.outputName}
+                      </p>
+                      {hasMultipleVersions && activeVersionTab === 'all' && (
+                        <span className="shrink-0 text-[10px] font-medium text-purple-700 dark:text-purple-300">
+                          · {item.versionName}
+                        </span>
+                      )}
+                    </div>
                     <p className="mt-0.5 flex flex-wrap items-center gap-x-1.5 text-[11px] text-slate-500 font-mono-tabular dark:text-purple-200/70">
                       <span className="uppercase">{item.outputFormat}</span>
                       <span aria-hidden="true">·</span>
@@ -341,6 +466,25 @@ export function ResultsSection({
                           <span aria-hidden="true">·</span>
                           <span className="font-semibold text-emerald-700 dark:text-emerald-400">
                             -{reduction}%
+                          </span>
+                        </>
+                      )}
+                      {item.targetSizeBytes !== undefined && (
+                        <>
+                          <span aria-hidden="true">·</span>
+                          <span
+                            className={
+                              item.targetSizeMet
+                                ? 'font-medium text-emerald-700 dark:text-emerald-400'
+                                : 'font-medium text-amber-700 dark:text-amber-300'
+                            }
+                          >
+                            {formatTranslation(
+                              item.targetSizeMet
+                                ? t.results.targetMetBadge
+                                : t.results.targetMissedBadge,
+                              { target: formatBytes(item.targetSizeBytes) }
+                            )}
                           </span>
                         </>
                       )}

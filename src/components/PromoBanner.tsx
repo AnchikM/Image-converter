@@ -1,4 +1,4 @@
-import { BookOpen, ExternalLink } from 'lucide-react';
+import { ExternalLink } from 'lucide-react';
 import type { TranslationSchema } from '../i18n';
 
 interface PromoBannerProps {
@@ -24,8 +24,12 @@ export function PromoBanner({ t, onBannerClick }: PromoBannerProps) {
         className="group flex items-center justify-between gap-3.5 rounded-2xl border border-purple-200/85 bg-white/80 px-4 py-3.5 shadow-xs backdrop-blur-sm transition-colors hover:border-purple-400 hover:bg-purple-50/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-500 dark:border-purple-500/25 dark:bg-[#14102b]/80 dark:hover:border-purple-400/55 dark:hover:bg-[#1a153a]/90"
       >
         <div className="flex min-w-0 items-start gap-3 sm:items-center">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-purple-300/75 bg-purple-50 text-purple-600 transition-colors group-hover:border-purple-400 group-hover:text-pink-600 dark:border-purple-400/30 dark:bg-purple-500/15 dark:text-purple-300 dark:group-hover:text-pink-300">
-            <BookOpen className="h-5 w-5" aria-hidden="true" />
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-purple-300/75 bg-gradient-to-br from-purple-100/90 via-violet-100/85 to-fuchsia-100/80 p-1 shadow-2xs transition-colors group-hover:border-purple-400 dark:border-purple-400/35 dark:from-[#23194a] dark:via-[#2a1d57] dark:to-[#1e1642] dark:group-hover:border-purple-400/60">
+            <img
+              src="/assets/aistudio/logo_d0dc2bc5.png"
+              alt="AnchikM Smart Reader"
+              className="h-full w-full object-contain"
+            />
           </div>
 
           <div className="min-w-0">

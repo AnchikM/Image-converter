@@ -1,27 +1,44 @@
-import { useRef } from 'react';
-import { ArrowRight, Loader2 } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { AlertTriangle, ArrowRight, Loader2 } from 'lucide-react';
 import { formatTranslation, type TranslationSchema } from '../i18n';
 import type {
   BatchProgress,
   ConversionSettings,
   OutputFormat,
-  PresetId,
   ResizeMode,
+  SizingMode,
+  TargetSizeUnit,
+  UploadedImageItem,
+  UserPreset,
 } from '../types/converter';
 import {
+  FORMAT_META,
   MAX_IMAGE_DIMENSION,
-  PRESET_DIMENSIONS,
-  detectPreset,
+  formatSupportsQuality,
+  getActiveOutputVersions,
   parseDimensionInput,
 } from '../utils/imageGeometry';
+import { detectAvifEncodeSupport } from '../utils/imageProcessor';
+import { BatchExtrasSections } from './BatchExtrasSections';
+import { OutputFormatSelect } from './OutputFormatSelect';
+import { PresetControls } from './PresetControls';
 
 interface SettingsPanelProps {
   settings: ConversionSettings;
-  imageCount: number;
+  activeUserPresetId: string | null;
+  isPresetModified: boolean;
+  userPresets: UserPreset[];
+  uploadedImages: UploadedImageItem[];
   hasResults: boolean;
   progress: BatchProgress;
   t: TranslationSchema;
   onChangeSettings: (next: ConversionSettings) => void;
+  onSelectBuiltInPreset: (mode: SizingMode) => void;
+  onSelectUserPreset: (preset: UserPreset) => void;
+  onSaveNewPreset: (name: string) => void;
+  onUpdateActivePreset: () => void;
+  onRenameUserPreset: (id: string, nextName: string) => void;
+  onDeleteUserPreset: (id: string) => void;
   onConvert: () => void;
 }
 
@@ -110,25 +127,60 @@ function ResizeModeIcon({ mode }: { mode: ResizeMode }) {
 
 export function SettingsPanel({
   settings,
-  imageCount,
+  activeUserPresetId,
+  isPresetModified,
+  userPresets,
+  uploadedImages,
   hasResults,
   progress,
   t,
   onChangeSettings,
+  onSelectBuiltInPreset,
+  onSelectUserPreset,
+  onSaveNewPreset,
+  onUpdateActivePreset,
+  onRenameUserPreset,
+  onDeleteUserPreset,
   onConvert,
 }: SettingsPanelProps) {
   const widthInputRef = useRef<HTMLInputElement | null>(null);
-  const activePreset = detectPreset(settings.widthInput, settings.heightInput);
-  const parsedWidth = parseDimensionInput(settings.widthInput);
-  const parsedHeight = parseDimensionInput(settings.heightInput);
-  const bothDimensionsSet = parsedWidth !== null && parsedHeight !== null;
+  const [avifSupported, setAvifSupported] = useState<boolean>(true);
 
-  const presetItems: Array<{ id: PresetId; label: string; hint: string }> = [
-    { id: 'standard', label: t.settings.presetStandard, hint: t.settings.presetStandardHint },
-    { id: 'thumbnail', label: t.settings.presetThumbnail, hint: t.settings.presetThumbnailHint },
-    { id: 'original', label: t.settings.presetOriginal, hint: t.settings.presetOriginalHint },
-    { id: 'custom', label: t.settings.presetCustom, hint: t.settings.presetCustomHint },
-  ];
+  const imageCount = uploadedImages.length;
+  const activeUserPreset = activeUserPresetId
+    ? userPresets.find((p) => p.id === activeUserPresetId) ?? null
+    : null;
+  const activePresetName =
+    activeUserPreset && !isPresetModified ? activeUserPreset.name : null;
+  const activeVersions = getActiveOutputVersions(
+    settings,
+    userPresets,
+    activePresetName,
+    t.settings.presetOriginal
+  );
+  const expectedTotalOutputs = imageCount * activeVersions.length;
+  const hasAnimatedInputs = uploadedImages.some((item) => Boolean(item.isAnimated));
+
+  const anyVersionUsesAvif = activeVersions.some((v) => v.outputFormat === 'avif');
+  const anyVersionUsesGif = activeVersions.some((v) => v.outputFormat === 'gif');
+
+  useEffect(() => {
+    if (!anyVersionUsesAvif) return;
+    let cancelled = false;
+    detectAvifEncodeSupport().then((supported) => {
+      if (!cancelled) {
+        setAvifSupported(supported);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [anyVersionUsesAvif]);
+
+  const isOriginalMode = settings.sizingMode === 'original';
+  const parsedWidth = isOriginalMode ? null : parseDimensionInput(settings.widthInput);
+  const parsedHeight = isOriginalMode ? null : parseDimensionInput(settings.heightInput);
+  const bothDimensionsSet = !isOriginalMode && parsedWidth !== null && parsedHeight !== null;
 
   const resizeModes: Array<{ id: ResizeMode; label: string; description: string }> = [
     { id: 'fit', label: t.settings.modeFit, description: t.settings.modeFitDesc },
@@ -136,28 +188,19 @@ export function SettingsPanel({
     { id: 'stretch', label: t.settings.modeStretch, description: t.settings.modeStretchDesc },
   ];
 
-  const handleSelectPreset = (preset: PresetId) => {
-    if (preset === 'custom') {
-      widthInputRef.current?.focus();
-      return;
-    }
-    const presetDims = PRESET_DIMENSIONS[preset];
-    onChangeSettings({
-      ...settings,
-      widthInput: presetDims.width,
-      heightInput: presetDims.height,
-    });
-  };
-
   const handleDimensionChange = (field: 'widthInput' | 'heightInput', value: string) => {
     const cleaned = value.replace(/[^0-9]/g, '');
     onChangeSettings({
       ...settings,
+      sizingMode: 'custom',
       [field]: cleaned,
     });
   };
 
   const getSizingBehaviorSummary = (): string => {
+    if (isOriginalMode) {
+      return t.settings.summaryOriginal;
+    }
     if (parsedWidth !== null && parsedHeight !== null) {
       const modeDesc = resizeModes.find((m) => m.id === settings.resizeMode)?.description ?? '';
       return formatTranslation(t.settings.summaryBoth, {
@@ -183,8 +226,30 @@ export function SettingsPanel({
         return t.settings.formatPngHint;
       case 'jpg':
         return t.settings.formatJpgHint;
+      case 'gif':
+        return t.settings.formatGifHint;
+      case 'pdf':
+        return t.settings.formatPdfHint;
+      case 'svg':
+        return t.settings.formatSvgHint;
+      case 'avif':
+        return t.settings.formatAvifHint;
+      case 'ico':
+        return t.settings.formatIcoHint;
+      case 'bmp':
+        return t.settings.formatBmpHint;
+      case 'tiff':
+        return t.settings.formatTiffHint;
     }
   };
+
+  const supportsQuality = formatSupportsQuality(settings.outputFormat);
+  const icoPresetKey =
+    settings.icoSizes.length === 0
+      ? 'custom'
+      : settings.icoSizes.length > 3
+        ? 'full'
+        : 'favicon';
 
   const progressPercent =
     progress.total > 0 ? Math.round((progress.processed / progress.total) * 100) : 0;
@@ -214,35 +279,26 @@ export function SettingsPanel({
         )}
       </div>
 
-      {/* Presets */}
-      <div className="mt-4">
-        <span className="block text-xs font-medium text-slate-700 dark:text-purple-100/90">
-          {t.settings.presetsLabel}
-        </span>
-        <div className="mt-1.5 grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4">
-          {presetItems.map((preset) => {
-            const isActive = activePreset === preset.id;
-            return (
-              <button
-                key={preset.id}
-                type="button"
-                disabled={progress.isProcessing}
-                onClick={() => handleSelectPreset(preset.id)}
-                className={`flex min-h-[42px] cursor-pointer flex-col items-start justify-center rounded-xl border px-2.5 py-1.5 text-start transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-500 disabled:cursor-not-allowed disabled:opacity-50 ${
-                  isActive
-                    ? 'border-purple-500 bg-purple-500/12 text-purple-800 dark:border-purple-400 dark:bg-purple-500/20 dark:text-purple-100'
-                    : 'border-purple-200/80 bg-purple-50/40 text-slate-700 hover:border-purple-300 hover:bg-purple-50 dark:border-purple-500/20 dark:bg-[#1a1538]/70 dark:text-slate-200 dark:hover:border-purple-400/45'
-                }`}
-              >
-                <span className="text-xs font-semibold whitespace-nowrap">{preset.label}</span>
-                <span className="text-[11px] opacity-75 font-mono-tabular whitespace-nowrap">
-                  {preset.hint}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-      </div>
+      {/* Presets Dropdown + Save Preset */}
+      <PresetControls
+        sizingMode={settings.sizingMode}
+        activeUserPresetId={activeUserPresetId}
+        isModified={isPresetModified}
+        userPresets={userPresets}
+        disabled={progress.isProcessing}
+        t={t}
+        onSelectBuiltIn={(mode) => {
+          onSelectBuiltInPreset(mode);
+          if (mode === 'custom') {
+            setTimeout(() => widthInputRef.current?.focus(), 20);
+          }
+        }}
+        onSelectUserPreset={onSelectUserPreset}
+        onSaveNewPreset={onSaveNewPreset}
+        onUpdateActivePreset={onUpdateActivePreset}
+        onRenameUserPreset={onRenameUserPreset}
+        onDeleteUserPreset={onDeleteUserPreset}
+      />
 
       {/* Width & Height Fields */}
       <div className="mt-3.5 grid grid-cols-2 gap-2.5">
@@ -260,11 +316,13 @@ export function SettingsPanel({
             inputMode="numeric"
             min={1}
             max={MAX_IMAGE_DIMENSION}
-            placeholder={t.settings.autoPlaceholder}
-            disabled={progress.isProcessing}
-            value={settings.widthInput}
+            placeholder={
+              isOriginalMode ? t.settings.originalPlaceholder : t.settings.autoPlaceholder
+            }
+            disabled={progress.isProcessing || isOriginalMode}
+            value={isOriginalMode ? '' : settings.widthInput}
             onChange={(event) => handleDimensionChange('widthInput', event.target.value)}
-            className="mt-1 block w-full min-h-[38px] rounded-xl border border-purple-200/90 bg-white px-3 py-1.5 text-sm text-slate-900 font-mono-tabular placeholder:text-slate-400 focus:border-purple-500 focus:outline-none focus:ring-1 focus:ring-purple-500 disabled:cursor-not-allowed disabled:opacity-50 dark:border-purple-500/30 dark:bg-[#0e0b22] dark:text-slate-100 dark:placeholder:text-purple-300/40"
+            className="mt-1 block w-full min-h-[38px] rounded-xl border border-purple-200/90 bg-white px-3 py-1.5 text-sm text-slate-900 font-mono-tabular placeholder:text-slate-400 focus:border-purple-500 focus:outline-none focus:ring-1 focus:ring-purple-500 disabled:cursor-not-allowed disabled:opacity-55 dark:border-purple-500/30 dark:bg-[#0e0b22] dark:text-slate-100 dark:placeholder:text-purple-300/40"
           />
         </div>
 
@@ -281,11 +339,13 @@ export function SettingsPanel({
             inputMode="numeric"
             min={1}
             max={MAX_IMAGE_DIMENSION}
-            placeholder={t.settings.autoPlaceholder}
-            disabled={progress.isProcessing}
-            value={settings.heightInput}
+            placeholder={
+              isOriginalMode ? t.settings.originalPlaceholder : t.settings.autoPlaceholder
+            }
+            disabled={progress.isProcessing || isOriginalMode}
+            value={isOriginalMode ? '' : settings.heightInput}
             onChange={(event) => handleDimensionChange('heightInput', event.target.value)}
-            className="mt-1 block w-full min-h-[38px] rounded-xl border border-purple-200/90 bg-white px-3 py-1.5 text-sm text-slate-900 font-mono-tabular placeholder:text-slate-400 focus:border-purple-500 focus:outline-none focus:ring-1 focus:ring-purple-500 disabled:cursor-not-allowed disabled:opacity-50 dark:border-purple-500/30 dark:bg-[#0e0b22] dark:text-slate-100 dark:placeholder:text-purple-300/40"
+            className="mt-1 block w-full min-h-[38px] rounded-xl border border-purple-200/90 bg-white px-3 py-1.5 text-sm text-slate-900 font-mono-tabular placeholder:text-slate-400 focus:border-purple-500 focus:outline-none focus:ring-1 focus:ring-purple-500 disabled:cursor-not-allowed disabled:opacity-55 dark:border-purple-500/30 dark:bg-[#0e0b22] dark:text-slate-100 dark:placeholder:text-purple-300/40"
           />
         </div>
       </div>
@@ -331,7 +391,7 @@ export function SettingsPanel({
         </div>
       )}
 
-      {/* Format & Quality */}
+      {/* Format & Quality / Target File Size */}
       <div className="mt-3.5 border-t border-purple-200/60 pt-3.5 dark:border-purple-500/20">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
           <div>
@@ -341,85 +401,256 @@ export function SettingsPanel({
             >
               {t.settings.outputFormatLabel}
             </label>
-            <select
+            <OutputFormatSelect
               id="output-format"
               disabled={progress.isProcessing}
               value={settings.outputFormat}
-              onChange={(event) =>
+              t={t}
+              onChange={(nextFormat) =>
                 onChangeSettings({
                   ...settings,
-                  outputFormat: event.target.value as OutputFormat,
+                  outputFormat: nextFormat,
                 })
               }
-              className="mt-1 block w-full min-h-[38px] cursor-pointer rounded-xl border border-purple-200/90 bg-white px-3 py-1.5 text-sm font-medium text-slate-900 focus:border-purple-500 focus:outline-none focus:ring-1 focus:ring-purple-500 disabled:cursor-not-allowed disabled:opacity-50 dark:border-purple-500/30 dark:bg-[#0e0b22] dark:text-slate-100"
-            >
-              <option value="webp">WebP</option>
-              <option value="png">PNG</option>
-              <option value="jpg">JPG</option>
-            </select>
+            />
           </div>
 
           <div>
-            <div className="flex items-center justify-between">
-              <label
-                htmlFor="output-quality"
-                className="block text-xs font-medium text-slate-700 dark:text-purple-100/90"
-              >
-                {t.settings.qualityLabel}
-              </label>
-              <span className="text-xs font-semibold text-purple-700 font-mono-tabular dark:text-purple-300">
-                {settings.outputFormat === 'png' ? t.settings.lossless : `${settings.quality}%`}
-              </span>
-            </div>
-            <input
-              id="output-quality"
-              type="range"
-              min={1}
-              max={100}
-              step={1}
-              disabled={progress.isProcessing || settings.outputFormat === 'png'}
-              value={settings.outputFormat === 'png' ? 100 : settings.quality}
-              onChange={(event) =>
-                onChangeSettings({
-                  ...settings,
-                  quality: Number(event.target.value),
-                })
-              }
-              className="mt-3 block w-full cursor-pointer accent-purple-600 disabled:cursor-not-allowed disabled:opacity-40 dark:accent-fuchsia-400"
-            />
+            {supportsQuality ? (
+              <>
+                <div className="flex items-center justify-between gap-2">
+                  <div
+                    role="tablist"
+                    aria-label={t.settings.qualityLabel}
+                    className="inline-flex rounded-lg border border-purple-200/80 bg-purple-50/60 p-0.5 text-[11px] dark:border-purple-500/25 dark:bg-[#0e0b22]"
+                  >
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={settings.optimizationMode === 'quality'}
+                      disabled={progress.isProcessing}
+                      onClick={() =>
+                        onChangeSettings({ ...settings, optimizationMode: 'quality' })
+                      }
+                      className={`cursor-pointer rounded-md px-2 py-0.5 font-medium transition-colors ${
+                        settings.optimizationMode === 'quality'
+                          ? 'bg-white text-purple-800 shadow-2xs dark:bg-purple-500/25 dark:text-purple-100'
+                          : 'text-slate-600 hover:text-slate-900 dark:text-purple-200/70'
+                      }`}
+                    >
+                      {t.settings.qualityLabel}
+                    </button>
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={settings.optimizationMode === 'targetSize'}
+                      disabled={progress.isProcessing}
+                      onClick={() =>
+                        onChangeSettings({ ...settings, optimizationMode: 'targetSize' })
+                      }
+                      className={`cursor-pointer rounded-md px-2 py-0.5 font-medium transition-colors ${
+                        settings.optimizationMode === 'targetSize'
+                          ? 'bg-white text-purple-800 shadow-2xs dark:bg-purple-500/25 dark:text-purple-100'
+                          : 'text-slate-600 hover:text-slate-900 dark:text-purple-200/70'
+                      }`}
+                    >
+                      {t.settings.targetSizeLabel}
+                    </button>
+                  </div>
+
+                  {settings.optimizationMode === 'quality' && (
+                    <span className="text-xs font-semibold text-purple-700 font-mono-tabular dark:text-purple-300">
+                      {settings.quality}%
+                    </span>
+                  )}
+                </div>
+
+                {settings.optimizationMode === 'quality' ? (
+                  <input
+                    id="output-quality"
+                    type="range"
+                    min={1}
+                    max={100}
+                    step={1}
+                    disabled={progress.isProcessing}
+                    value={settings.quality}
+                    onChange={(event) =>
+                      onChangeSettings({
+                        ...settings,
+                        quality: Number(event.target.value),
+                      })
+                    }
+                    className="mt-3 block w-full cursor-pointer accent-purple-600 disabled:cursor-not-allowed disabled:opacity-40 dark:accent-fuchsia-400"
+                  />
+                ) : (
+                  <div className="mt-1.5 flex items-center gap-1.5">
+                    <input
+                      id="target-file-size"
+                      type="number"
+                      min={1}
+                      step="any"
+                      disabled={progress.isProcessing}
+                      value={settings.targetSizeValue}
+                      aria-label={t.settings.targetSizeMaxLabel}
+                      onChange={(e) =>
+                        onChangeSettings({
+                          ...settings,
+                          targetSizeValue: e.target.value,
+                        })
+                      }
+                      className="min-h-[36px] min-w-0 flex-1 rounded-xl border border-purple-200/90 bg-white px-2.5 py-1 text-sm font-mono-tabular text-slate-900 focus:border-purple-500 focus:outline-none focus:ring-1 focus:ring-purple-500 dark:border-purple-500/30 dark:bg-[#0e0b22] dark:text-slate-100"
+                    />
+                    <select
+                      disabled={progress.isProcessing}
+                      value={settings.targetSizeUnit}
+                      aria-label="Unit"
+                      onChange={(e) =>
+                        onChangeSettings({
+                          ...settings,
+                          targetSizeUnit: e.target.value as TargetSizeUnit,
+                        })
+                      }
+                      className="min-h-[36px] cursor-pointer rounded-xl border border-purple-200/90 bg-white px-2.5 py-1 text-xs font-semibold text-slate-800 focus:border-purple-500 focus:outline-none dark:border-purple-500/30 dark:bg-[#0e0b22] dark:text-slate-100"
+                    >
+                      <option value="KB">KB</option>
+                      <option value="MB">MB</option>
+                    </select>
+                  </div>
+                )}
+              </>
+            ) : settings.outputFormat === 'ico' ? (
+              <div>
+                <label
+                  htmlFor="ico-size-preset"
+                  className="block text-xs font-medium text-slate-700 dark:text-purple-100/90"
+                >
+                  {t.settings.icoSizesLabel}
+                </label>
+                <select
+                  id="ico-size-preset"
+                  disabled={progress.isProcessing}
+                  value={icoPresetKey}
+                  onChange={(e) => {
+                    const val = e.target.value;
+                    const icoSizes =
+                      val === 'favicon'
+                        ? [16, 32, 48]
+                        : val === 'full'
+                          ? [16, 32, 48, 64, 128, 256]
+                          : [];
+                    onChangeSettings({ ...settings, icoSizes });
+                  }}
+                  className="mt-1 block w-full min-h-[38px] cursor-pointer rounded-xl border border-purple-200/90 bg-white px-3 py-1.5 text-xs font-medium text-slate-900 focus:border-purple-500 focus:outline-none dark:border-purple-500/30 dark:bg-[#0e0b22] dark:text-slate-100"
+                >
+                  <option value="favicon">{t.settings.icoFaviconSet}</option>
+                  <option value="full">{t.settings.icoFullSet}</option>
+                  <option value="custom">{t.settings.icoCustomSize}</option>
+                </select>
+              </div>
+            ) : (
+              <div>
+                <div className="flex items-center justify-between">
+                  <span className="block text-xs font-medium text-slate-700 dark:text-purple-100/90">
+                    {t.settings.qualityLabel}
+                  </span>
+                  <span className="text-xs font-semibold text-purple-700 font-mono-tabular dark:text-purple-300">
+                    {settings.outputFormat === 'gif'
+                      ? t.settings.palette256
+                      : FORMAT_META[settings.outputFormat].supportsTransparency
+                        ? t.settings.lossless
+                        : t.settings.qualityUnsupportedBadge}
+                  </span>
+                </div>
+                <div className="mt-3 h-2 w-full rounded-full bg-purple-100/80 dark:bg-purple-950/60" />
+              </div>
+            )}
           </div>
         </div>
 
         <p className="mt-2 text-[11px] text-slate-500 dark:text-purple-200/65">
-          {getFormatHint(settings.outputFormat)}
+          {supportsQuality && settings.optimizationMode === 'targetSize'
+            ? t.settings.targetSizeHint
+            : getFormatHint(settings.outputFormat)}
         </p>
+
+        {/* Browser AVIF capability warning */}
+        {anyVersionUsesAvif && !avifSupported && (
+          <div
+            role="alert"
+            className="mt-2 flex items-start gap-2 rounded-xl border border-amber-300/80 bg-amber-50/90 px-3 py-2 text-[11px] text-amber-900 dark:border-amber-500/30 dark:bg-amber-950/40 dark:text-amber-200"
+          >
+            <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <span>{t.settings.formatAvifUnsupported}</span>
+          </div>
+        )}
+
+        {/* Animated GIF warning */}
+        {anyVersionUsesGif && hasAnimatedInputs && (
+          <div
+            role="status"
+            className="mt-2 flex items-start gap-2 rounded-xl border border-amber-300/80 bg-amber-50/90 px-3 py-2 text-[11px] text-amber-900 dark:border-amber-500/30 dark:bg-amber-950/40 dark:text-amber-200"
+          >
+            <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <span>{t.settings.gifAnimatedWarning}</span>
+          </div>
+        )}
       </div>
 
+      {/* Collapsible Advanced Batch Controls (all collapsed by default) */}
+      <BatchExtrasSections
+        settings={settings}
+        userPresets={userPresets}
+        activeUserPresetId={activeUserPresetId}
+        isPresetModified={isPresetModified}
+        firstUploadedImage={uploadedImages[0] ?? null}
+        uploadedImages={uploadedImages}
+        disabled={progress.isProcessing}
+        t={t}
+        onChangeSettings={onChangeSettings}
+      />
+
       {/* Primary Convert Action directly below settings */}
-      <div id="convert-section" className="mt-4 border-t border-purple-200/60 pt-4 dark:border-purple-500/20">
-        <button
-          type="button"
-          disabled={imageCount === 0 || progress.isProcessing}
-          onClick={onConvert}
-          className="anchikm-btn-primary inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-500 disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-400 disabled:shadow-none dark:disabled:bg-purple-950/60 dark:disabled:text-purple-300/40"
-        >
-          {progress.isProcessing ? (
-            <>
-              <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-              <span>{t.settings.converting}</span>
-            </>
-          ) : (
-            <>
-              <span>{hasResults ? t.settings.reconvertButton : t.settings.convertButton}</span>
-              <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
-            </>
+      <div
+        id="convert-section"
+        className="mt-4 border-t border-purple-200/60 pt-4 dark:border-purple-500/20"
+      >
+        <div className="flex items-center gap-2.5">
+          <button
+            type="button"
+            disabled={imageCount === 0 || progress.isProcessing}
+            onClick={onConvert}
+            className="anchikm-btn-primary inline-flex min-h-[44px] flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-500 disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-400 disabled:shadow-none dark:disabled:bg-purple-950/60 dark:disabled:text-purple-300/40"
+          >
+            {progress.isProcessing ? (
+              <>
+                <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                <span>{t.settings.converting}</span>
+              </>
+            ) : (
+              <>
+                <span>
+                  {hasResults ? t.settings.reconvertButton : t.settings.convertButton}
+                </span>
+                <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
+              </>
+            )}
+          </button>
+
+          {activeVersions.length > 1 && imageCount > 0 && !progress.isProcessing && (
+            <span className="shrink-0 rounded-xl border border-purple-300/80 bg-purple-50/70 px-3 py-2.5 text-xs font-semibold text-purple-800 font-mono-tabular dark:border-purple-400/30 dark:bg-purple-500/15 dark:text-purple-200">
+              {formatTranslation(t.settings.expectedTotalBadge, {
+                count: expectedTotalOutputs,
+              })}
+            </span>
           )}
-        </button>
+        </div>
 
         {progress.isProcessing && (
           <div className="mt-3 space-y-1.5" aria-live="polite">
             <div className="flex items-center justify-between gap-2 text-xs text-slate-600 dark:text-purple-200/80">
-              <span className="truncate">{progress.currentFileName || t.settings.processingBatch}</span>
+              <span className="truncate">
+                {progress.currentFileName || t.settings.processingBatch}
+              </span>
               <span className="shrink-0 font-semibold font-mono-tabular">
                 {progress.processed} / {progress.total}
               </span>

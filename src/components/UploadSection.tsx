@@ -223,6 +223,7 @@ export function UploadSection({
                     <p className="mt-0.5 truncate text-[11px] text-slate-500 font-mono-tabular dark:text-purple-200/65">
                       {item.originalWidth}×{item.originalHeight} · {item.originalFormat} ·{' '}
                       {formatBytes(item.originalSize)}
+                      {item.isAnimated ? ` · ${t.upload.animatedBadge}` : ''}
                     </p>
                   </div>
                 </div>

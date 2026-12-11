@@ -1,12 +1,154 @@
-import type { OutputFormat, PresetId, ResizeGeometry, ResizeMode } from '../types/converter';
+import type {
+  BatchRenameConfig,
+  BatchTransformConfig,
+  ConversionSettings,
+  OutputFormat,
+  OutputVersionConfig,
+  TargetSizeUnit,
+  UserPreset,
+} from '../types/converter';
 
 export const MAX_IMAGE_DIMENSION = 16384;
 
-export const PRESET_DIMENSIONS: Record<Exclude<PresetId, 'custom'>, { width: string; height: string }> = {
-  standard: { width: '333', height: '500' },
-  thumbnail: { width: '160', height: '240' },
-  original: { width: '', height: '' },
+export const PRIMARY_FORMATS: OutputFormat[] = ['webp', 'png', 'jpg', 'gif'];
+export const MORE_FORMATS: OutputFormat[] = ['pdf', 'svg', 'avif', 'ico', 'bmp', 'tiff'];
+export const ALL_OUTPUT_FORMATS: OutputFormat[] = [...PRIMARY_FORMATS, ...MORE_FORMATS];
+
+export const FORMAT_META: Record<
+  OutputFormat,
+  {
+    label: string;
+    extension: string;
+    mimeType: string;
+    supportsQuality: boolean;
+    supportsTargetSize: boolean;
+    supportsTransparency: boolean;
+    browserDisplaysImg: boolean;
+  }
+> = {
+  webp: {
+    label: 'WebP',
+    extension: 'webp',
+    mimeType: 'image/webp',
+    supportsQuality: true,
+    supportsTargetSize: true,
+    supportsTransparency: true,
+    browserDisplaysImg: true,
+  },
+  png: {
+    label: 'PNG',
+    extension: 'png',
+    mimeType: 'image/png',
+    supportsQuality: false,
+    supportsTargetSize: false,
+    supportsTransparency: true,
+    browserDisplaysImg: true,
+  },
+  jpg: {
+    label: 'JPG',
+    extension: 'jpg',
+    mimeType: 'image/jpeg',
+    supportsQuality: true,
+    supportsTargetSize: true,
+    supportsTransparency: false,
+    browserDisplaysImg: true,
+  },
+  gif: {
+    label: 'GIF',
+    extension: 'gif',
+    mimeType: 'image/gif',
+    supportsQuality: false,
+    supportsTargetSize: false,
+    supportsTransparency: true,
+    browserDisplaysImg: true,
+  },
+  pdf: {
+    label: 'PDF',
+    extension: 'pdf',
+    mimeType: 'application/pdf',
+    supportsQuality: false,
+    supportsTargetSize: false,
+    supportsTransparency: false,
+    browserDisplaysImg: false,
+  },
+  svg: {
+    label: 'SVG',
+    extension: 'svg',
+    mimeType: 'image/svg+xml',
+    supportsQuality: false,
+    supportsTargetSize: false,
+    supportsTransparency: true,
+    browserDisplaysImg: true,
+  },
+  avif: {
+    label: 'AVIF',
+    extension: 'avif',
+    mimeType: 'image/avif',
+    supportsQuality: true,
+    supportsTargetSize: true,
+    supportsTransparency: true,
+    browserDisplaysImg: true,
+  },
+  ico: {
+    label: 'ICO',
+    extension: 'ico',
+    mimeType: 'image/x-icon',
+    supportsQuality: false,
+    supportsTargetSize: false,
+    supportsTransparency: true,
+    browserDisplaysImg: true,
+  },
+  bmp: {
+    label: 'BMP',
+    extension: 'bmp',
+    mimeType: 'image/bmp',
+    supportsQuality: false,
+    supportsTargetSize: false,
+    supportsTransparency: true,
+    browserDisplaysImg: true,
+  },
+  tiff: {
+    label: 'TIFF',
+    extension: 'tiff',
+    mimeType: 'image/tiff',
+    supportsQuality: false,
+    supportsTargetSize: false,
+    supportsTransparency: true,
+    browserDisplaysImg: false,
+  },
 };
+
+export function createDefaultSettings(): ConversionSettings {
+  return {
+    primaryVersionName: 'Main',
+    sizingMode: 'custom',
+    widthInput: '333',
+    heightInput: '500',
+    resizeMode: 'fit',
+    outputFormat: 'webp',
+    quality: 100,
+    optimizationMode: 'quality',
+    targetSizeValue: '150',
+    targetSizeUnit: 'KB',
+    icoSizes: [16, 32, 48],
+    multipleVersionsEnabled: false,
+    extraVersions: [],
+    rename: {
+      enabled: false,
+      keepOriginalName: true,
+      prefix: '',
+      suffix: '',
+      sequentialNumbering: false,
+      startNumber: 1,
+      padding: 3,
+    },
+    transform: {
+      rotate: 0,
+      flipHorizontal: false,
+      flipVertical: false,
+    },
+  };
+}
 
 export function parseDimensionInput(value: string): number | null {
   const trimmed = value.trim();
@@ -16,18 +158,25 @@ export function parseDimensionInput(value: string): number | null {
   return Math.min(MAX_IMAGE_DIMENSION, Math.max(1, Math.round(parsed)));
 }
 
-export function detectPreset(widthInput: string, heightInput: string): PresetId {
-  const w = widthInput.trim();
-  const h = heightInput.trim();
+export function parseTargetSizeBytes(value: string, unit: TargetSizeUnit): number | null {
+  const trimmed = value.trim();
+  if (!trimmed) return null;
+  const parsed = Number(trimmed.replace(',', '.'));
+  if (!Number.isFinite(parsed) || parsed <= 0) return null;
+  const multiplier = unit === 'MB' ? 1024 * 1024 : 1024;
+  return Math.max(512, Math.round(parsed * multiplier));
+}
 
-  if (w === '' && h === '') return 'original';
-  if (w === PRESET_DIMENSIONS.standard.width && h === PRESET_DIMENSIONS.standard.height) {
-    return 'standard';
+export function getTransformedDimensions(
+  width: number,
+  height: number,
+  transform?: BatchTransformConfig
+): { width: number; height: number } {
+  if (!transform) return { width, height };
+  if (transform.rotate === 90 || transform.rotate === 270) {
+    return { width: height, height: width };
   }
-  if (w === PRESET_DIMENSIONS.thumbnail.width && h === PRESET_DIMENSIONS.thumbnail.height) {
-    return 'thumbnail';
-  }
-  return 'custom';
+  return { width, height };
 }
 
 export function calculateResizeGeometry(
@@ -35,8 +184,8 @@ export function calculateResizeGeometry(
   origHeight: number,
   targetWidth: number | null,
   targetHeight: number | null,
-  mode: ResizeMode
-): ResizeGeometry {
+  mode: ConversionSettings['resizeMode']
+) {
   if (origWidth <= 0 || origHeight <= 0) {
     throw new Error('Original image dimensions must be positive numbers.');
   }
@@ -120,7 +269,6 @@ export function calculateResizeGeometry(
   const targetAspect = targetW / targetH;
 
   if (sourceAspect > targetAspect) {
-    // Source is wider -> crop left and right
     const croppedWidth = origHeight * targetAspect;
     return {
       outputWidth: targetW,
@@ -133,7 +281,6 @@ export function calculateResizeGeometry(
   }
 
   if (sourceAspect < targetAspect) {
-    // Source is taller -> crop top and bottom
     const croppedHeight = origWidth / targetAspect;
     return {
       outputWidth: targetW,
@@ -156,18 +303,19 @@ export function calculateResizeGeometry(
 }
 
 export function getExtensionForFormat(format: OutputFormat): string {
-  return format;
+  return FORMAT_META[format].extension;
 }
 
 export function getMimeTypeForFormat(format: OutputFormat): string {
-  switch (format) {
-    case 'webp':
-      return 'image/webp';
-    case 'png':
-      return 'image/png';
-    case 'jpg':
-      return 'image/jpeg';
-  }
+  return FORMAT_META[format].mimeType;
+}
+
+export function formatSupportsQuality(format: OutputFormat): boolean {
+  return FORMAT_META[format].supportsQuality;
+}
+
+export function formatSupportsTargetSize(format: OutputFormat): boolean {
+  return FORMAT_META[format].supportsTargetSize;
 }
 
 export function sanitizeBaseFilename(originalName: string): string {
@@ -183,12 +331,73 @@ export function sanitizeBaseFilename(originalName: string): string {
   return cleaned || 'image';
 }
 
-export function deduplicateOutputFilename(
+export function sanitizeFilenameSegment(raw: string): string {
+  return raw
+    .replace(/[\x00-\x1f\x7f<>:"/\\|?*]/g, '_')
+    .replace(/\.{2,}/g, '.')
+    .slice(0, 80);
+}
+
+export function sanitizeFolderName(raw: string, fallback = 'version'): string {
+  const cleaned = raw
+    .trim()
+    .toLowerCase()
+    .replace(/[\x00-\x1f\x7f<>:"/\\|?*!@#$%^&+=,;'"`~()[\]{}]+/g, '-')
+    .replace(/\s+/g, '-')
+    .replace(/-+/g, '-')
+    .replace(/^[.-]+|[.-]+$/g, '')
+    .slice(0, 64);
+
+  return cleaned || fallback;
+}
+
+export function buildRenamedBaseFilename(
   originalName: string,
-  outputFormat: OutputFormat,
-  usedNamesLower: Set<string>
+  index: number,
+  rename?: BatchRenameConfig
 ): string {
-  const safeBase = sanitizeBaseFilename(originalName);
+  const originalBase = sanitizeBaseFilename(originalName);
+  if (!rename || !rename.enabled) {
+    return originalBase;
+  }
+
+  const prefix = sanitizeFilenameSegment(rename.prefix);
+  const suffix = sanitizeFilenameSegment(rename.suffix);
+  const middle = rename.keepOriginalName ? originalBase : '';
+
+  let seq = '';
+  if (rename.sequentialNumbering) {
+    const start = Number.isFinite(rename.startNumber) ? Math.max(0, Math.round(rename.startNumber)) : 1;
+    const pad = Number.isFinite(rename.padding) ? Math.min(8, Math.max(1, Math.round(rename.padding))) : 3;
+    seq = String(start + index).padStart(pad, '0');
+  }
+
+  // If prefix ends with _ or -, or middle exists without trailing separator, join naturally
+  let combined = '';
+  if (prefix && middle && seq) {
+    combined = `${prefix}${middle}_${seq}${suffix}`;
+  } else if (middle && seq) {
+    combined = `${prefix}${middle}_${seq}${suffix}`;
+  } else {
+    combined = `${prefix}${middle}${seq}${suffix}`;
+  }
+
+  const sanitized = combined
+    .replace(/^[.\s]+|[.\s]+$/g, '')
+    .slice(0, 180);
+
+  return sanitized || `${originalBase}_${index + 1}`;
+}
+
+export function deduplicateOutputFilename(
+  baseOrOriginalName: string,
+  outputFormat: OutputFormat,
+  usedNamesLower: Set<string>,
+  alreadySanitizedBase = false
+): string {
+  const safeBase = alreadySanitizedBase
+    ? (sanitizeFilenameSegment(baseOrOriginalName) || 'image')
+    : sanitizeBaseFilename(baseOrOriginalName);
   const ext = getExtensionForFormat(outputFormat);
 
   let candidate = `${safeBase}.${ext}`;
@@ -201,6 +410,88 @@ export function deduplicateOutputFilename(
 
   usedNamesLower.add(candidate.toLowerCase());
   return candidate;
+}
+
+export const ORIGINAL_COPY_PRESET_ID = '__original__';
+
+export function resolveOutputVersion(
+  ver: OutputVersionConfig,
+  settings: ConversionSettings,
+  userPresets: UserPreset[] = [],
+  originalLabel = 'Original Size'
+): OutputVersionConfig {
+  if (ver.presetId === ORIGINAL_COPY_PRESET_ID) {
+    return {
+      ...ver,
+      name: originalLabel,
+      sizingMode: 'original',
+      widthInput: '',
+      heightInput: '',
+      resizeMode: settings.resizeMode,
+      outputFormat: settings.outputFormat,
+      quality: settings.quality,
+      optimizationMode: settings.optimizationMode,
+      targetSizeValue: settings.targetSizeValue,
+      targetSizeUnit: settings.targetSizeUnit,
+      icoSizes: settings.icoSizes,
+    };
+  }
+
+  if (ver.presetId) {
+    const matched = userPresets.find((p) => p.id === ver.presetId);
+    if (matched) {
+      return {
+        id: ver.id,
+        presetId: matched.id,
+        name: matched.name,
+        sizingMode: matched.settings.sizingMode,
+        widthInput: matched.settings.widthInput,
+        heightInput: matched.settings.heightInput,
+        resizeMode: matched.settings.resizeMode,
+        outputFormat: matched.settings.outputFormat,
+        quality: matched.settings.quality,
+        optimizationMode: matched.settings.optimizationMode,
+        targetSizeValue: matched.settings.targetSizeValue,
+        targetSizeUnit: matched.settings.targetSizeUnit,
+        icoSizes: matched.settings.icoSizes,
+      };
+    }
+  }
+
+  return ver;
+}
+
+export function getActiveOutputVersions(
+  settings: ConversionSettings,
+  userPresets: UserPreset[] = [],
+  activePresetName?: string | null,
+  originalLabel = 'Original Size'
+): OutputVersionConfig[] {
+  const primary: OutputVersionConfig = {
+    id: 'primary',
+    name: activePresetName?.trim() || settings.primaryVersionName.trim() || 'Main',
+    sizingMode: settings.sizingMode,
+    widthInput: settings.widthInput,
+    heightInput: settings.heightInput,
+    resizeMode: settings.resizeMode,
+    outputFormat: settings.outputFormat,
+    quality: settings.quality,
+    optimizationMode: settings.optimizationMode,
+    targetSizeValue: settings.targetSizeValue,
+    targetSizeUnit: settings.targetSizeUnit,
+    icoSizes: settings.icoSizes,
+  };
+
+  if (!settings.multipleVersionsEnabled || settings.extraVersions.length === 0) {
+    return [primary];
+  }
+
+  return [
+    primary,
+    ...settings.extraVersions.map((ver) =>
+      resolveOutputVersion(ver, settings, userPresets, originalLabel)
+    ),
+  ];
 }
 
 export function formatBytes(bytes: number): string {
@@ -226,6 +517,7 @@ export function extractFormatLabel(file: File): string {
   if (mime === 'image/svg+xml') return 'SVG';
   if (mime === 'image/bmp') return 'BMP';
   if (mime === 'image/tiff') return 'TIFF';
+  if (mime === 'image/x-icon' || mime === 'image/vnd.microsoft.icon') return 'ICO';
 
   const ext = file.name.split('.').pop()?.toUpperCase();
   return ext && ext.length <= 5 ? ext : 'IMAGE';
