@@ -245,7 +245,7 @@ export function PresetControls({
                                 type="button"
                                 onClick={() => handleCommitRename(preset.id)}
                                 className="rounded-lg p-1 text-emerald-600 hover:bg-emerald-50 dark:text-emerald-400 dark:hover:bg-emerald-500/15"
-                                aria-label="Confirm"
+                                aria-label={t.controls.confirm}
                               >
                                 <Check className="h-3.5 w-3.5" aria-hidden="true" />
                               </button>
@@ -253,7 +253,7 @@ export function PresetControls({
                                 type="button"
                                 onClick={() => setRenamingId(null)}
                                 className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 dark:hover:bg-purple-500/20"
-                                aria-label="Cancel"
+                                aria-label={t.controls.cancel}
                               >
                                 <X className="h-3.5 w-3.5" aria-hidden="true" />
                               </button>
@@ -380,7 +380,7 @@ export function PresetControls({
             <button
               type="button"
               onClick={() => setIsSaveOpen(false)}
-              aria-label="Close"
+              aria-label={t.controls.close}
               className="inline-flex h-[34px] w-[34px] shrink-0 cursor-pointer items-center justify-center rounded-lg text-slate-500 hover:bg-purple-100 dark:text-purple-200/70 dark:hover:bg-purple-500/20"
             >
               <X className="h-3.5 w-3.5" aria-hidden="true" />

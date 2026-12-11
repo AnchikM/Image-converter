@@ -13,7 +13,8 @@ export type AnalyticsEventName =
   | 'format_selected'
   | 'image_downloaded'
   | 'zip_downloaded'
-  | 'smart_reader_banner_click';
+  | 'smart_reader_banner_click'
+  | 'smart_dream_diary_banner_click';
 
 /**
  * Pushes privacy-safe aggregate events to GTM dataLayer.

@@ -12,7 +12,10 @@
     "switchToLight": "Light",
     "switchToDark": "Dark",
     "switchToLightAria": "Switch to light theme",
-    "switchToDarkAria": "Switch to dark theme"
+    "switchToDarkAria": "Switch to dark theme",
+    "confirm": "Confirm",
+    "cancel": "Cancel",
+    "close": "Close"
   },
   "upload": {
     "title": "Upload Images",
@@ -126,7 +129,8 @@
     "queuedCount": "{{count}} queued",
     "processingBatch": "Processing batch...",
     "reconvertHint": "Adjust any setting above and re-convert without re-uploading.",
-    "copiesNoPresetsHint": "Save presets using Save Preset above to pick them here for extra copies."
+    "copiesNoPresetsHint": "Save presets using Save Preset above to pick them here for extra copies.",
+    "targetSizeUnitLabel": "Unit"
   },
   "results": {
     "title": "Converted Images",
@@ -155,7 +159,8 @@
   },
   "promo": {
     "sectionTitle": "OTHER PROJECTS",
-    "smartReaderDescription": "Learn foreign languages by reading your favorite books. Translation, phonetic transcription, and pronunciation audio in one tap."
+    "smartReaderDescription": "Learn foreign languages by reading your favorite books. Translation, phonetic transcription, and pronunciation audio in one tap.",
+    "smartDreamDiaryDescription": "Explore the world of dreams and intuition. A personal dream journal, lunar calendar, divination tools, and much more — all on one website."
   },
   "consent": {
     "message": "We use privacy-safe analytics cookies to measure feature usage. Your images are never uploaded or tracked.",

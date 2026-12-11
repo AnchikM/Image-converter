@@ -475,6 +475,12 @@ export default function App() {
     });
   }, []);
 
+  const handleSmartDreamDiaryBannerClick = useCallback(() => {
+    trackAnalyticsEvent('smart_dream_diary_banner_click', {
+      destination: 'anchikm-smart-dream-diary',
+    });
+  }, []);
+
   return (
     <div
       id="top"
@@ -562,8 +568,11 @@ export default function App() {
           aria-label={t.privacy.title}
           className="mt-6 flex items-start gap-3 rounded-2xl border border-purple-200/80 bg-white/75 px-4 py-3.5 backdrop-blur-sm sm:items-center dark:border-purple-500/20 dark:bg-[#14102b]/70"
         >
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-purple-300/70 bg-purple-50 text-purple-600 dark:border-purple-400/30 dark:bg-purple-500/15 dark:text-purple-300">
-            <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-emerald-400/70 bg-emerald-50 text-emerald-600 shadow-[0_0_16px_rgba(16,185,129,0.28)] dark:border-emerald-400/45 dark:bg-emerald-500/20 dark:text-emerald-300 dark:shadow-[0_0_18px_rgba(52,211,153,0.34)]">
+            <ShieldCheck
+              className="h-4 w-4 drop-shadow-[0_0_6px_rgba(16,185,129,0.45)] dark:drop-shadow-[0_0_8px_rgba(52,211,153,0.55)]"
+              aria-hidden="true"
+            />
           </div>
           <div className="min-w-0">
             <h2 className="text-xs font-semibold text-slate-900 dark:text-slate-100">
@@ -575,8 +584,12 @@ export default function App() {
           </div>
         </aside>
 
-        {/* Other AnchikM Projects Promo Banner */}
-        <PromoBanner t={t} onBannerClick={handleSmartReaderBannerClick} />
+        {/* Other AnchikM Projects Promo Banners */}
+        <PromoBanner
+          t={t}
+          onSmartReaderClick={handleSmartReaderBannerClick}
+          onSmartDreamDiaryClick={handleSmartDreamDiaryBannerClick}
+        />
       </main>
 
       <footer className="border-t border-purple-200/60 py-4 dark:border-purple-500/15">

@@ -12,7 +12,10 @@
     "switchToLight": "浅色",
     "switchToDark": "深色",
     "switchToLightAria": "切换到浅色主题",
-    "switchToDarkAria": "切换到深色主题"
+    "switchToDarkAria": "切换到深色主题",
+    "confirm": "确认",
+    "cancel": "取消",
+    "close": "关闭"
   },
   "upload": {
     "title": "上传图片",
@@ -126,7 +129,8 @@
     "queuedCount": "已添加 {{count}} 项",
     "processingBatch": "正在批量处理...",
     "reconvertHint": "调整上方任意设置后可直接重新转换，无需重新上传。",
-    "copiesNoPresetsHint": "先在上方保存预设，即可在此直接选择预设生成多份副本。"
+    "copiesNoPresetsHint": "先在上方保存预设，即可在此直接选择预设生成多份副本。",
+    "targetSizeUnitLabel": "单位"
   },
   "results": {
     "title": "转换结果",
@@ -155,7 +159,8 @@
   },
   "promo": {
     "sectionTitle": "其他项目",
-    "smartReaderDescription": "通过阅读喜爱的书籍学习外语。一键翻译、音标转录和发音朗读。"
+    "smartReaderDescription": "通过阅读喜爱的书籍学习外语。一键翻译、音标转录和发音朗读。",
+    "smartDreamDiaryDescription": "探索梦境与直觉的世界。个人梦境日记、月相日历、占卜工具等丰富功能，尽在一个网站。"
   },
   "consent": {
     "message": "我们使用注重隐私的分析 Cookie 来统计功能使用情况。您的图片绝不会被上传或追踪。",

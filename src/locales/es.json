@@ -12,7 +12,10 @@
     "switchToLight": "Claro",
     "switchToDark": "Oscuro",
     "switchToLightAria": "Cambiar a tema claro",
-    "switchToDarkAria": "Cambiar a tema oscuro"
+    "switchToDarkAria": "Cambiar a tema oscuro",
+    "confirm": "Confirmar",
+    "cancel": "Cancelar",
+    "close": "Cerrar"
   },
   "upload": {
     "title": "Subir imágenes",
@@ -126,7 +129,8 @@
     "queuedCount": "{{count}} en cola",
     "processingBatch": "Procesando lote...",
     "reconvertHint": "Cambia cualquier ajuste arriba y vuelve a convertir sin subir de nuevo.",
-    "copiesNoPresetsHint": "Guarda preajustes arriba para elegirlos aquí en cada copia."
+    "copiesNoPresetsHint": "Guarda preajustes arriba para elegirlos aquí en cada copia.",
+    "targetSizeUnitLabel": "Unidad"
   },
   "results": {
     "title": "Imágenes convertidas",
@@ -155,7 +159,8 @@
   },
   "promo": {
     "sectionTitle": "OTROS PROYECTOS",
-    "smartReaderDescription": "Aprende idiomas extranjeros leyendo tus libros favoritos. Traducción, transcripción fonética y audio de pronunciación en un toque."
+    "smartReaderDescription": "Aprende idiomas extranjeros leyendo tus libros favoritos. Traducción, transcripción fonética y audio de pronunciación en un toque.",
+    "smartDreamDiaryDescription": "Explora el mundo de los sueños y la intuición. Un diario personal de sueños, calendario lunar, herramientas de adivinación y mucho más, todo en un solo sitio web."
   },
   "consent": {
     "message": "Usamos cookies analíticas respetuosas para medir el uso. Tus imágenes nunca se suben ni se rastrean.",

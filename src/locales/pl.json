@@ -12,7 +12,10 @@
     "switchToLight": "Jasny",
     "switchToDark": "Ciemny",
     "switchToLightAria": "Przełącz na jasny motyw",
-    "switchToDarkAria": "Przełącz na ciemny motyw"
+    "switchToDarkAria": "Przełącz na ciemny motyw",
+    "confirm": "Potwierdź",
+    "cancel": "Anuluj",
+    "close": "Zamknij"
   },
   "upload": {
     "title": "Prześlij obrazy",
@@ -126,7 +129,8 @@
     "queuedCount": "W kolejce: {{count}}",
     "processingBatch": "Przetwarzanie partii...",
     "reconvertHint": "Zmień ustawienia powyżej i uruchom konwersję ponownie bez ponownego dodawania plików.",
-    "copiesNoPresetsHint": "Zapisz presety powyżej, aby wybierać je tutaj dla kolejnych kopii."
+    "copiesNoPresetsHint": "Zapisz presety powyżej, aby wybierać je tutaj dla kolejnych kopii.",
+    "targetSizeUnitLabel": "Jednostka"
   },
   "results": {
     "title": "Przekonwertowane obrazy",
@@ -155,7 +159,8 @@
   },
   "promo": {
     "sectionTitle": "INNE PROJEKTY",
-    "smartReaderDescription": "Ucz się języków obcych, czytając ulubione książki. Tłumaczenie, transkrypcja fonetyczna i wymowa jednym kliknięciem."
+    "smartReaderDescription": "Ucz się języków obcych, czytając ulubione książki. Tłumaczenie, transkrypcja fonetyczna i wymowa jednym kliknięciem.",
+    "smartDreamDiaryDescription": "Odkryj świat snów i intuicji. Osobisty dziennik snów, kalendarz księżycowy, wróżby i wiele więcej — wszystko na jednej stronie."
   },
   "consent": {
     "message": "Używamy plików cookie analitycznych do pomiaru korzystania z funkcji. Twoje obrazy nigdy nie są przesyłane ani śledzone.",

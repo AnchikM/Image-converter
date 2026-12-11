@@ -12,7 +12,10 @@
     "switchToLight": "Açık",
     "switchToDark": "Koyu",
     "switchToLightAria": "Açık temaya geç",
-    "switchToDarkAria": "Koyu temaya geç"
+    "switchToDarkAria": "Koyu temaya geç",
+    "confirm": "Onayla",
+    "cancel": "İptal",
+    "close": "Kapat"
   },
   "upload": {
     "title": "Görselleri Yükle",
@@ -126,7 +129,8 @@
     "queuedCount": "{{count}} sırada",
     "processingBatch": "Toplu işlem sürüyor...",
     "reconvertHint": "Yukarıdaki ayarları değiştirip yeniden yüklemeden tekrar dönüştürebilirsiniz.",
-    "copiesNoPresetsHint": "Burada ek kopyalar için seçmek üzere yukarıdan ön ayar kaydedin."
+    "copiesNoPresetsHint": "Burada ek kopyalar için seçmek üzere yukarıdan ön ayar kaydedin.",
+    "targetSizeUnitLabel": "Birim"
   },
   "results": {
     "title": "Dönüştürülen Görseller",
@@ -155,7 +159,8 @@
   },
   "promo": {
     "sectionTitle": "DİĞER PROJELER",
-    "smartReaderDescription": "En sevdiğiniz kitapları okuyarak yabancı dil öğrenin. Tek dokunuşla çeviri, fonetik transkripsiyon ve telaffuz sesi."
+    "smartReaderDescription": "En sevdiğiniz kitapları okuyarak yabancı dil öğrenin. Tek dokunuşla çeviri, fonetik transkripsiyon ve telaffuz sesi.",
+    "smartDreamDiaryDescription": "Rüyaların ve sezginin dünyasını keşfedin. Kişisel rüya günlüğü, ay takvimi, fal araçları ve çok daha fazlası — hepsi tek bir web sitesinde."
   },
   "consent": {
     "message": "Özellik kullanımını ölçmek için gizlilik dostu analiz çerezleri kullanıyoruz. Görselleriniz asla yüklenmez veya izlenmez.",

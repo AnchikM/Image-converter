@@ -12,7 +12,10 @@
     "switchToLight": "Clair",
     "switchToDark": "Sombre",
     "switchToLightAria": "Passer au thème clair",
-    "switchToDarkAria": "Passer au thème sombre"
+    "switchToDarkAria": "Passer au thème sombre",
+    "confirm": "Confirmer",
+    "cancel": "Annuler",
+    "close": "Fermer"
   },
   "upload": {
     "title": "Importer des images",
@@ -126,7 +129,8 @@
     "queuedCount": "{{count}} en file",
     "processingBatch": "Traitement du lot...",
     "reconvertHint": "Modifiez un paramètre ci-dessus et relancez sans réimporter.",
-    "copiesNoPresetsHint": "Enregistrez des préréglages ci-dessus pour les choisir ici pour vos copies."
+    "copiesNoPresetsHint": "Enregistrez des préréglages ci-dessus pour les choisir ici pour vos copies.",
+    "targetSizeUnitLabel": "Unité"
   },
   "results": {
     "title": "Images converties",
@@ -155,7 +159,8 @@
   },
   "promo": {
     "sectionTitle": "AUTRES PROJETS",
-    "smartReaderDescription": "Apprenez des langues étrangères en lisant vos livres préférés. Traduction, transcription phonétique et prononciation audio en un geste."
+    "smartReaderDescription": "Apprenez des langues étrangères en lisant vos livres préférés. Traduction, transcription phonétique et prononciation audio en un geste.",
+    "smartDreamDiaryDescription": "Explorez le monde des rêves et de l’intuition. Un journal des rêves personnel, un calendrier lunaire, des outils de divination et bien plus encore — tout sur un seul site."
   },
   "consent": {
     "message": "Nous utilisons des cookies analytiques respectueux pour mesurer l'utilisation. Vos images ne sont jamais envoyées ni suivies.",

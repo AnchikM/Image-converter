@@ -57,7 +57,7 @@ export function Header({
   };
 
   return (
-    <header className="mx-auto flex w-full max-w-6xl items-center justify-end gap-2.5 px-4 pt-4 pb-1 sm:px-6 lg:px-8">
+    <header className="mx-auto flex w-full max-w-6xl items-center justify-end gap-2 px-4 pt-3.5 pb-1 sm:px-6 lg:px-8">
       <div ref={dropdownRef} className="relative">
         <button
           type="button"
@@ -65,12 +65,12 @@ export function Header({
           aria-haspopup="listbox"
           aria-expanded={isOpen}
           aria-label={t.controls.languageLabel}
-          className="inline-flex min-h-[38px] cursor-pointer items-center gap-2 rounded-xl border border-purple-300/75 bg-white/90 px-3 py-1.5 text-xs font-medium text-slate-800 transition-colors hover:border-purple-400 hover:bg-purple-50/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-500 whitespace-nowrap shrink-0 dark:border-purple-500/35 dark:bg-[#161233]/90 dark:text-slate-100 dark:hover:border-purple-400/60 dark:hover:bg-purple-500/15"
+          className="inline-flex h-[30px] cursor-pointer items-center gap-1.5 rounded-[10px] border border-purple-300/80 bg-white/90 px-2.5 text-[11px] font-medium leading-none text-slate-800 transition-colors hover:border-purple-400 hover:bg-purple-50/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-500 whitespace-nowrap shrink-0 dark:border-purple-500/40 dark:bg-[#131029]/90 dark:text-slate-100 dark:hover:border-purple-400/70 dark:hover:bg-purple-500/15"
         >
-          <CountryFlagIcon code={currentLang.code} />
+          <CountryFlagIcon code={currentLang.code} className="h-3 w-4" />
           <span>{currentLang.nativeName}</span>
           <ChevronDown
-            className={`h-3.5 w-3.5 shrink-0 text-purple-600 transition-transform duration-150 dark:text-purple-300 ${
+            className={`h-3 w-3 shrink-0 text-purple-600 transition-transform duration-150 dark:text-purple-300 ${
               isOpen ? 'rotate-180' : ''
             }`}
             aria-hidden="true"
@@ -118,11 +118,11 @@ export function Header({
         type="button"
         onClick={onToggleTheme}
         aria-label={theme === 'dark' ? t.controls.switchToLightAria : t.controls.switchToDarkAria}
-        className="inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-xl border border-purple-300/75 bg-white/90 px-3 py-1.5 text-xs font-medium text-slate-800 transition-colors hover:border-purple-400 hover:bg-purple-50/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-500 whitespace-nowrap shrink-0 dark:border-purple-500/35 dark:bg-[#161233]/90 dark:text-slate-100 dark:hover:border-purple-400/60 dark:hover:bg-purple-500/15"
+        className="inline-flex h-[30px] cursor-pointer items-center gap-1.5 rounded-[10px] border border-purple-300/80 bg-white/90 px-2.5 text-[11px] font-medium leading-none text-slate-800 transition-colors hover:border-purple-400 hover:bg-purple-50/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-500 whitespace-nowrap shrink-0 dark:border-purple-500/40 dark:bg-[#131029]/90 dark:text-slate-100 dark:hover:border-purple-400/70 dark:hover:bg-purple-500/15"
       >
         {theme === 'dark' ? (
           <>
-            <Sun className="h-3.5 w-3.5 text-amber-300" aria-hidden="true" />
+            <Sun className="h-3.5 w-3.5 text-amber-400" aria-hidden="true" />
             <span>{t.controls.switchToLight}</span>
           </>
         ) : (

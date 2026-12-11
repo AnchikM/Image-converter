@@ -12,7 +12,10 @@
     "switchToLight": "Hell",
     "switchToDark": "Dunkel",
     "switchToLightAria": "Zum hellen Design wechseln",
-    "switchToDarkAria": "Zum dunklen Design wechseln"
+    "switchToDarkAria": "Zum dunklen Design wechseln",
+    "confirm": "Bestätigen",
+    "cancel": "Abbrechen",
+    "close": "Schließen"
   },
   "upload": {
     "title": "Bilder hochladen",
@@ -126,7 +129,8 @@
     "queuedCount": "{{count}} in Warteschlange",
     "processingBatch": "Stapel wird verarbeitet...",
     "reconvertHint": "Passen Sie oben eine Einstellung an und konvertieren Sie ohne erneuten Upload.",
-    "copiesNoPresetsHint": "Speichere oben Presets, um sie hier direkt für weitere Kopien auszuwählen."
+    "copiesNoPresetsHint": "Speichere oben Presets, um sie hier direkt für weitere Kopien auszuwählen.",
+    "targetSizeUnitLabel": "Einheit"
   },
   "results": {
     "title": "Konvertierte Bilder",
@@ -155,7 +159,8 @@
   },
   "promo": {
     "sectionTitle": "WEITERE PROJEKTE",
-    "smartReaderDescription": "Lernen Sie Fremdsprachen beim Lesen Ihrer Lieblingsbücher. Übersetzung, Lautschrift und Audio-Aussprache mit einem Tipp."
+    "smartReaderDescription": "Lernen Sie Fremdsprachen beim Lesen Ihrer Lieblingsbücher. Übersetzung, Lautschrift und Audio-Aussprache mit einem Tipp.",
+    "smartDreamDiaryDescription": "Entdecke die Welt der Träume und Intuition. Ein persönliches Traumtagebuch, Mondkalender, Orakel-Tools und vieles mehr — alles auf einer Website."
   },
   "consent": {
     "message": "Wir verwenden Analyse-Cookies zur Nutzungsauswertung. Ihre Bilder werden niemals hochgeladen oder verfolgt.",

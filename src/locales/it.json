@@ -12,7 +12,10 @@
     "switchToLight": "Chiaro",
     "switchToDark": "Scuro",
     "switchToLightAria": "Passa al tema chiaro",
-    "switchToDarkAria": "Passa al tema scuro"
+    "switchToDarkAria": "Passa al tema scuro",
+    "confirm": "Conferma",
+    "cancel": "Annulla",
+    "close": "Chiudi"
   },
   "upload": {
     "title": "Carica immagini",
@@ -126,7 +129,8 @@
     "queuedCount": "{{count}} in coda",
     "processingBatch": "Elaborazione batch...",
     "reconvertHint": "Modifica le impostazioni sopra e riconverti senza ricaricare i file.",
-    "copiesNoPresetsHint": "Salva i preset qui sopra per sceglierli per ogni copia."
+    "copiesNoPresetsHint": "Salva i preset qui sopra per sceglierli per ogni copia.",
+    "targetSizeUnitLabel": "Unità"
   },
   "results": {
     "title": "Immagini convertite",
@@ -155,7 +159,8 @@
   },
   "promo": {
     "sectionTitle": "ALTRI PROGETTI",
-    "smartReaderDescription": "Impara le lingue straniere leggendo i tuoi libri preferiti. Traduzione, trascrizione fonetica e audio di pronuncia in un tocco."
+    "smartReaderDescription": "Impara le lingue straniere leggendo i tuoi libri preferiti. Traduzione, trascrizione fonetica e audio di pronuncia in un tocco.",
+    "smartDreamDiaryDescription": "Esplora il mondo dei sogni e dell’intuizione. Un diario dei sogni personale, calendario lunare, strumenti di divinazione e molto altro, tutto su un unico sito."
   },
   "consent": {
     "message": "Utilizziamo cookie analitici per misurare l'utilizzo delle funzioni. Le tue immagini non vengono mai caricate né tracciate.",

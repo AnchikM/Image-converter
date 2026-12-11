@@ -503,7 +503,7 @@ export function SettingsPanel({
                     <select
                       disabled={progress.isProcessing}
                       value={settings.targetSizeUnit}
-                      aria-label="Unit"
+                      aria-label={t.settings.targetSizeUnitLabel}
                       onChange={(e) =>
                         onChangeSettings({
                           ...settings,

@@ -142,10 +142,10 @@ export function UploadSection({
         onDragOver={handleDragOver}
         onDragLeave={handleDragLeave}
         onDrop={handleDrop}
-        className={`flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed px-5 py-6 text-center transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-500 ${
+        className={`flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed px-5 py-6 text-center transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-500 ${
           isDragging
-            ? 'border-pink-500 bg-purple-100/70 dark:border-pink-400 dark:bg-purple-500/20'
-            : 'border-purple-400/60 bg-purple-50/50 hover:border-purple-500/80 hover:bg-purple-50/90 dark:border-purple-400/35 dark:bg-[#1b153a]/60 dark:hover:border-purple-400/60 dark:hover:bg-[#211a46]/80'
+            ? 'border-pink-500 bg-purple-100/75 dark:border-fuchsia-400 dark:bg-purple-500/20'
+            : 'border-purple-500/75 bg-purple-50/55 hover:border-purple-600 hover:bg-purple-50/90 dark:border-purple-400/80 dark:bg-[#161133]/70 dark:hover:border-purple-300 dark:hover:bg-[#1e1744]/85'
         } ${isProcessing ? 'pointer-events-none opacity-60' : ''}`}
       >
         <div className="mb-2.5 flex h-10 w-10 items-center justify-center rounded-xl border border-purple-300/70 bg-white text-purple-600 dark:border-purple-400/30 dark:bg-purple-500/15 dark:text-purple-200">
