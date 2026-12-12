@@ -27,7 +27,7 @@ export function PromoBanner({
           target="_blank"
           rel="noopener noreferrer"
           onClick={onSmartReaderClick}
-          className="anchikm-surface anchikm-surface-interactive group flex h-full items-center justify-between gap-3.5 rounded-2xl border border-indigo-300/75 px-4 py-3.5 backdrop-blur-md transition-colors hover:border-sky-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 dark:border-indigo-300/25 dark:hover:border-sky-300/55"
+          className="anchikm-surface anchikm-surface-interactive group flex h-full min-w-0 items-center justify-between gap-3 rounded-2xl border border-indigo-300/75 px-3.5 py-3 backdrop-blur-md transition-colors hover:border-sky-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 sm:gap-3.5 sm:px-4 sm:py-3.5 dark:border-indigo-300/25 dark:hover:border-sky-300/55"
         >
           <div className="flex min-w-0 items-start gap-3 sm:items-center">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-indigo-300/75 bg-gradient-to-br from-violet-100/90 via-indigo-100/85 to-sky-100/80 p-1 shadow-2xs transition-colors group-hover:border-sky-400 dark:border-indigo-400/35 dark:from-[#1b2252] dark:via-[#192b60] dark:to-[#13254b] dark:group-hover:border-sky-300/60">
@@ -62,7 +62,7 @@ export function PromoBanner({
           target="_blank"
           rel="noopener noreferrer"
           onClick={onSmartDreamDiaryClick}
-          className="anchikm-surface anchikm-surface-interactive group flex h-full items-center justify-between gap-3.5 rounded-2xl border border-indigo-300/75 px-4 py-3.5 backdrop-blur-md transition-colors hover:border-sky-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 dark:border-indigo-300/25 dark:hover:border-sky-300/55"
+          className="anchikm-surface anchikm-surface-interactive group flex h-full min-w-0 items-center justify-between gap-3 rounded-2xl border border-indigo-300/75 px-3.5 py-3 backdrop-blur-md transition-colors hover:border-sky-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 sm:gap-3.5 sm:px-4 sm:py-3.5 dark:border-indigo-300/25 dark:hover:border-sky-300/55"
         >
           <div className="flex min-w-0 items-start gap-3 sm:items-center">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-indigo-300/75 bg-[#0e1535] shadow-2xs transition-colors group-hover:border-sky-400 dark:border-indigo-400/35 dark:group-hover:border-sky-300/60">

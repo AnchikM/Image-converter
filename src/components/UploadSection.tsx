@@ -82,8 +82,8 @@ export function UploadSection({
       aria-labelledby="upload-heading"
       className="anchikm-surface rounded-2xl border border-indigo-300/75 p-4 sm:p-5 backdrop-blur-md dark:border-indigo-300/25"
     >
-      <div className="flex flex-wrap items-center justify-between gap-3 pb-3.5">
-        <div className="min-w-0">
+      <div className="flex items-start justify-between gap-2.5 pb-3.5 sm:items-center sm:gap-3">
+        <div className="min-w-0 flex-1">
           <h2
             id="upload-heading"
             className="text-base font-semibold tracking-tight text-slate-900 dark:text-slate-50"
@@ -102,14 +102,14 @@ export function UploadSection({
         </div>
 
         {images.length > 0 && (
-          <div className="flex items-center shrink-0">
+          <div className="ms-auto flex shrink-0 items-center">
             <button
               type="button"
               disabled={isProcessing}
               onClick={onClearAll}
-              className="inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-xl border border-indigo-300/75 bg-white px-3 py-1.5 text-xs font-medium text-rose-600 transition-colors hover:border-rose-300 hover:bg-rose-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 disabled:cursor-not-allowed disabled:opacity-50 whitespace-nowrap shrink-0 dark:border-indigo-400/30 dark:bg-indigo-500/10 dark:text-rose-300 dark:hover:border-rose-400/40 dark:hover:bg-rose-500/15"
+              className="inline-flex min-h-[36px] cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-indigo-300/75 bg-white px-2.5 py-1.5 text-center text-xs font-medium whitespace-nowrap text-rose-600 transition-colors hover:border-rose-300 hover:bg-rose-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 disabled:cursor-not-allowed disabled:opacity-50 sm:px-3 dark:border-indigo-400/30 dark:bg-indigo-500/10 dark:text-rose-300 dark:hover:border-rose-400/40 dark:hover:bg-rose-500/15"
             >
-              <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+              <Trash2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span>{t.upload.clearAll}</span>
             </button>
           </div>
@@ -156,7 +156,7 @@ export function UploadSection({
           {isDragging ? t.upload.dropTitleActive : t.upload.dropTitle}
         </p>
 
-        <span className="anchikm-btn-primary mt-3 inline-flex min-h-[38px] items-center justify-center rounded-xl px-4 py-2 text-xs font-semibold whitespace-nowrap">
+        <span className="anchikm-btn-primary mt-3 inline-flex min-h-[38px] max-w-full items-center justify-center rounded-xl px-4 py-2 text-center text-xs font-semibold">
           {t.upload.chooseImages}
         </span>
 
@@ -207,16 +207,16 @@ export function UploadSection({
                 key={item.id}
                 className="flex items-center justify-between gap-2.5 rounded-xl border border-indigo-200/80 bg-indigo-50/45 p-2 transition-colors hover:border-sky-300 dark:border-indigo-300/20 dark:bg-[#101c3f]/85 dark:hover:border-sky-300/45"
               >
-                <div className="flex min-w-0 items-center gap-2.5">
-                  <div className="h-10 w-10 shrink-0 overflow-hidden rounded-lg border border-indigo-200/80 checkerboard-bg dark:border-indigo-400/25">
+                <div className="flex min-w-0 flex-1 items-center gap-2.5">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-indigo-200/80 checkerboard-bg p-0.5 dark:border-indigo-400/25">
                     <img
                       src={item.thumbnailUrl}
                       alt={item.name}
                       loading="lazy"
-                      className="h-full w-full object-cover"
+                      className="max-h-full max-w-full object-contain"
                     />
                   </div>
-                  <div className="min-w-0">
+                  <div className="min-w-0 flex-1">
                     <p className="truncate text-xs font-semibold text-slate-900 dark:text-slate-100">
                       {item.name}
                     </p>

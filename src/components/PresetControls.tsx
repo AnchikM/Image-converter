@@ -116,8 +116,8 @@ export function PresetControls({
         )}
       </div>
 
-      <div className="mt-1.5 flex items-center gap-2">
-        <div ref={dropdownRef} className="relative flex-1 min-w-0">
+      <div className="mt-1.5 flex flex-wrap items-center gap-2 sm:flex-nowrap">
+        <div ref={dropdownRef} className="relative min-w-[150px] flex-1">
           <button
             type="button"
             disabled={disabled}
@@ -139,7 +139,7 @@ export function PresetControls({
             <div
               role="listbox"
               aria-label={t.settings.presetsLabel}
-              className="anchikm-surface-solid absolute start-0 z-50 mt-1.5 max-h-72 w-full min-w-[240px] overflow-y-auto rounded-2xl border border-indigo-300/80 p-1.5 backdrop-blur-md dark:border-indigo-300/30"
+              className="anchikm-surface-solid absolute start-0 z-50 mt-1.5 max-h-72 w-full min-w-[220px] max-w-[calc(100vw-2.5rem)] overflow-y-auto rounded-2xl border border-indigo-300/80 p-1.5 backdrop-blur-md dark:border-indigo-300/30"
             >
               {/* Permanent Built-in Presets */}
               <div className="space-y-0.5">
@@ -327,9 +327,9 @@ export function PresetControls({
           disabled={disabled}
           onClick={() => setIsSaveOpen((prev) => !prev)}
           title={t.settings.savePresetTitle}
-          className="inline-flex min-h-[38px] shrink-0 cursor-pointer items-center gap-1.5 rounded-xl border border-indigo-300/75 bg-white px-3 py-1.5 text-xs font-medium text-indigo-900 transition-colors hover:border-sky-400 hover:bg-indigo-50/65 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 disabled:cursor-not-allowed disabled:opacity-50 whitespace-nowrap dark:border-indigo-400/35 dark:bg-indigo-500/12 dark:text-sky-100 dark:hover:bg-indigo-500/20"
+          className="inline-flex min-h-[38px] max-w-full shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-indigo-300/75 bg-white px-3 py-1.5 text-xs font-medium text-indigo-900 transition-colors hover:border-sky-400 hover:bg-indigo-50/65 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 disabled:cursor-not-allowed disabled:opacity-50 dark:border-indigo-400/35 dark:bg-indigo-500/12 dark:text-sky-100 dark:hover:bg-indigo-500/20"
         >
-          <Bookmark className="h-3.5 w-3.5 text-indigo-600 dark:text-sky-300" aria-hidden="true" />
+          <Bookmark className="h-3.5 w-3.5 shrink-0 text-indigo-600 dark:text-sky-300" aria-hidden="true" />
           <span>{t.settings.savePreset}</span>
         </button>
       </div>
@@ -355,7 +355,7 @@ export function PresetControls({
             </div>
           )}
 
-          <div className="flex items-center gap-1.5">
+          <div className="flex flex-wrap items-center gap-1.5 sm:flex-nowrap">
             <input
               ref={saveInputRef}
               type="text"
@@ -367,7 +367,7 @@ export function PresetControls({
                 if (e.key === 'Enter') handleConfirmSaveNew();
                 if (e.key === 'Escape') setIsSaveOpen(false);
               }}
-              className="min-h-[34px] min-w-0 flex-1 rounded-lg border border-indigo-200/90 bg-white px-2.5 py-1 text-xs text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none dark:border-indigo-300/30 dark:bg-[#0b132e] dark:text-slate-100 dark:placeholder:text-indigo-200/45"
+              className="min-h-[34px] min-w-[140px] flex-1 rounded-lg border border-indigo-200/90 bg-white px-2.5 py-1 text-xs text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none dark:border-indigo-300/30 dark:bg-[#0b132e] dark:text-slate-100 dark:placeholder:text-indigo-200/45"
             />
             <button
               type="button"

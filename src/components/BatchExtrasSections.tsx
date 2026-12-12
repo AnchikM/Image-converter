@@ -279,7 +279,7 @@ export function BatchExtrasSections({
         activeSummary={versionsSummary}
       >
         <div className="space-y-2.5">
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-medium text-slate-700 dark:text-indigo-100">
               <input
                 type="checkbox"
@@ -442,7 +442,7 @@ export function BatchExtrasSections({
             </label>
           </div>
 
-          <div className="grid grid-cols-2 gap-2">
+          <div className="grid grid-cols-1 gap-2 min-[360px]:grid-cols-2">
             <div>
               <label className="block text-[11px] font-medium text-slate-600 dark:text-indigo-100/80">
                 {t.settings.renamePrefix}

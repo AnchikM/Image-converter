@@ -486,7 +486,7 @@ export default function App() {
   return (
     <div
       id="top"
-      className="anchikm-page-bg flex min-h-screen flex-col text-slate-900 dark:text-slate-100"
+      className="anchikm-page-bg flex min-h-screen flex-col overflow-x-clip text-slate-900 dark:text-slate-100"
     >
       <Header
         theme={theme}
@@ -496,13 +496,13 @@ export default function App() {
         onChangeLanguage={handleChangeLanguage}
       />
 
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 pt-2 pb-6 sm:px-6 lg:px-8">
+      <main className="mx-auto w-full max-w-6xl flex-1 px-3.5 pt-2 pb-6 sm:px-6 lg:px-8">
         {/* Centered Brand Hero */}
         <div className="mx-auto mb-5 max-w-2xl text-center">
-          <h1 className="anchikm-title-gradient pb-1 text-3xl leading-[1.24] font-bold tracking-tight text-balance sm:text-4xl sm:leading-[1.22]">
+          <h1 className="anchikm-title-gradient pb-1 text-[1.7rem] leading-[1.24] font-bold tracking-tight text-balance sm:text-4xl sm:leading-[1.22]">
             AnchikM Image Converter
           </h1>
-          <p className="mt-1 text-base font-semibold tracking-tight text-slate-900 sm:text-lg dark:text-white">
+          <p className="mt-1 text-[15px] font-semibold tracking-tight text-slate-900 sm:text-lg dark:text-white">
             {t.hero.tagline}
           </p>
           <p className="mt-1 text-xs text-slate-600 sm:text-sm dark:text-indigo-100/75">

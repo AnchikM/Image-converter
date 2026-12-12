@@ -332,7 +332,7 @@ export async function findBestQualityBlob<TBlob extends { size: number }>(
 }
 
 async function createThumbnailUrlFromDecoded(decoded: DecodedImageSource): Promise<string> {
-  const maxDim = 160;
+  const maxDim = 240;
   const scale = Math.min(1, maxDim / Math.max(decoded.width, decoded.height));
   const thumbW = Math.max(1, Math.round(decoded.width * scale));
   const thumbH = Math.max(1, Math.round(decoded.height * scale));
@@ -348,7 +348,7 @@ async function createThumbnailUrlFromDecoded(decoded: DecodedImageSource): Promi
 
   const thumbCanvas = renderResizedCanvas(decoded, thumbGeometry, 'webp');
   try {
-    const thumbBlob = await canvasToBlobAsync(thumbCanvas, 'image/webp', 0.82);
+    const thumbBlob = await canvasToBlobAsync(thumbCanvas, 'image/webp', 0.86);
     return URL.createObjectURL(thumbBlob);
   } catch {
     const fallbackBlob = await canvasToBlobAsync(thumbCanvas, 'image/png');
@@ -374,7 +374,7 @@ async function createPreviewUrlsFromCanvas(
 
   const previewUrl = URL.createObjectURL(previewBlob);
 
-  const maxThumb = 160;
+  const maxThumb = 600;
   const thumbScale = Math.min(1, maxThumb / Math.max(canvas.width, canvas.height));
   if (thumbScale >= 1) {
     return { previewUrl, thumbnailUrl: previewUrl };
@@ -382,23 +382,26 @@ async function createPreviewUrlsFromCanvas(
 
   const thumbW = Math.max(1, Math.round(canvas.width * thumbScale));
   const thumbH = Math.max(1, Math.round(canvas.height * thumbScale));
-  const preserveAlpha = FORMAT_META[format].supportsTransparency;
-  const thumbCanvas = createCanvas(thumbW, thumbH, preserveAlpha);
+  const thumbDecoded: DecodedImageSource = {
+    source: canvas,
+    width: canvas.width,
+    height: canvas.height,
+    cleanup: () => {},
+  };
+  const thumbGeometry: ResizeGeometry = {
+    outputWidth: thumbW,
+    outputHeight: thumbH,
+    sourceX: 0,
+    sourceY: 0,
+    sourceWidth: canvas.width,
+    sourceHeight: canvas.height,
+  };
+
+  const thumbFormat: OutputFormat = FORMAT_META[format].supportsTransparency ? 'webp' : 'jpg';
+  const thumbCanvas = renderResizedCanvas(thumbDecoded, thumbGeometry, thumbFormat);
 
   try {
-    const thumbCtx = thumbCanvas.getContext('2d', { alpha: preserveAlpha });
-    if (!thumbCtx) {
-      return { previewUrl, thumbnailUrl: previewUrl };
-    }
-    if (!preserveAlpha) {
-      thumbCtx.fillStyle = '#FFFFFF';
-      thumbCtx.fillRect(0, 0, thumbW, thumbH);
-    }
-    thumbCtx.imageSmoothingEnabled = true;
-    thumbCtx.imageSmoothingQuality = 'high';
-    thumbCtx.drawImage(canvas, 0, 0, thumbW, thumbH);
-
-    const thumbBlob = await canvasToBlobAsync(thumbCanvas, 'image/webp', 0.84).catch(() =>
+    const thumbBlob = await canvasToBlobAsync(thumbCanvas, 'image/webp', 0.88).catch(() =>
       canvasToBlobAsync(thumbCanvas, 'image/png')
     );
     return {

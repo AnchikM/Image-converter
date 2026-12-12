@@ -376,14 +376,14 @@ export function SettingsPanel({
                   title={mode.description}
                   disabled={progress.isProcessing}
                   onClick={() => onChangeSettings({ ...settings, resizeMode: mode.id })}
-                  className={`inline-flex min-h-[36px] cursor-pointer items-center justify-center gap-1.5 rounded-lg px-2 py-1 text-xs font-medium transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-indigo-500 disabled:cursor-not-allowed disabled:opacity-50 ${
+                  className={`inline-flex min-h-[36px] min-w-0 cursor-pointer items-center justify-center gap-1 rounded-lg px-1.5 py-1 text-[11px] font-medium transition-colors sm:gap-1.5 sm:px-2 sm:text-xs focus-visible:outline-2 focus-visible:outline-indigo-500 disabled:cursor-not-allowed disabled:opacity-50 ${
                     isSelected
                       ? 'border border-indigo-400/70 bg-white text-indigo-900 shadow-xs dark:border-sky-400/55 dark:bg-transparent dark:bg-gradient-to-r dark:from-violet-600/45 dark:via-indigo-500/40 dark:to-sky-500/45 dark:text-white'
                       : 'text-slate-600 hover:text-slate-900 dark:text-indigo-100/75 dark:hover:text-white'
                   }`}
                 >
                   <ResizeModeIcon mode={mode.id} />
-                  <span>{mode.label}</span>
+                  <span className="truncate">{mode.label}</span>
                 </button>
               );
             })}
@@ -418,11 +418,11 @@ export function SettingsPanel({
           <div>
             {supportsQuality ? (
               <>
-                <div className="flex items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <div
                     role="tablist"
                     aria-label={t.settings.qualityLabel}
-                    className="inline-flex rounded-lg border border-indigo-200/85 bg-indigo-50/60 p-0.5 text-[11px] dark:border-indigo-300/25 dark:bg-[#0b132e]"
+                    className="inline-flex max-w-full rounded-lg border border-indigo-200/85 bg-indigo-50/60 p-0.5 text-[11px] dark:border-indigo-300/25 dark:bg-[#0b132e]"
                   >
                     <button
                       type="button"
@@ -614,12 +614,12 @@ export function SettingsPanel({
         id="convert-section"
         className="mt-4 border-t border-indigo-200/70 pt-4 dark:border-indigo-400/20"
       >
-        <div className="flex items-center gap-2.5">
+        <div className="flex flex-wrap items-center gap-2.5">
           <button
             type="button"
             disabled={imageCount === 0 || progress.isProcessing}
             onClick={onConvert}
-            className="anchikm-btn-primary inline-flex min-h-[44px] flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 disabled:cursor-not-allowed disabled:bg-indigo-100/80 disabled:text-indigo-400 dark:disabled:bg-[#18224c] dark:disabled:text-indigo-200/45"
+            className="anchikm-btn-primary inline-flex min-h-[44px] min-w-[180px] flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-center text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 disabled:cursor-not-allowed disabled:bg-indigo-100/80 disabled:text-indigo-400 dark:disabled:bg-[#18224c] dark:disabled:text-indigo-200/45"
           >
             {progress.isProcessing ? (
               <>

@@ -35,34 +35,34 @@ export function ImagePreviewModal({ item, t, onClose, onDownload }: ImagePreview
       aria-modal="true"
       aria-labelledby="preview-modal-title"
       onClick={onClose}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#040918]/80 p-4 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#040918]/80 p-2.5 backdrop-blur-xs sm:p-4"
     >
       <div
         onClick={(event) => event.stopPropagation()}
-        className="anchikm-surface-solid flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-indigo-300/80 dark:border-indigo-300/30"
+        className="anchikm-surface-solid flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-indigo-300/80 dark:border-indigo-300/30"
       >
-        <div className="flex items-center justify-between gap-4 border-b border-indigo-200/75 px-5 py-3.5 dark:border-indigo-400/20">
-          <div className="min-w-0">
+        <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-indigo-200/75 px-4 py-3 sm:flex-nowrap sm:gap-4 sm:px-5 sm:py-3.5 dark:border-indigo-400/20">
+          <div className="min-w-0 flex-1">
             <h3
               id="preview-modal-title"
               className="truncate text-sm font-semibold text-slate-900 dark:text-slate-100"
             >
               {item.outputName}
             </h3>
-            <p className="mt-0.5 flex flex-wrap items-center gap-x-1.5 text-xs text-slate-500 font-mono-tabular dark:text-indigo-100/75">
+            <p className="mt-0.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs text-slate-500 font-mono-tabular dark:text-indigo-100/75">
               <span className="uppercase">{item.outputFormat}</span>
               <span aria-hidden="true">·</span>
-              <span>
+              <span className="whitespace-nowrap">
                 {item.outputWidth} × {item.outputHeight} px
               </span>
               <span aria-hidden="true">·</span>
-              <span>
+              <span className="whitespace-nowrap">
                 {formatBytes(item.originalSize)} → {formatBytes(item.finalSize)}
               </span>
               {reduction !== null && (
                 <>
                   <span aria-hidden="true">·</span>
-                  <span className="font-semibold text-emerald-700 dark:text-emerald-400">
+                  <span className="whitespace-nowrap font-semibold text-emerald-700 dark:text-emerald-400">
                     -{reduction}%
                   </span>
                 </>
@@ -70,7 +70,7 @@ export function ImagePreviewModal({ item, t, onClose, onDownload }: ImagePreview
             </p>
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex shrink-0 items-center gap-2">
             <button
               type="button"
               onClick={() => onDownload(item)}
@@ -90,11 +90,11 @@ export function ImagePreviewModal({ item, t, onClose, onDownload }: ImagePreview
           </div>
         </div>
 
-        <div className="flex flex-1 items-center justify-center overflow-auto checkerboard-bg p-6">
+        <div className="flex flex-1 items-center justify-center overflow-auto checkerboard-bg p-3 sm:p-6">
           <img
             src={item.previewUrl}
             alt={item.outputName}
-            className="max-h-[68vh] max-w-full rounded-md object-contain shadow-sm"
+            className="max-h-[70vh] max-w-full rounded-md object-contain shadow-sm"
           />
         </div>
       </div>

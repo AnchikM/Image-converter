@@ -57,7 +57,7 @@ export function Header({
   };
 
   return (
-    <header className="mx-auto flex w-full max-w-6xl items-center justify-end gap-2 px-4 pt-3.5 pb-1 sm:px-6 lg:px-8">
+    <header className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-end gap-2 px-4 pt-3.5 pb-1 sm:px-6 lg:px-8">
       <div ref={dropdownRef} className="relative">
         <button
           type="button"
@@ -81,7 +81,7 @@ export function Header({
           <ul
             role="listbox"
             aria-label={t.controls.languageLabel}
-            className="anchikm-surface-solid absolute end-0 z-50 mt-1.5 max-h-80 w-52 overflow-y-auto rounded-2xl border border-indigo-300/80 p-1.5 backdrop-blur-md dark:border-indigo-300/30"
+            className="anchikm-surface-solid absolute end-0 z-50 mt-1.5 max-h-80 w-52 max-w-[calc(100vw-2rem)] overflow-y-auto rounded-2xl border border-indigo-300/80 p-1.5 backdrop-blur-md dark:border-indigo-300/30"
           >
             {SUPPORTED_LANGUAGES.map((lang) => {
               const isSelected = lang.code === language;
