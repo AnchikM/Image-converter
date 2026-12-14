@@ -14,6 +14,7 @@ export type AnalyticsEventName =
   | 'image_downloaded'
   | 'zip_downloaded'
   | 'smart_reader_banner_click'
+  | 'story_styler_banner_click'
   | 'smart_dream_diary_banner_click';
 
 /**

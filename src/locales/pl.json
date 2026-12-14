@@ -4,7 +4,7 @@
     "description": "Prywatny konwerter obrazów online. Konwertuj do WebP, PNG, JPG, GIF, PDF, SVG, AVIF, ICO, BMP i TIFF oraz zmieniaj rozmiar lokalnie w przeglądarce."
   },
   "hero": {
-    "tagline": "Zmieniaj rozmiar. Konwertuj. Upraszczaj.",
+    "tagline": "Zmieniaj rozmiar · Konwertuj · Upraszczaj",
     "description": "Masowa zmiana rozmiaru i konwersja obrazów. Szybko, prosto i w pełni prywatnie."
   },
   "controls": {
@@ -160,6 +160,7 @@
   "promo": {
     "sectionTitle": "INNE PROJEKTY",
     "smartReaderDescription": "Ucz się języków obcych, czytając ulubione książki. Tłumaczenie, transkrypcja fonetyczna i wymowa jednym kliknięciem.",
+    "storyStylerDescription": "Zamień tekst w stylowe slajdy do Stories, postów i karuzel. Automatyczny podział na karty i spójny wygląd.",
     "smartDreamDiaryDescription": "Odkryj świat snów i intuicji. Osobisty dziennik snów, kalendarz księżycowy, wróżby i wiele więcej — wszystko na jednej stronie."
   },
   "consent": {

@@ -4,7 +4,7 @@
     "description": "Conversor e redimensionador de imagens em lote gratuito e privado. Converta para WebP, PNG, JPG, GIF, PDF, SVG, AVIF, ICO, BMP e TIFF no navegador."
   },
   "hero": {
-    "tagline": "Redimensione. Converta. Simplifique.",
+    "tagline": "Redimensione · Converta · Simplifique",
     "description": "Redimensione e converta várias imagens de uma só vez. Rápido, simples e totalmente privado."
   },
   "controls": {
@@ -160,6 +160,7 @@
   "promo": {
     "sectionTitle": "OUTROS PROJETOS",
     "smartReaderDescription": "Aprenda idiomas estrangeiros lendo seus livros favoritos. Tradução, transcrição fonética e áudio de pronúncia em um toque.",
+    "storyStylerDescription": "Transforme textos em slides estilosos para Stories, posts e carrosséis. Divisão automática e visual uniforme.",
     "smartDreamDiaryDescription": "Explore o mundo dos sonhos e da intuição. Um diário pessoal de sonhos, calendário lunar, ferramentas de adivinhação e muito mais — tudo em um só site."
   },
   "consent": {

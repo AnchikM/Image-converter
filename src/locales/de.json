@@ -4,7 +4,7 @@
     "description": "Privater Stapel-Bildkonverter und Größenänderer. Bilder lokal im Browser in WebP, PNG, JPG, GIF, PDF, SVG, AVIF, ICO, BMP und TIFF umwandeln."
   },
   "hero": {
-    "tagline": "Skalieren. Konvertieren. Vereinfachen.",
+    "tagline": "Skalieren · Konvertieren · Vereinfachen",
     "description": "Mehrere Bilder gleichzeitig skalieren und konvertieren. Schnell, einfach und vollkommen privat."
   },
   "controls": {
@@ -160,6 +160,7 @@
   "promo": {
     "sectionTitle": "WEITERE PROJEKTE",
     "smartReaderDescription": "Lernen Sie Fremdsprachen beim Lesen Ihrer Lieblingsbücher. Übersetzung, Lautschrift und Audio-Aussprache mit einem Tipp.",
+    "storyStylerDescription": "Verwandle Text in stilvolle Slides für Stories, Posts und Karussells. Automatische Aufteilung und einheitliches Design.",
     "smartDreamDiaryDescription": "Entdecke die Welt der Träume und Intuition. Ein persönliches Traumtagebuch, Mondkalender, Orakel-Tools und vieles mehr — alles auf einer Website."
   },
   "consent": {

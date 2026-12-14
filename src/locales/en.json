@@ -4,7 +4,7 @@
     "description": "Free private batch image converter, resizer, and optimizer. Convert images to WebP, PNG, JPG, GIF, PDF, SVG, AVIF, ICO, BMP, and TIFF locally in your browser."
   },
   "hero": {
-    "tagline": "Resize. Convert. Simplify.",
+    "tagline": "Resize · Convert · Simplify",
     "description": "Resize and convert multiple images at once. Fast, simple, and completely private."
   },
   "controls": {
@@ -160,6 +160,7 @@
   "promo": {
     "sectionTitle": "OTHER PROJECTS",
     "smartReaderDescription": "Learn foreign languages by reading your favorite books. Translation, phonetic transcription, and pronunciation audio in one tap.",
+    "storyStylerDescription": "Turn text into stylish slides for Stories, posts, and carousels. Auto-split into cards with custom design in one unified style.",
     "smartDreamDiaryDescription": "Explore the world of dreams and intuition. A personal dream journal, lunar calendar, divination tools, and much more — all on one website."
   },
   "consent": {

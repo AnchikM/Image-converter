@@ -4,7 +4,7 @@
     "description": "Ücretsiz ve gizli toplu görsel dönüştürücü ve boyutlandırıcı. WebP, PNG, JPG, GIF, PDF, SVG, AVIF, ICO, BMP ve TIFF formatlarına tarayıcınızda dönüştürün."
   },
   "hero": {
-    "tagline": "Yeniden Boyutlandır. Dönüştür. Sadeleştir.",
+    "tagline": "Yeniden Boyutlandır · Dönüştür · Sadeleştir",
     "description": "Birden fazla görseli tek seferde yeniden boyutlandırın ve dönüştürün. Hızlı, basit ve tamamen gizli."
   },
   "controls": {
@@ -160,6 +160,7 @@
   "promo": {
     "sectionTitle": "DİĞER PROJELER",
     "smartReaderDescription": "En sevdiğiniz kitapları okuyarak yabancı dil öğrenin. Tek dokunuşla çeviri, fonetik transkripsiyon ve telaffuz sesi.",
+    "storyStylerDescription": "Metinleri Hikayeler, gönderiler ve karuseller için şık slaytlara dönüştürün. Otomatik bölme ve tutarlı tasarım.",
     "smartDreamDiaryDescription": "Rüyaların ve sezginin dünyasını keşfedin. Kişisel rüya günlüğü, ay takvimi, fal araçları ve çok daha fazlası — hepsi tek bir web sitesinde."
   },
   "consent": {

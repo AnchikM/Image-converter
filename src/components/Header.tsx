@@ -57,7 +57,7 @@ export function Header({
   };
 
   return (
-    <header className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-end gap-2 px-4 pt-3.5 pb-1 sm:px-6 lg:px-8">
+    <header className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-end gap-2 px-4 pt-4 pb-2 sm:px-6 sm:pt-5 lg:px-8">
       <div ref={dropdownRef} className="relative">
         <button
           type="button"

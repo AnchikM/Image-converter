@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { Fragment, useCallback, useEffect, useRef, useState } from 'react';
 import { ShieldCheck } from 'lucide-react';
 import { Header } from './components/Header';
 import { ImagePreviewModal } from './components/ImagePreviewModal';
@@ -477,11 +477,19 @@ export default function App() {
     });
   }, []);
 
+  const handleStoryStylerBannerClick = useCallback(() => {
+    trackAnalyticsEvent('story_styler_banner_click', {
+      destination: 'anchikm-story-styler',
+    });
+  }, []);
+
   const handleSmartDreamDiaryBannerClick = useCallback(() => {
     trackAnalyticsEvent('smart_dream_diary_banner_click', {
       destination: 'anchikm-smart-dream-diary',
     });
   }, []);
+
+  const taglineParts = t.hero.tagline.split(' · ');
 
   return (
     <div
@@ -496,16 +504,25 @@ export default function App() {
         onChangeLanguage={handleChangeLanguage}
       />
 
-      <main className="mx-auto w-full max-w-6xl flex-1 px-3.5 pt-2 pb-6 sm:px-6 lg:px-8">
+      <main className="mx-auto w-full max-w-6xl flex-1 px-3.5 pt-4 pb-6 sm:px-6 sm:pt-6 lg:px-8">
         {/* Centered Brand Hero */}
-        <div className="mx-auto mb-5 max-w-2xl text-center">
-          <h1 className="anchikm-title-gradient pb-1 text-[1.7rem] leading-[1.24] font-bold tracking-tight text-balance sm:text-4xl sm:leading-[1.22]">
+        <div className="mx-auto mb-8 max-w-2xl text-center sm:mb-9">
+          <h1 className="anchikm-title-gradient text-[1.75rem] leading-[1.22] font-extrabold tracking-tight text-balance sm:text-[2.375rem] sm:leading-[1.18]">
             AnchikM Image Converter
           </h1>
-          <p className="mt-1 text-[15px] font-semibold tracking-tight text-slate-900 sm:text-lg dark:text-white">
-            {t.hero.tagline}
+          <p className="mt-1.5 text-[13px] font-semibold tracking-tight text-slate-900 sm:text-base dark:text-white">
+            {taglineParts.map((part, index) => (
+              <Fragment key={`${index}-${part}`}>
+                {index > 0 && (
+                  <span aria-hidden="true" className="mx-1.5 opacity-60">
+                    ·
+                  </span>
+                )}
+                <span>{part}</span>
+              </Fragment>
+            ))}
           </p>
-          <p className="mt-1 text-xs text-slate-600 sm:text-sm dark:text-indigo-100/75">
+          <p className="mt-3.5 text-xs leading-relaxed text-slate-600 sm:mt-4 sm:text-sm dark:text-indigo-100/75">
             {t.hero.description}
           </p>
         </div>
@@ -590,6 +607,7 @@ export default function App() {
         <PromoBanner
           t={t}
           onSmartReaderClick={handleSmartReaderBannerClick}
+          onStoryStylerClick={handleStoryStylerBannerClick}
           onSmartDreamDiaryClick={handleSmartDreamDiaryBannerClick}
         />
       </main>
