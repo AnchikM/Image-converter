@@ -3,6 +3,7 @@ declare global {
     dataLayer?: Array<Record<string, unknown> | unknown[]>;
     gtag?: (...args: unknown[]) => void;
     __anchikmGtmInit?: boolean;
+    __anchikmAppMounted?: () => void;
   }
 }
 

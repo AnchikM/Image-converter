@@ -95,7 +95,7 @@ export function PromoBanner({
         </a>
 
         <a
-          href="https://anchikm-smart-dream-diary.ai.studio"
+          href="https://anchikm-dream-diary.ai.studio"
           target="_blank"
           rel="noopener noreferrer"
           onClick={onSmartDreamDiaryClick}
@@ -105,7 +105,7 @@ export function PromoBanner({
             <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-indigo-300/75 bg-[#0e1535] shadow-2xs transition-colors group-hover:border-sky-400 dark:border-indigo-400/35 dark:group-hover:border-sky-300/60">
               <img
                 src="/assets/smart-dream-diary-icon.webp"
-                alt="AnchikM Smart Dream Diary"
+                alt="AnchikM Dream Diary"
                 width={40}
                 height={40}
                 loading="lazy"
@@ -115,7 +115,7 @@ export function PromoBanner({
 
             <div className="min-w-0">
               <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
-                AnchikM Smart Dream Diary
+                AnchikM Dream Diary
               </h3>
               <p className="mt-0.5 text-xs leading-relaxed text-slate-600 dark:text-indigo-100/75">
                 {t.promo.smartDreamDiaryDescription}

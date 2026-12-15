@@ -155,6 +155,182 @@
         f.parentNode.insertBefore(j,f);
       })(window,document,'script','dataLayer','GTM-5Q8K3P58');
     </script>
+    <!-- Pre-paint theme sync & Startup Preloader Styles -->
+    <script>
+      (function () {
+        try {
+          var theme = window.localStorage.getItem('anchikm-theme');
+          if (theme !== 'light') {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+    <style>
+      #anchikm-preloader {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        background-color: #e3ecfe;
+        background-image:
+          radial-gradient(36rem circle at 10% 10%, rgba(167, 139, 250, 0.44) 0%, rgba(167, 139, 250, 0.16) 42%, transparent 72%),
+          radial-gradient(34rem circle at 88% 12%, rgba(56, 189, 248, 0.38) 0%, rgba(56, 189, 248, 0.14) 42%, transparent 72%),
+          radial-gradient(28rem circle at 50% 28%, rgba(244, 114, 182, 0.19) 0%, rgba(244, 114, 182, 0.06) 46%, transparent 74%),
+          linear-gradient(150deg, #ecf0ff 0%, #e1edfe 48%, #e4f4ff 100%);
+        transition: opacity 280ms ease, visibility 280ms ease;
+      }
+
+      html.dark #anchikm-preloader {
+        background-color: #060919;
+        background-image:
+          radial-gradient(38rem circle at 11% 11%, rgba(139, 92, 246, 0.34) 0%, rgba(139, 92, 246, 0.13) 42%, transparent 72%),
+          radial-gradient(36rem circle at 88% 13%, rgba(56, 189, 248, 0.30) 0%, rgba(56, 189, 248, 0.11) 42%, transparent 72%),
+          radial-gradient(30rem circle at 50% 29%, rgba(232, 121, 249, 0.18) 0%, rgba(217, 70, 239, 0.06) 45%, transparent 74%),
+          linear-gradient(155deg, #060919 0%, #0b112c 48%, #07152b 100%);
+      }
+
+      #anchikm-preloader.is-done {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+
+      .anchikm-preloader-card {
+        width: 100%;
+        max-width: 340px;
+        text-align: center;
+      }
+
+      .anchikm-preloader-eyebrow {
+        margin: 0 0 6px;
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: rgba(79, 70, 229, 0.8);
+      }
+
+      html.dark .anchikm-preloader-eyebrow {
+        color: rgba(165, 180, 252, 0.78);
+      }
+
+      .anchikm-preloader-title {
+        margin: 0 0 22px;
+        display: inline-block;
+        padding-bottom: 0.12em;
+        font-family: "Manrope", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font-size: clamp(1.75rem, 5vw, 2.25rem);
+        font-weight: 800;
+        line-height: 1.2;
+        letter-spacing: -0.025em;
+        background-image: linear-gradient(105deg, #6d28d9 0%, #7c3aed 26%, #2563eb 64%, #0284c7 86%, #0891b2 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      html.dark .anchikm-preloader-title {
+        background-image: linear-gradient(105deg, #a855f7 0%, #8b5cf6 26%, #4f86ff 58%, #0ea5e9 84%, #38bdf8 100%);
+      }
+
+      .anchikm-preloader-track {
+        position: relative;
+        width: 100%;
+        height: 9px;
+        overflow: hidden;
+        border-radius: 9999px;
+        border: 1px solid rgba(129, 140, 248, 0.36);
+        background: rgba(255, 255, 255, 0.88);
+        box-shadow: inset 0 1px 2px rgba(79, 70, 229, 0.08);
+      }
+
+      html.dark .anchikm-preloader-track {
+        border-color: rgba(129, 140, 248, 0.28);
+        background: rgba(20, 27, 62, 0.88);
+        box-shadow: inset 0 1px 3px rgba(3, 6, 20, 0.55);
+      }
+
+      .anchikm-preloader-fill {
+        position: relative;
+        height: 100%;
+        width: 0%;
+        border-radius: 9999px;
+        background-image: linear-gradient(90deg, #6d28d9 0%, #7c3aed 28%, #4f46e5 56%, #0284c7 84%, #0ea5e9 100%);
+        box-shadow: 0 0 14px rgba(79, 70, 229, 0.42), 0 0 8px rgba(14, 165, 233, 0.36);
+        will-change: width;
+      }
+
+      html.dark .anchikm-preloader-fill {
+        background-image: linear-gradient(90deg, #8b5cf6 0%, #7c3aed 26%, #4f86ff 58%, #0ea5e9 84%, #38bdf8 100%);
+        box-shadow: 0 0 18px rgba(56, 189, 248, 0.50), 0 0 10px rgba(139, 92, 246, 0.45);
+      }
+
+      .anchikm-preloader-fill::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.38) 50%, transparent 100%);
+        transform: translateX(-100%);
+        animation: anchikm-shimmer 1.15s infinite ease-in-out;
+      }
+
+      @keyframes anchikm-shimmer {
+        0% {
+          transform: translateX(-100%);
+        }
+        100% {
+          transform: translateX(100%);
+        }
+      }
+
+      .anchikm-preloader-meta {
+        margin-top: 11px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font-size: 12px;
+        font-weight: 500;
+        color: #475569;
+      }
+
+      html.dark .anchikm-preloader-meta {
+        color: rgba(224, 231, 255, 0.78);
+      }
+
+      .anchikm-preloader-percent {
+        font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 12px;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+        color: #4f46e5;
+      }
+
+      html.dark .anchikm-preloader-percent {
+        color: #7dd3fc;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .anchikm-preloader-fill::after {
+          animation: none;
+        }
+      }
+    </style>
+    <noscript>
+      <style>
+        #anchikm-preloader {
+          display: none !important;
+        }
+      </style>
+    </noscript>
   </head>
   <body class="bg-[#e3ecfe] text-[#0f172a] antialiased dark:bg-[#060919] dark:text-slate-100">
     <noscript>
@@ -165,6 +341,92 @@
         style="display:none;visibility:hidden"
       ></iframe>
     </noscript>
+    <div id="anchikm-preloader" role="status" aria-live="polite" aria-label="Loading AnchikM Image Converter">
+      <div class="anchikm-preloader-card">
+        <p class="anchikm-preloader-eyebrow">AnchikM</p>
+        <div class="anchikm-preloader-title">Image Converter</div>
+        <div class="anchikm-preloader-track">
+          <div id="anchikm-preloader-fill" class="anchikm-preloader-fill"></div>
+        </div>
+        <div class="anchikm-preloader-meta">
+          <span>Loading</span>
+          <span id="anchikm-preloader-percent" class="anchikm-preloader-percent">0%</span>
+        </div>
+      </div>
+    </div>
+    <script>
+      (function () {
+        var overlay = document.getElementById('anchikm-preloader');
+        var fill = document.getElementById('anchikm-preloader-fill');
+        var percentEl = document.getElementById('anchikm-preloader-percent');
+        if (!overlay || !fill || !percentEl) return;
+
+        var startTime = performance.now();
+        var minVisibleMs = 680;
+        var current = 0;
+        var target = 42;
+        var appReady = false;
+        var done = false;
+
+        document.addEventListener('DOMContentLoaded', function () {
+          if (!appReady && target < 76) target = 76;
+        });
+
+        window.__anchikmAppMounted = function () {
+          appReady = true;
+          target = 100;
+        };
+
+        var safetyTimer = window.setTimeout(function () {
+          appReady = true;
+          target = 100;
+        }, 4000);
+
+        function finishOverlay() {
+          if (done) return;
+          done = true;
+          window.clearTimeout(safetyTimer);
+          fill.style.width = '100%';
+          percentEl.textContent = '100%';
+          window.setTimeout(function () {
+            overlay.classList.add('is-done');
+            window.setTimeout(function () {
+              if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
+            }, 300);
+          }, 110);
+        }
+
+        function tick(now) {
+          if (done) return;
+          var elapsed = now - startTime;
+
+          if (!appReady) {
+            var naturalCap = Math.min(88, 22 + (elapsed / 700) * 66);
+            if (naturalCap > target) target = naturalCap;
+            current += (target - current) * 0.14;
+          } else {
+            var timeGate = Math.min(1, elapsed / minVisibleMs);
+            var readyTarget = Math.max(target, 70 + timeGate * 30);
+            if (elapsed >= minVisibleMs) {
+              current += (100 - current) * 0.24;
+              if (current >= 99.4) {
+                finishOverlay();
+                return;
+              }
+            } else {
+              current += (Math.min(96, readyTarget) - current) * 0.18;
+            }
+          }
+
+          var display = Math.min(100, Math.max(0, Math.round(current)));
+          fill.style.width = current.toFixed(1) + '%';
+          percentEl.textContent = display + '%';
+          window.requestAnimationFrame(tick);
+        }
+
+        window.requestAnimationFrame(tick);
+      })();
+    </script>
     <div id="root">
       <main style="max-width:720px;margin:48px auto;padding:0 16px;font-family:sans-serif;">
         <h1>AnchikM Image Converter</h1>

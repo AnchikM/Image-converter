@@ -104,6 +104,10 @@ export default function App() {
   );
 
   useEffect(() => {
+    window.__anchikmAppMounted?.();
+  }, []);
+
+  useEffect(() => {
     const root = document.documentElement;
     if (theme === 'dark') {
       root.classList.add('dark');
@@ -485,7 +489,7 @@ export default function App() {
 
   const handleSmartDreamDiaryBannerClick = useCallback(() => {
     trackAnalyticsEvent('smart_dream_diary_banner_click', {
-      destination: 'anchikm-smart-dream-diary',
+      destination: 'anchikm-dream-diary',
     });
   }, []);
 
