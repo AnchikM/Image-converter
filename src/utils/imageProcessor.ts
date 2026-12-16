@@ -1,4 +1,3 @@
-import JSZip from 'jszip';
 import type {
   BatchRenameConfig,
   BatchTransformConfig,
@@ -870,6 +869,7 @@ export async function createZipFromConvertedImages(
   items: ConvertedImageItem[],
   groupByVersionFolders = false
 ): Promise<Blob> {
+  const { default: JSZip } = await import('jszip');
   const zip = new JSZip();
   const successfulItems = items.filter((item) => item.status === 'success');
 
