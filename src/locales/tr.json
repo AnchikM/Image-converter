@@ -129,6 +129,7 @@
     "queuedCount": "{{count}} sırada",
     "processingBatch": "Toplu işlem sürüyor...",
     "reconvertHint": "Yukarıdaki ayarları değiştirip yeniden yüklemeden tekrar dönüştürebilirsiniz.",
+    "outdatedResultsWarning": "Ayarlar değişti. Son değişiklikleri uygulamak için lütfen görsellerinizi tekrar dönüştürün.",
     "copiesNoPresetsHint": "Burada ek kopyalar için seçmek üzere yukarıdan ön ayar kaydedin.",
     "targetSizeUnitLabel": "Birim"
   },

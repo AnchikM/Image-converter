@@ -129,6 +129,7 @@
     "queuedCount": "{{count}} na fila",
     "processingBatch": "Processando lote...",
     "reconvertHint": "Altere qualquer configuração acima e reconverta sem reenviar os arquivos.",
+    "outdatedResultsWarning": "As configurações foram alteradas. Reconverta suas imagens para aplicar as alterações mais recentes.",
     "copiesNoPresetsHint": "Salve predefinições acima para selecioná-las aqui para cada cópia.",
     "targetSizeUnitLabel": "Unidade"
   },

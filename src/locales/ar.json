@@ -129,6 +129,7 @@
     "queuedCount": "{{count}} بالانتظار",
     "processingBatch": "جارٍ معالجة الدفعة...",
     "reconvertHint": "عدّل أي إعداد أعلاه وأعد التحويل دون إعادة رفع الملفات.",
+    "outdatedResultsWarning": "تم تغيير الإعدادات. يُرجى إعادة تحويل الصور لتطبيق أحدث التغييرات.",
     "copiesNoPresetsHint": "احفظ إعدادات مسبقة من الأعلى لاختيارها هنا لكل نسخة.",
     "targetSizeUnitLabel": "الوحدة"
   },

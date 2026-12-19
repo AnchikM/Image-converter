@@ -129,6 +129,7 @@
     "queuedCount": "W kolejce: {{count}}",
     "processingBatch": "Przetwarzanie partii...",
     "reconvertHint": "Zmień ustawienia powyżej i uruchom konwersję ponownie bez ponownego dodawania plików.",
+    "outdatedResultsWarning": "Ustawienia zostały zmienione. Konwertuj obrazy ponownie, aby zastosować najnowsze zmiany.",
     "copiesNoPresetsHint": "Zapisz presety powyżej, aby wybierać je tutaj dla kolejnych kopii.",
     "targetSizeUnitLabel": "Jednostka"
   },

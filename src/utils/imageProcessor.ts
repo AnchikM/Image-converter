@@ -965,3 +965,21 @@ export function revokeConvertedItemUrls(items: ConvertedImageItem[]): void {
     }
   }
 }
+
+export function partitionConvertedBySourceId(
+  items: ConvertedImageItem[],
+  sourceId: string
+): { remaining: ConvertedImageItem[]; removed: ConvertedImageItem[] } {
+  const remaining: ConvertedImageItem[] = [];
+  const removed: ConvertedImageItem[] = [];
+
+  for (const item of items) {
+    if (item.sourceId === sourceId) {
+      removed.push(item);
+    } else {
+      remaining.push(item);
+    }
+  }
+
+  return { remaining, removed };
+}

@@ -129,6 +129,7 @@
     "queuedCount": "{{count}} in coda",
     "processingBatch": "Elaborazione batch...",
     "reconvertHint": "Modifica le impostazioni sopra e riconverti senza ricaricare i file.",
+    "outdatedResultsWarning": "Le impostazioni sono cambiate. Riconverti le immagini per applicare le ultime modifiche.",
     "copiesNoPresetsHint": "Salva i preset qui sopra per sceglierli per ogni copia.",
     "targetSizeUnitLabel": "Unità"
   },

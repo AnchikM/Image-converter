@@ -494,6 +494,77 @@ export function getActiveOutputVersions(
   ];
 }
 
+export function getConversionSignature(
+  settings: ConversionSettings,
+  userPresets: UserPreset[] = [],
+  activePresetName?: string | null
+): string {
+  const versions = getActiveOutputVersions(
+    settings,
+    userPresets,
+    activePresetName,
+    'Original Size'
+  );
+  const hasMultipleVersions = versions.length > 1;
+
+  const normalizedVersions = versions.map((ver) => {
+    const isOriginal = ver.sizingMode === 'original';
+    const parsedW = isOriginal ? null : parseDimensionInput(ver.widthInput);
+    const parsedH = isOriginal ? null : parseDimensionInput(ver.heightInput);
+    const supportsQuality = formatSupportsQuality(ver.outputFormat);
+    const supportsTargetSize = formatSupportsTargetSize(ver.outputFormat);
+    const optMode = supportsQuality ? ver.optimizationMode : 'quality';
+    const usesResizeMode =
+      (parsedW !== null && parsedH !== null) ||
+      (ver.outputFormat === 'ico' && ver.icoSizes.length > 0);
+
+    return {
+      name: hasMultipleVersions ? ver.name.trim() : '',
+      sizingMode: ver.sizingMode,
+      width: parsedW,
+      height: parsedH,
+      resizeMode: usesResizeMode ? ver.resizeMode : 'fit',
+      outputFormat: ver.outputFormat,
+      optimizationMode: optMode,
+      quality: supportsQuality && optMode === 'quality' ? ver.quality : null,
+      targetSizeValue:
+        supportsTargetSize && optMode === 'targetSize' ? ver.targetSizeValue.trim() : '',
+      targetSizeUnit:
+        supportsTargetSize && optMode === 'targetSize' ? ver.targetSizeUnit : 'KB',
+      icoSizes:
+        ver.outputFormat === 'ico'
+          ? [...new Set(ver.icoSizes.filter((s) => Number.isFinite(s) && s >= 16 && s <= 256))].sort(
+              (a, b) => a - b
+            )
+          : [],
+    };
+  });
+
+  const normalizedRename = !settings.rename.enabled
+    ? { enabled: false }
+    : {
+        enabled: true,
+        keepOriginalName: settings.rename.keepOriginalName,
+        prefix: settings.rename.prefix,
+        suffix: settings.rename.suffix,
+        sequentialNumbering: settings.rename.sequentialNumbering,
+        startNumber: settings.rename.sequentialNumbering ? settings.rename.startNumber : 1,
+        padding: settings.rename.sequentialNumbering ? settings.rename.padding : 3,
+      };
+
+  const normalizedTransform = {
+    rotate: settings.transform.rotate,
+    flipHorizontal: settings.transform.flipHorizontal,
+    flipVertical: settings.transform.flipVertical,
+  };
+
+  return JSON.stringify({
+    versions: normalizedVersions,
+    rename: normalizedRename,
+    transform: normalizedTransform,
+  });
+}
+
 export function formatBytes(bytes: number): string {
   if (!Number.isFinite(bytes) || bytes < 0) return '0 B';
   if (bytes < 1024) return `${bytes} B`;

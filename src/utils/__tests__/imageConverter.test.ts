@@ -8,11 +8,19 @@ import {
   createDefaultSettings,
   deduplicateOutputFilename,
   getActiveOutputVersions,
+  getConversionSignature,
   getTransformedDimensions,
   parseDimensionInput,
   sanitizeFolderName,
 } from '../imageGeometry.ts';
-import { findBestQualityBlob, runBatchConversion } from '../imageProcessor.ts';
+import {
+  createZipFromConvertedImages,
+  findBestQualityBlob,
+  partitionConvertedBySourceId,
+  runBatchConversion,
+} from '../imageProcessor.ts';
+import type { ConvertedImageItem } from '../../types/converter.ts';
+import JSZip from 'jszip';
 import { sanitizeConversionSettings } from '../presetsStorage.ts';
 import { encodeRgbaToBmpBytes } from '../encoders/bmpEncoder.ts';
 import { encodeRgbaToTiffBytes } from '../encoders/tiffEncoder.ts';
@@ -283,4 +291,141 @@ test('getActiveOutputVersions: resolves preset-linked extra copies and Original 
   assert.equal(versions[1].outputFormat, 'png');
   assert.equal(versions[2].sizingMode, 'original');
   assert.equal(versions[2].name, 'Original Size');
+});
+
+test('getConversionSignature: detects setting changes and matches again when restored', () => {
+  const base = createDefaultSettings();
+  const baseSig = getConversionSignature(base);
+
+  const changedFormat = { ...base, outputFormat: 'png' as const };
+  assert.notEqual(getConversionSignature(changedFormat), baseSig);
+  // Restoring format (even if inactive quality was untouched or changed via non-quality format) restores signature
+  assert.equal(getConversionSignature({ ...changedFormat, outputFormat: 'webp' }), baseSig);
+
+  const changedDims = { ...base, widthInput: '800' };
+  assert.notEqual(getConversionSignature(changedDims), baseSig);
+  assert.equal(getConversionSignature({ ...changedDims, widthInput: '' }), baseSig);
+
+  const changedQuality = { ...base, quality: 72 };
+  assert.notEqual(getConversionSignature(changedQuality), baseSig);
+  assert.equal(getConversionSignature({ ...changedQuality, quality: 100 }), baseSig);
+
+  const changedTargetSize = {
+    ...base,
+    optimizationMode: 'targetSize' as const,
+    targetSizeValue: '200',
+  };
+  assert.notEqual(getConversionSignature(changedTargetSize), baseSig);
+  assert.equal(
+    getConversionSignature({
+      ...changedTargetSize,
+      optimizationMode: 'quality',
+      targetSizeValue: '999',
+    }),
+    baseSig
+  );
+
+  const changedRename = {
+    ...base,
+    rename: { ...base.rename, enabled: true, prefix: 'web_' },
+  };
+  assert.notEqual(getConversionSignature(changedRename), baseSig);
+  assert.equal(
+    getConversionSignature({
+      ...changedRename,
+      rename: { ...changedRename.rename, enabled: false },
+    }),
+    baseSig
+  );
+
+  const changedTransform = {
+    ...base,
+    transform: { ...base.transform, rotate: 90 as const },
+  };
+  assert.notEqual(getConversionSignature(changedTransform), baseSig);
+  assert.equal(
+    getConversionSignature({
+      ...changedTransform,
+      transform: { ...changedTransform.transform, rotate: 0 },
+    }),
+    baseSig
+  );
+
+  const withCopy = {
+    ...base,
+    multipleVersionsEnabled: true,
+    extraVersions: [
+      {
+        ...base,
+        id: 'copy-a',
+        name: 'Mobile',
+        widthInput: '640',
+      },
+    ],
+  };
+  assert.notEqual(getConversionSignature(withCopy), baseSig);
+  // Deleting and re-adding identical copy with a new UUID still matches
+  const recreatedCopy = {
+    ...base,
+    multipleVersionsEnabled: true,
+    extraVersions: [
+      {
+        ...base,
+        id: 'copy-b',
+        name: 'Mobile',
+        widthInput: '640',
+      },
+    ],
+  };
+  assert.equal(getConversionSignature(recreatedCopy), getConversionSignature(withCopy));
+});
+
+test('partitionConvertedBySourceId and createZipFromConvertedImages: removes only matching sourceId across duplicate filenames and copies', async () => {
+  const makeItem = (
+    id: string,
+    sourceId: string,
+    versionId: string,
+    versionName: string,
+    outputName: string
+  ): ConvertedImageItem => ({
+    id,
+    sourceId,
+    versionId,
+    versionName,
+    outputName,
+    outputFormat: 'webp',
+    outputWidth: 100,
+    outputHeight: 100,
+    originalSize: 200,
+    finalSize: 100,
+    blob: new Blob([id], { type: 'image/webp' }),
+    previewUrl: '',
+    thumbnailUrl: '',
+    status: 'success',
+  });
+
+  // Two distinct uploaded images with identical filename "photo.png" and 2 output versions each
+  const allConverted: ConvertedImageItem[] = [
+    makeItem('c1', 'source-1', 'primary', 'Main', 'photo.webp'),
+    makeItem('c2', 'source-1', 'copy-2', 'Thumb', 'photo.webp'),
+    makeItem('c3', 'source-2', 'primary', 'Main', 'photo (1).webp'),
+    makeItem('c4', 'source-2', 'copy-2', 'Thumb', 'photo (1).webp'),
+  ];
+
+  const { remaining, removed } = partitionConvertedBySourceId(allConverted, 'source-1');
+  assert.equal(removed.length, 2);
+  assert.deepEqual(
+    removed.map((r) => r.id),
+    ['c1', 'c2']
+  );
+  assert.equal(remaining.length, 2);
+  assert.deepEqual(
+    remaining.map((r) => r.id),
+    ['c3', 'c4']
+  );
+
+  const zipBlob = await createZipFromConvertedImages(remaining, true);
+  const loadedZip = await JSZip.loadAsync(await zipBlob.arrayBuffer());
+  const fileEntries = Object.keys(loadedZip.files).filter((k) => !loadedZip.files[k].dir);
+  assert.deepEqual(fileEntries.sort(), ['main/photo (1).webp', 'thumb/photo (1).webp']);
 });

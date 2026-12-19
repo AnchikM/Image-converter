@@ -66,7 +66,7 @@ export function ResultsSection({
     ) {
       setActiveVersionTab('all');
     }
-  }, [activeVersionTab, results.length]);
+  }, [activeVersionTab, results]);
 
   if (results.length === 0) {
     return null;

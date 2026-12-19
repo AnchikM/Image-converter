@@ -129,6 +129,7 @@
     "queuedCount": "已添加 {{count}} 项",
     "processingBatch": "正在批量处理...",
     "reconvertHint": "调整上方任意设置后可直接重新转换，无需重新上传。",
+    "outdatedResultsWarning": "设置已更改。请重新转换图片以应用最新更改。",
     "copiesNoPresetsHint": "先在上方保存预设，即可在此直接选择预设生成多份副本。",
     "targetSizeUnitLabel": "单位"
   },

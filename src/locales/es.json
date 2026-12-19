@@ -129,6 +129,7 @@
     "queuedCount": "{{count}} en cola",
     "processingBatch": "Procesando lote...",
     "reconvertHint": "Cambia cualquier ajuste arriba y vuelve a convertir sin subir de nuevo.",
+    "outdatedResultsWarning": "La configuración ha cambiado. Vuelve a convertir tus imágenes para aplicar los últimos cambios.",
     "copiesNoPresetsHint": "Guarda preajustes arriba para elegirlos aquí en cada copia.",
     "targetSizeUnitLabel": "Unidad"
   },

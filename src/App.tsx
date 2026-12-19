@@ -22,10 +22,15 @@ import type {
   UserPreset,
 } from './types/converter';
 import { trackAnalyticsEvent } from './utils/analytics';
-import { createDefaultSettings, getActiveOutputVersions } from './utils/imageGeometry';
+import {
+  createDefaultSettings,
+  getActiveOutputVersions,
+  getConversionSignature,
+} from './utils/imageGeometry';
 import {
   createZipFromConvertedImages,
   inspectUploadedFile,
+  partitionConvertedBySourceId,
   processImageBatch,
   revokeConvertedItemUrls,
   revokeUploadedItemUrls,
@@ -69,6 +74,23 @@ function updateMetaContent(selector: string, content: string): void {
   }
 }
 
+const OG_LOCALE_MAP: Record<LanguageCode, string> = {
+  en: 'en_US',
+  ru: 'ru_RU',
+  uk: 'uk_UA',
+  pl: 'pl_PL',
+  bn: 'bn_BD',
+  de: 'de_DE',
+  fr: 'fr_FR',
+  es: 'es_ES',
+  it: 'it_IT',
+  pt: 'pt_BR',
+  hi: 'hi_IN',
+  tr: 'tr_TR',
+  ar: 'ar_AR',
+  zh: 'zh_CN',
+};
+
 export default function App() {
   const [theme, setTheme] = useState<'light' | 'dark'>(getInitialTheme);
   const [language, setLanguage] = useState<LanguageCode>(getInitialLanguage);
@@ -81,6 +103,7 @@ export default function App() {
   const [isZipping, setIsZipping] = useState(false);
   const [uploadWarnings, setUploadWarnings] = useState<string[]>([]);
   const [previewItem, setPreviewItem] = useState<ConvertedImageItem | null>(null);
+  const [lastConvertedSignature, setLastConvertedSignature] = useState<string | null>(null);
   const [progress, setProgress] = useState<BatchProgress>({
     isProcessing: false,
     processed: 0,
@@ -101,6 +124,19 @@ export default function App() {
     : null;
   const isPresetModified = Boolean(
     activeUserPreset && !settingsEqual(settings, activeUserPreset.settings)
+  );
+  const activePresetName =
+    activeUserPreset && !isPresetModified ? activeUserPreset.name : null;
+  const currentSettingsSignature = getConversionSignature(
+    settings,
+    userPresets,
+    activePresetName
+  );
+  const hasOutdatedResults = Boolean(
+    !progress.isProcessing &&
+      convertedImages.length > 0 &&
+      lastConvertedSignature !== null &&
+      currentSettingsSignature !== lastConvertedSignature
   );
 
   useEffect(() => {
@@ -148,12 +184,15 @@ export default function App() {
       window.history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`);
     }
 
+    const canonicalHref = `${window.location.origin}${window.location.pathname}${
+      language === 'en' ? '' : `?lang=${language}`
+    }`;
     const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (canonical) {
-      canonical.href = `${window.location.origin}${window.location.pathname}${
-        language === 'en' ? '' : `?lang=${language}`
-      }`;
+      canonical.href = canonicalHref;
     }
+    updateMetaContent('meta[property="og:url"]', canonicalHref);
+    updateMetaContent('meta[property="og:locale"]', OG_LOCALE_MAP[language]);
   }, [language, direction]);
 
   useEffect(() => {
@@ -338,24 +377,38 @@ export default function App() {
   );
 
   const handleRemoveImage = useCallback((id: string) => {
-    setUploadedImages((prev) => {
-      const target = prev.find((item) => item.id === id);
-      if (target) {
-        revokeUploadedItemUrls([target]);
+    const targetUpload = uploadedRef.current.find((item) => item.id === id);
+    if (targetUpload) {
+      revokeUploadedItemUrls([targetUpload]);
+    }
+    const nextUploaded = uploadedRef.current.filter((item) => item.id !== id);
+    uploadedRef.current = nextUploaded;
+    setUploadedImages(nextUploaded);
+
+    const { remaining, removed } = partitionConvertedBySourceId(convertedRef.current, id);
+    if (removed.length > 0) {
+      revokeConvertedItemUrls(removed);
+      convertedRef.current = remaining;
+      setConvertedImages(remaining);
+      setPreviewItem((prev) => (prev?.sourceId === id ? null : prev));
+      if (remaining.length === 0) {
+        setLastConvertedSignature(null);
       }
-      return prev.filter((item) => item.id !== id);
-    });
+    }
   }, []);
 
   const handleDeleteResult = useCallback((id: string) => {
-    setConvertedImages((prev) => {
-      const target = prev.find((item) => item.id === id);
-      if (target) {
-        revokeConvertedItemUrls([target]);
-      }
-      return prev.filter((item) => item.id !== id);
-    });
+    const target = convertedRef.current.find((item) => item.id === id);
+    if (target) {
+      revokeConvertedItemUrls([target]);
+    }
+    const nextConverted = convertedRef.current.filter((item) => item.id !== id);
+    convertedRef.current = nextConverted;
+    setConvertedImages(nextConverted);
     setPreviewItem((prev) => (prev?.id === id ? null : prev));
+    if (nextConverted.length === 0) {
+      setLastConvertedSignature(null);
+    }
   }, []);
 
   const handleClearUploaded = useCallback(() => {
@@ -366,20 +419,23 @@ export default function App() {
 
   const handleClearConverted = useCallback(() => {
     revokeConvertedItemUrls(convertedRef.current);
+    convertedRef.current = [];
     setConvertedImages([]);
     setPreviewItem(null);
+    setLastConvertedSignature(null);
   }, []);
 
   const handleConvert = useCallback(async () => {
     if (uploadedRef.current.length === 0 || progress.isProcessing) return;
 
     revokeConvertedItemUrls(convertedRef.current);
+    convertedRef.current = [];
     setConvertedImages([]);
     setPreviewItem(null);
+    setLastConvertedSignature(null);
 
     const snapshot = [...uploadedRef.current];
-    const activePresetName =
-      activeUserPreset && !isPresetModified ? activeUserPreset.name : null;
+    const convertedSignature = getConversionSignature(settings, userPresets, activePresetName);
     const activeVersions = getActiveOutputVersions(
       settings,
       userPresets,
@@ -419,7 +475,11 @@ export default function App() {
         activePresetName,
         t.settings.presetOriginal
       );
+      convertedRef.current = results;
       setConvertedImages(results);
+      if (results.length > 0) {
+        setLastConvertedSignature(convertedSignature);
+      }
 
       const successCount = results.filter((r) => r.status === 'success').length;
       const errorCount = results.length - successCount;
@@ -439,8 +499,7 @@ export default function App() {
       });
     }
   }, [
-    activeUserPreset,
-    isPresetModified,
+    activePresetName,
     progress.isProcessing,
     settings,
     t.settings.gifAnimatedWarning,
@@ -555,6 +614,7 @@ export default function App() {
               userPresets={userPresets}
               uploadedImages={uploadedImages}
               hasResults={convertedImages.length > 0}
+              hasOutdatedResults={hasOutdatedResults}
               progress={progress}
               t={t}
               onChangeSettings={handleChangeSettings}

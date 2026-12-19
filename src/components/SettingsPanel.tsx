@@ -30,6 +30,7 @@ interface SettingsPanelProps {
   userPresets: UserPreset[];
   uploadedImages: UploadedImageItem[];
   hasResults: boolean;
+  hasOutdatedResults: boolean;
   progress: BatchProgress;
   t: TranslationSchema;
   onChangeSettings: (next: ConversionSettings) => void;
@@ -132,6 +133,7 @@ export function SettingsPanel({
   userPresets,
   uploadedImages,
   hasResults,
+  hasOutdatedResults,
   progress,
   t,
   onChangeSettings,
@@ -665,9 +667,23 @@ export function SettingsPanel({
         )}
 
         {!progress.isProcessing && hasResults && (
-          <p className="mt-2.5 text-[11px] text-slate-500 dark:text-indigo-100/65">
-            {t.settings.reconvertHint}
-          </p>
+          hasOutdatedResults ? (
+            <div
+              role="status"
+              aria-live="polite"
+              className="mt-2.5 flex min-h-[2rem] items-start gap-1.5 text-[11px] leading-snug font-medium text-amber-700 dark:text-amber-300"
+            >
+              <AlertTriangle
+                className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-600 dark:text-amber-400"
+                aria-hidden="true"
+              />
+              <span>{t.settings.outdatedResultsWarning}</span>
+            </div>
+          ) : (
+            <p className="mt-2.5 min-h-[2rem] text-[11px] leading-snug text-slate-500 dark:text-indigo-100/65">
+              {t.settings.reconvertHint}
+            </p>
+          )
         )}
       </div>
     </section>

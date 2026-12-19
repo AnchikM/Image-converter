@@ -129,6 +129,7 @@
     "queuedCount": "{{count}} en file",
     "processingBatch": "Traitement du lot...",
     "reconvertHint": "Modifiez un paramètre ci-dessus et relancez sans réimporter.",
+    "outdatedResultsWarning": "Les paramètres ont été modifiés. Veuillez reconvertir vos images pour appliquer les derniers changements.",
     "copiesNoPresetsHint": "Enregistrez des préréglages ci-dessus pour les choisir ici pour vos copies.",
     "targetSizeUnitLabel": "Unité"
   },

@@ -129,6 +129,7 @@
     "queuedCount": "{{count}} in Warteschlange",
     "processingBatch": "Stapel wird verarbeitet...",
     "reconvertHint": "Passen Sie oben eine Einstellung an und konvertieren Sie ohne erneuten Upload.",
+    "outdatedResultsWarning": "Die Einstellungen wurden geändert. Bitte konvertieren Sie Ihre Bilder erneut, um die Änderungen anzuwenden.",
     "copiesNoPresetsHint": "Speichere oben Presets, um sie hier direkt für weitere Kopien auszuwählen.",
     "targetSizeUnitLabel": "Einheit"
   },
