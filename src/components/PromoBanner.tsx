@@ -25,7 +25,7 @@ export function PromoBanner({
 
       <div className="grid grid-cols-1 gap-3.5 lg:grid-cols-3">
         <a
-          href="https://anchikm-smart-reader.ai.studio"
+          href="https://smart-reader.anchik.net/"
           target="_blank"
           rel="noopener noreferrer"
           onClick={onSmartReaderClick}
@@ -60,7 +60,7 @@ export function PromoBanner({
         </a>
 
         <a
-          href="https://anchikm-story-styler.ai.studio/"
+          href="https://story-styler.anchik.net/"
           target="_blank"
           rel="noopener noreferrer"
           onClick={onStoryStylerClick}
@@ -95,7 +95,7 @@ export function PromoBanner({
         </a>
 
         <a
-          href="https://anchikm-dream-diary.ai.studio"
+          href="https://dream-diary.anchik.net/"
           target="_blank"
           rel="noopener noreferrer"
           onClick={onSmartDreamDiaryClick}

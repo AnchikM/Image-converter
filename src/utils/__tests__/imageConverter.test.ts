@@ -21,6 +21,16 @@ import {
 } from '../imageProcessor.ts';
 import type { ConvertedImageItem } from '../../types/converter.ts';
 import JSZip from 'jszip';
+import {
+  SUPPORTED_LANG_CODES,
+  buildSitemapXml,
+  getCanonicalUrlForLanguage,
+  getLanguageFromPathname,
+  getLanguagePath,
+  localizeHtmlDocument,
+} from '../seoConfig.ts';
+import { SUPPORTED_LANGUAGES } from '../../i18n/index.ts';
+import fs from 'node:fs';
 import { sanitizeConversionSettings } from '../presetsStorage.ts';
 import { encodeRgbaToBmpBytes } from '../encoders/bmpEncoder.ts';
 import { encodeRgbaToTiffBytes } from '../encoders/tiffEncoder.ts';
@@ -428,4 +438,54 @@ test('partitionConvertedBySourceId and createZipFromConvertedImages: removes onl
   const loadedZip = await JSZip.loadAsync(await zipBlob.arrayBuffer());
   const fileEntries = Object.keys(loadedZip.files).filter((k) => !loadedZip.files[k].dir);
   assert.deepEqual(fileEntries.sort(), ['main/photo (1).webp', 'thumb/photo (1).webp']);
+});
+
+test('multilingual SEO routing: SUPPORTED_LANG_CODES matches SUPPORTED_LANGUAGES and maps paths accurately', () => {
+  assert.deepEqual(
+    [...SUPPORTED_LANG_CODES],
+    SUPPORTED_LANGUAGES.map((l) => l.code)
+  );
+  assert.equal(SUPPORTED_LANG_CODES.length, 14);
+  assert.equal(getLanguagePath('en'), '/');
+  assert.equal(getLanguagePath('ru'), '/ru/');
+  assert.equal(getLanguagePath('ar'), '/ar/');
+  assert.equal(getCanonicalUrlForLanguage('en'), 'https://image-converter.anchik.net/');
+  assert.equal(getCanonicalUrlForLanguage('pl'), 'https://image-converter.anchik.net/pl/');
+
+  assert.equal(getLanguageFromPathname('/'), null);
+  assert.equal(getLanguageFromPathname('/ru'), 'ru');
+  assert.equal(getLanguageFromPathname('/ru/'), 'ru');
+  assert.equal(getLanguageFromPathname('/ZH/'), 'zh');
+  assert.equal(getLanguageFromPathname('/en/'), 'en');
+  assert.equal(getLanguageFromPathname('/xx/'), null);
+  assert.equal(getLanguageFromPathname('/ru/extra/'), null);
+});
+
+test('buildSitemapXml and localizeHtmlDocument: generates reciprocal path-based hreflang and localized prerender HTML', () => {
+  const sitemap = buildSitemapXml('2026-12-25');
+  const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  const alternates = [...sitemap.matchAll(/<xhtml:link /g)];
+  assert.equal(locs.length, 14);
+  assert.equal(alternates.length, 14 * 15);
+  assert.ok(locs.includes('https://image-converter.anchik.net/'));
+  assert.ok(locs.includes('https://image-converter.anchik.net/ru/'));
+  assert.ok(locs.includes('https://image-converter.anchik.net/ar/'));
+  assert.ok(!sitemap.includes('ai.studio'));
+  assert.ok(!sitemap.includes('?lang='));
+
+  const template = fs.readFileSync('index.html', 'utf8');
+  const ruLocale = JSON.parse(fs.readFileSync('src/locales/ru.json', 'utf8'));
+  const ruHtml = localizeHtmlDocument(template, 'ru', ruLocale);
+  assert.ok(ruHtml.includes('<html lang="ru" dir="ltr">'));
+  assert.ok(ruHtml.includes(`<title>${ruLocale.seo.title}</title>`));
+  assert.ok(ruHtml.includes('href="https://image-converter.anchik.net/ru/"'));
+  assert.ok(ruHtml.includes('<meta property="og:locale" content="ru_RU" />'));
+  assert.ok(ruHtml.includes(ruLocale.hero.tagline));
+  assert.ok(!ruHtml.includes('ai.studio'));
+
+  const arLocale = JSON.parse(fs.readFileSync('src/locales/ar.json', 'utf8'));
+  const arHtml = localizeHtmlDocument(template, 'ar', arLocale);
+  assert.ok(arHtml.includes('<html lang="ar" dir="rtl">'));
+  assert.ok(arHtml.includes('href="https://image-converter.anchik.net/ar/"'));
+  assert.ok(arHtml.includes('<meta property="og:locale" content="ar_AR" />'));
 });

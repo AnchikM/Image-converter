@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type MouseEvent as ReactMouseEvent } from 'react';
 import { Check, ChevronDown, Moon, Sun } from 'lucide-react';
 import {
   SUPPORTED_LANGUAGES,
+  getLanguagePath,
   type LanguageCode,
   type TranslationSchema,
 } from '../i18n';
@@ -51,7 +52,20 @@ export function Header({
     };
   }, [isOpen]);
 
-  const handleSelectLanguage = (code: LanguageCode) => {
+  const handleSelectLanguage = (
+    event: ReactMouseEvent<HTMLAnchorElement>,
+    code: LanguageCode
+  ) => {
+    if (
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey ||
+      event.button !== 0
+    ) {
+      return;
+    }
+    event.preventDefault();
     onChangeLanguage(code);
     setIsOpen(false);
   };
@@ -77,41 +91,46 @@ export function Header({
           />
         </button>
 
-        {isOpen && (
-          <ul
-            role="listbox"
-            aria-label={t.controls.languageLabel}
-            className="anchikm-surface-solid absolute end-0 z-50 mt-1.5 max-h-80 w-52 max-w-[calc(100vw-2rem)] overflow-y-auto rounded-2xl border border-indigo-300/80 p-1.5 backdrop-blur-md dark:border-indigo-300/30"
-          >
-            {SUPPORTED_LANGUAGES.map((lang) => {
-              const isSelected = lang.code === language;
-              return (
-                <li key={lang.code} role="option" aria-selected={isSelected}>
-                  <button
-                    type="button"
-                    onClick={() => handleSelectLanguage(lang.code)}
-                    className={`flex w-full cursor-pointer items-center justify-between gap-2.5 rounded-xl px-2.5 py-2 text-start text-xs font-medium transition-colors ${
-                      isSelected
-                        ? 'bg-gradient-to-r from-violet-500/14 via-indigo-500/12 to-sky-500/16 text-indigo-900 dark:from-violet-500/24 dark:to-sky-500/24 dark:text-sky-100'
-                        : 'text-slate-700 hover:bg-indigo-50/75 dark:text-slate-200 dark:hover:bg-indigo-500/15'
-                    }`}
-                  >
-                    <span className="flex min-w-0 items-center gap-2.5">
-                      <CountryFlagIcon code={lang.code} />
-                      <span className="truncate">{lang.nativeName}</span>
-                    </span>
-                    {isSelected && (
-                      <Check
-                        className="h-3.5 w-3.5 shrink-0 text-indigo-600 dark:text-sky-300"
-                        aria-hidden="true"
-                      />
-                    )}
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-        )}
+        <ul
+          role="listbox"
+          aria-label={t.controls.languageLabel}
+          aria-hidden={!isOpen}
+          className={`anchikm-surface-solid absolute end-0 z-50 mt-1.5 max-h-80 w-52 max-w-[calc(100vw-2rem)] overflow-y-auto rounded-2xl border border-indigo-300/80 p-1.5 backdrop-blur-md dark:border-indigo-300/30 ${
+            isOpen ? 'block' : 'hidden'
+          }`}
+        >
+          {SUPPORTED_LANGUAGES.map((lang) => {
+            const isSelected = lang.code === language;
+            return (
+              <li key={lang.code} role="option" aria-selected={isSelected}>
+                <a
+                  href={getLanguagePath(lang.code)}
+                  hrefLang={lang.code}
+                  lang={lang.code}
+                  dir={lang.dir}
+                  tabIndex={isOpen ? undefined : -1}
+                  onClick={(event) => handleSelectLanguage(event, lang.code)}
+                  className={`flex w-full cursor-pointer items-center justify-between gap-2.5 rounded-xl px-2.5 py-2 text-start text-xs font-medium transition-colors ${
+                    isSelected
+                      ? 'bg-gradient-to-r from-violet-500/14 via-indigo-500/12 to-sky-500/16 text-indigo-900 dark:from-violet-500/24 dark:to-sky-500/24 dark:text-sky-100'
+                      : 'text-slate-700 hover:bg-indigo-50/75 dark:text-slate-200 dark:hover:bg-indigo-500/15'
+                  }`}
+                >
+                  <span className="flex min-w-0 items-center gap-2.5">
+                    <CountryFlagIcon code={lang.code} />
+                    <span className="truncate">{lang.nativeName}</span>
+                  </span>
+                  {isSelected && (
+                    <Check
+                      className="h-3.5 w-3.5 shrink-0 text-indigo-600 dark:text-sky-300"
+                      aria-hidden="true"
+                    />
+                  )}
+                </a>
+              </li>
+            );
+          })}
+        </ul>
       </div>
 
       <button

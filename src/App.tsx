@@ -7,12 +7,17 @@ import { ResultsSection } from './components/ResultsSection';
 import { SettingsPanel } from './components/SettingsPanel';
 import { UploadSection } from './components/UploadSection';
 import {
+  OG_LOCALE_MAP,
   TRANSLATIONS,
   formatTranslation,
+  getCanonicalUrlForLanguage,
   getLanguageDirection,
+  getLanguageFromPathname,
+  getLanguagePath,
   isLanguageCode,
   type LanguageCode,
 } from './i18n';
+import { buildJsonLdObject } from './utils/seoConfig';
 import type {
   BatchProgress,
   ConversionSettings,
@@ -54,17 +59,29 @@ function getInitialTheme(): 'light' | 'dark' {
   return 'dark';
 }
 
+function resolveLanguageFromLocation(location: Location): LanguageCode {
+  const pathLang = getLanguageFromPathname(location.pathname);
+  if (pathLang) return pathLang;
+  const queryLang = new URLSearchParams(location.search).get('lang');
+  if (isLanguageCode(queryLang)) return queryLang;
+  return 'en';
+}
+
 function getInitialLanguage(): LanguageCode {
   if (typeof window === 'undefined') return 'en';
   try {
-    const queryLang = new URLSearchParams(window.location.search).get('lang');
-    if (isLanguageCode(queryLang)) return queryLang;
-    const stored = window.localStorage.getItem('anchikm-lang');
-    if (isLanguageCode(stored)) return stored;
+    return resolveLanguageFromLocation(window.location);
   } catch {
-    // Ignore URL/storage errors
+    // Ignore URL errors
   }
   return 'en';
+}
+
+function buildLanguageUrl(targetLang: LanguageCode, currentHref: string): string {
+  const url = new URL(currentHref);
+  url.pathname = getLanguagePath(targetLang);
+  url.searchParams.delete('lang');
+  return `${url.pathname}${url.search}${url.hash}`;
 }
 
 function updateMetaContent(selector: string, content: string): void {
@@ -73,25 +90,6 @@ function updateMetaContent(selector: string, content: string): void {
     el.setAttribute('content', content);
   }
 }
-
-const OFFICIAL_SITE_URL = 'https://image-converter.anchik.net/';
-
-const OG_LOCALE_MAP: Record<LanguageCode, string> = {
-  en: 'en_US',
-  ru: 'ru_RU',
-  uk: 'uk_UA',
-  pl: 'pl_PL',
-  bn: 'bn_BD',
-  de: 'de_DE',
-  fr: 'fr_FR',
-  es: 'es_ES',
-  it: 'it_IT',
-  pt: 'pt_BR',
-  hi: 'hi_IN',
-  tr: 'tr_TR',
-  ar: 'ar_AR',
-  zh: 'zh_CN',
-};
 
 export default function App() {
   const [theme, setTheme] = useState<'light' | 'dark'>(getInitialTheme);
@@ -164,12 +162,6 @@ export default function App() {
     root.lang = language;
     root.dir = direction;
 
-    try {
-      window.localStorage.setItem('anchikm-lang', language);
-    } catch {
-      // Ignore storage errors
-    }
-
     const seo = TRANSLATIONS[language].seo;
     document.title = seo.title;
     updateMetaContent('meta[name="description"]', seo.description);
@@ -178,16 +170,7 @@ export default function App() {
     updateMetaContent('meta[name="twitter:title"]', seo.title);
     updateMetaContent('meta[name="twitter:description"]', seo.description);
 
-    const url = new URL(window.location.href);
-    if (language === 'en' && !url.searchParams.has('lang')) {
-      // Keep clean root URL for default English when no ?lang is set
-    } else {
-      url.searchParams.set('lang', language);
-      window.history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`);
-    }
-
-    const canonicalHref =
-      language === 'en' ? OFFICIAL_SITE_URL : `${OFFICIAL_SITE_URL}?lang=${language}`;
+    const canonicalHref = getCanonicalUrlForLanguage(language);
     const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (canonical) {
       canonical.href = canonicalHref;
@@ -195,7 +178,31 @@ export default function App() {
     updateMetaContent('meta[property="og:url"]', canonicalHref);
     updateMetaContent('meta[name="twitter:url"]', canonicalHref);
     updateMetaContent('meta[property="og:locale"]', OG_LOCALE_MAP[language]);
+
+    const jsonLdEl = document.querySelector<HTMLScriptElement>('script[type="application/ld+json"]');
+    if (jsonLdEl) {
+      jsonLdEl.textContent = JSON.stringify(buildJsonLdObject(language, seo.description));
+    }
+
+    // Normalize legacy ?lang=<code> or missing trailing slash without reload
+    const currentUrl = new URL(window.location.href);
+    const hasLegacyQuery = currentUrl.searchParams.has('lang');
+    const desiredPath = getLanguagePath(language);
+    if (hasLegacyQuery || (language !== 'en' && currentUrl.pathname !== desiredPath)) {
+      const normalized = buildLanguageUrl(language, window.location.href);
+      window.history.replaceState(null, '', normalized);
+    }
   }, [language, direction]);
+
+  useEffect(() => {
+    const handlePopState = () => {
+      setLanguage(resolveLanguageFromLocation(window.location));
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => {
+      window.removeEventListener('popstate', handlePopState);
+    };
+  }, []);
 
   useEffect(() => {
     return () => {
@@ -210,13 +217,16 @@ export default function App() {
 
   const handleChangeLanguage = useCallback((nextLang: LanguageCode) => {
     setLanguage(nextLang);
-    const url = new URL(window.location.href);
-    if (nextLang === 'en') {
-      url.searchParams.delete('lang');
-    } else {
-      url.searchParams.set('lang', nextLang);
+    try {
+      window.localStorage.setItem('anchikm-lang', nextLang);
+    } catch {
+      // Ignore storage errors
     }
-    window.history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`);
+    const targetUrl = buildLanguageUrl(nextLang, window.location.href);
+    const currentRelative = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+    if (targetUrl !== currentRelative) {
+      window.history.pushState(null, '', targetUrl);
+    }
   }, []);
 
   const handleChangeSettings = useCallback(
