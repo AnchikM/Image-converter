@@ -74,6 +74,8 @@ function updateMetaContent(selector: string, content: string): void {
   }
 }
 
+const OFFICIAL_SITE_URL = 'https://image-converter.anchik.net/';
+
 const OG_LOCALE_MAP: Record<LanguageCode, string> = {
   en: 'en_US',
   ru: 'ru_RU',
@@ -184,14 +186,14 @@ export default function App() {
       window.history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`);
     }
 
-    const canonicalHref = `${window.location.origin}${window.location.pathname}${
-      language === 'en' ? '' : `?lang=${language}`
-    }`;
+    const canonicalHref =
+      language === 'en' ? OFFICIAL_SITE_URL : `${OFFICIAL_SITE_URL}?lang=${language}`;
     const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (canonical) {
       canonical.href = canonicalHref;
     }
     updateMetaContent('meta[property="og:url"]', canonicalHref);
+    updateMetaContent('meta[name="twitter:url"]', canonicalHref);
     updateMetaContent('meta[property="og:locale"]', OG_LOCALE_MAP[language]);
   }, [language, direction]);
 
@@ -681,7 +683,7 @@ export default function App() {
           <p>
             {t.footer.createdBy}{' '}
             <a
-              href="https://www.anchik.net"
+              href="https://anchik.net/"
               target="_blank"
               rel="noopener noreferrer"
               className="font-semibold text-indigo-700 transition-colors hover:text-sky-600 hover:underline underline-offset-4 dark:text-sky-300 dark:hover:text-violet-300"

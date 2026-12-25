@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://anchikm-image-converter.ai.studio/sitemap.xml
+Sitemap: https://image-converter.anchik.net/sitemap.xml
